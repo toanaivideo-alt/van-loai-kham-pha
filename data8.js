@@ -151,4 +151,41 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
+ addD9(T,id);
+};
+// Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
+const addD9=(T,id)=>{
+ const H=(i,n,l,r,z,d,h,vung,food,look,trait,mau,o={})=>{const s=T(0,'sd_'+i,n,l,r,z,d,h,food,look,trait,mau,{...o,hang:6});s.vung=vung;if(o.song)s.ho=1;return s};
+ const C=(i,n,l,t,z,den,look,trait,leaf,bark,o={})=>{const q={id:'sd_'+i,w:0,k:'tv',n,l,r:'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den,hang:6,vung:'lo'};S.push(q);id.set(q.id,q)};
+ // rừng trong hố sụt
+ C('thung','Thung Vươn Nắng','Tetrameles cavernae','big',30,1,'Thân trắng thẳng tắp, cao ba mươi mét, tán chỉ xòe ở ngọn.','Cả đời vươn về phía ô trời duy nhất trên trần hang.','#4a7a34,#6a9a44,#94bc5a','#a8a294',{butt:5,cr:.36});
+ C('dahang','Đa Hố Sụt','Ficus cavernae','big',19,.7,'Rễ ôm lấy tảng đá vôi, rễ phụ buông từ cành.','Chim và dơi ăn quả mang hạt nó vào hang.','#34602c,#4f8038,#76a24c','#8a7c68',{butt:6,wide:1,roots:1});
+ C('cotuoi','Cọ Đá Vôi','Livistona calcicola','palm',9,1,'Thân mảnh, lá quạt xanh bóng.','Mọc được cả trong kẽ đá không có đất.','#3f7434,#74a84c','#7a6e5c',{n:15});
+ C('chuoi','Chuối Hang','Musa cavernae','banana',4.6,1.3,'Tàu lá dài gấp rưỡi chuối rừng vì thiếu nắng.','Hoa nở về phía hố sụt, dơi tới thụ phấn.','#64a43e,#9ccc5a','#5a7a3a',{fl:'#c8506a'});
+ C('duongxi','Dương Xỉ Gỗ Hang','Cyathea cavernae','palm',4.2,1.6,'Lá lông chim xòe như chiếc ô, thân phủ rêu.','Sống bằng sương mù do chính cái hang tạo ra.','#4a8a3c,#8ac05c','#4a3c30',{n:14,fern:1,pod:1});
+ C('thuhai','Thu Hải Đường Phong Nha','Begonia phongnhana','bush',1.3,1.3,'Lá lệch có lông đỏ, hoa hồng nhạt.','Loài hoa đặc hữu của núi đá vôi Phong Nha.','#3f7a4a,#6a9a5a,#9abf7a','#5a4636',{fl:'#f4a8c0'});
+ C('ray','Ráy Bóng Tối','Alocasia cavernae','broadleaf',1.1,1.5,'Lá to như cái mẹt, xanh gần đen.','Bắt được cả chút sáng phản lại từ vách đá.','#2f6a34,#5c944a','#4a5a34');
+ C('quyet','Quyết Rủ Vách','Adiantum cavernae','fernlow',.8,2.2,'Thảm lá mỏng như lụa.','Phủ kín những thềm đá mà người ta gọi là vườn bậc thang.','#4f9040,#92c462','#4a5a34');
+ C('reu','Rêu Cột Đá','Phytokarst viridis','fernlow',.34,1.9,'Thảm xanh mượt mọc nghiêng về phía ánh sáng.','Bám lên đá quanh hố sụt, giữ sương cho cây con nảy mầm.','#5a8f38,#a4cc6a','#4a5a34');
+ // động vật
+ H('camu','Cá Mù Sơn Đoòng','Speolabeo sondoongensis','TA',.55,0,9,'song','sd_tom','Trắng hồng trong suốt, không có mắt.','Tìm mồi bằng cảm nhận dòng nước. Trong hang thật ngoài đời, đoàn thám hiểm cũng từng gặp cá trắng không mắt.',null,{song:1,m:['fish',{sh:'reef',c:'#f2d8d2',c2:'#fff4f0',c3:'#e8b8b0',fin:'#ffe8e2',eye:'#f2d8d2'}]});
+ H('tom','Tôm Trắng Sông Ngầm','Macrobrachium cavernicola','PH',.5,0,10,'song','','Vỏ trong như thủy tinh, râu dài gấp đôi thân.','Dọn vụn hữu cơ nước lũ mang vào hang.',null,{song:1,tu:'tomden',c:{c:'#f4e4de',c2:'#ffffff',gl:0}});
+ H('cua','Cua Đá Vôi Hang','Indochinamon cavernicum','TA',.6,1,5,'','sd_mot','Mai xám trắng, càng dài.','Leo được vách đá ướt thẳng đứng.',null,{tu:'cuaquet',c:{c:'#b8aca0',c2:'#f0e8dc'}});
+ H('mot','Mọt Trắng Sơn Đoòng','Styloniscus sondoongensis','PH',.42,0,10,'','','Trắng muốt, nhiều chân, không có mắt.','Phân hủy lá rơi xuống hố sụt, trả chất dinh dưỡng cho khu vườn.',null,{tu:'retcuon',c:{c:'#efe6dc',c2:'#ffffff',leg:'#e0cfc0'}});
+ H('de','Dế Hang Râu Dài','Diestrammena cavernae','TA',.45,0,8,'','sd_mot','Lưng gù, râu dài gấp năm thân.','Nhảy theo tiếng động, ăn phân yến và xác côn trùng.',null,{tu:'h1de',c:{c:'#b08a5a',c2:'#e8d4a8'}});
+ H('nhen','Nhện Khổng Lồ Phong Nha','Heteropoda cavernae','AT',.95,3,3,'','sd_de,sd_mot','Chân dài mảnh, thân xám bạc.','Không giăng lưới, rình trên vách rồi chụp.',{f:'Spider',t:['#8a7c6c','#d8ccb8']},{m:['arth',{c:'#8a7c6c'}],tox:'c'});
+ H('bocap','Bọ Cạp Thiên Đường','Vietbocap thienduongensis','AT',.8,3,3,'toi','sd_de,sd_mot','Vàng nhạt gần như trong suốt, càng to.','Loài bọ cạp không mắt chỉ có ở hang động Quảng Bình.',null,{tu:'bocap',tox:'c',c:{c:'#d8c08a',c2:'#f4e8c4',stc:'#c8e87a'}});
+ H('thachsung','Thạch Sùng Phong Nha','Cyrtodactylus phongnhakebangensis','AT',.55,0,4,'','sd_de,sd_buom','Vằn nâu vàng, ngón chân cong bám đá.','Bám ngược trên trần suốt ngày.',null,{tu:'thachsung',c:{c:'#a88a5a',c2:'#ecdcb8',c3:'#4a3624',ec:'#e8c04a'}});
+ H('ran','Rắn Lục Hố Sụt','Trimeresurus cavernae','AT',2.4,4,1,'lo','sd_soc,sd_thachsung,sd_yen','Xanh lục viền bạc, đầu tam giác.','Vắt mình trên cành, chờ dơi và yến bay qua.',null,{tox:'c',m:['snake',{c:'#4a9a4a',c2:'#d8ecb0',c3:'#1f5a30',pat:'band',ps:.7,mong:23,ran:1,dau:1.9,mat:'#ffb020'}]});
+ H('yen','Yến Hang','Aerodramus germani','AT',.6,0,14,'','sd_buom','Nâu đen, cánh lưỡi liềm.','Định hướng bằng tiếng lách tách, làm tổ bằng nước bọt trên trần cao tám mươi mét.',null,{tu:'enkiem',c:{c:'#4a3e36',c2:'#a89a8a',head:'#3a302a'}});
+ H('doi','Dơi Ngựa Sơn Đoòng','Pteropus cavernae','TV',1.5,0,8,'','sd_dahang,sd_chuoi','Mặt cáo, lông gáy vàng, sải cánh mét rưỡi.','Treo mình dưới trần ban ngày, gieo hạt cho khu vườn dưới hố sụt.',null,{tu:'doiqua',c:{c:'#4a3424',c2:'#d89a4a',wing:'#2a201c'}});
+ H('buom','Bướm Phượng Hố Sụt','Troides cavernae','TV',.5,0,9,'lo','sd_thuhai','Cánh đen viền vàng.','Bay lên theo cột nắng mỗi buổi trưa.',null,{tu:'buomxanh',c:{c:'#1c1814',w1:'#1c1c20',w2:'#f0c02a',w3:'#fff0a0'}});
+ H('vooc','Voọc Hà Tĩnh','Trachypithecus hatinhensis','TV',1.6,1,8,'lo','sd_dahang,sd_quyet','Lông đen tuyền, vệt trắng dài từ má ra sau tai, mào nhọn.','Leo vách hố sụt xuống ăn lá non. Loài có thật, chỉ sống ở vùng Phong Nha.',{f:'TH_vooc',t:['#26221f','#f2ece2'],ec:'#c8782a'});
+ H('soc','Sóc Bay Lông Tai','Belomys cavernae','TV',.5,0,4,'lo','sd_dahang,sd_thung','Lông nâu đỏ, tai có túm lông.','Lượn từ miệng hố xuống ngọn cây.',{f:'Fox',dang:'soc',t:['#8a4a26','#f0dcc0'],g:{lg:.6}});
+ H('ech','Ếch Cây Phong Nha','Gracixalus quyeti','AT',.45,0,6,'lo','sd_de,sd_buom','Xanh rêu lấm tấm, ngón chân có đĩa bám.','Đẻ trứng trong hốc đá đọng nước.',null,{tu:'echcanhla',c:{c:'#5a8a3a',c2:'#e8f0c0',c3:'#2f5a24'}});
+ H('trandat','Trăn Hố Sụt','Python cavernae','AT',5.2,5,1,'lo','sd_vooc,sd_doi,sd_saola','Hoa văn nâu vàng, thân to bằng bắp đùi.','Nằm vắt trên tảng đá ấm giữa vườn chờ voọc xuống uống nước.',null,{m:['snake',{c:'#8a6a3a',c2:'#ecdcae',c3:'#3a2614',pat:'spot',ps:1,mong:14,ran:1,khuc:1.8,dau:1.4,mat:'#f0a020'}]});
+ H('saola','Sao La Ẩn Mình','Pseudoryx nghetinhensis','TV',2.3,0,2,'lo','sd_quyet,sd_ray','Nâu sẫm, hai sừng thẳng dài song song, vệt trắng trên mặt.','Được mệnh danh kỳ lân châu Á, gần như không ai gặp trong tự nhiên.',{f:'TH_linhduong',t:['#5a3420','#f0e4d4','#1c120c'],g:{nl:.35},ec:'#1c120c'});
+ const ky=H('kygiong','Kỳ Giông Bạch Ngọc','Andrias albus','AT',5.5,4,1,'song','sd_camu,sd_cua','Trắng như ngọc, mang ngoài đỏ hồng phát sáng, đầu bè.','Người Rục kể rằng nó già bằng chính cái hang và chỉ lên bờ khi nghe tiếng chuông đá.',null,{song:1,m:['quad',{L:1.75,H:.34,R:.25,neck:.18,up:.12,head:.56,hr:.24,tail:1.9,tr:.17,tup:.05,c:'#f4e6e0',c2:'#ffffff',c3:'#e8c0b8',pat:'mottle',bare:1,leg:.1,ec:'#1a1418',frill:['#ff6a7a','#ffd0d0']}]});ky.bo6=1;
+ // nấm sáng ở vùng tối
+ C('nam','Nấm Đèn Hang','Mycena cavernae','mini',.6,1.3,'Mũ nhỏ xanh ngọc, cả cụm sáng dịu.','Mọc trên gỗ mục nước lũ cuốn vào, soi đường cho dế hang.','#5af0c0,#d8fff0','#c8f0e0',{gl:'#3ae0b0',cap:'#5af0c0'});Object.assign(id.get('sd_nam'),{k:'nam',r:'PH',vung:'toi'});
 };
