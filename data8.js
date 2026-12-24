@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -253,4 +253,47 @@ const addD10=(T,id)=>{
  G('chuonto','Chuồn Chuồn Tổ','Meganeura arboris','AT',3.4,2,5,'','Sải cánh ba mét, mắt xanh như ngọc.','Tổ tiên còn sót lại của mọi loài chuồn chuồn.',null,{tu:'chuonla',c:{c:'#8a4a2a',c2:'#f0d08a'}});
  G('senui','Ốc Sên Núi','Achatina montis','TV',5.5,0,3,'quyetdat','Vỏ xoắn cao như túp lều.','Khỉ con hay ngồi trên vỏ đi nhờ.',null,{tu:'ocvom',c:{c:'#a8743a',c2:'#f0dcb0'}});
  G('hothieng','Hổ Thiêng Rừng Già','Panthera arboris','AT',5.5,5,1,'wt_huouco','To bằng con voi nhỏ, vằn phát sáng nhạt.','Chỉ săn kẻ làm hại Cây Thế Giới.',{f:'TH_ho',t:['#c8741e','#f8ecd4','#17100c'],pat:'stripe',ec:'#6affc0'});
+};
+
+// Đợt 11: rồng lửa Trung Hoa, đảo rồng (rg) và núi Fansipan (fan)
+const addD11=(T,id)=>{
+ const R=(i,n,l,z,d,h,food,look,trait,k,c,o={})=>{const s=T(4,'r_'+i,n,l,'AT',z,d,h,food,look,trait,null,{...o,m:[k,c]});s.rg=1;s.gz=z;if(o.di)s.di=1;return s},CA='cabay,cangu,cachim,camu';
+ const an=S.filter(s=>s.nc==='bien'&&s.r!=='AT'&&s.z<2.2&&s.z>.3&&s.k==='dv').map(s=>s.id).slice(0,3).join();
+ R('hoalong','Hỏa Long Trung Hoa','Draco ignis sinensis',15,5,1,an+',r_longtu','Mình dài vảy đỏ, bụng vàng, bờm như ngọn lửa, sừng nai.','Đuổi theo viên ngọc lửa suốt đời, phun lửa khi có kẻ tới gần ngọc.','rongtq',{c:'#c8201a',c2:'#ffcf5a',c3:'#7a0c10',mao:'#ff6a1a',mao2:'#ffd23a',lua:1,rau:'#ffd86a',sg:'#ffe0a0',ngoc:'#ffb43a',mat:'#ffe04a'});
+ R('kimlong','Kim Long','Draco aureus',13,5,1,an+',r_longtu','Vảy vàng óng, bờm trắng ngà, râu dài.','Ngày xưa chỉ hiện ra khi có minh quân.','rongtq',{c:'#d8961a',c2:'#fff0b0',c3:'#8a5208',mao:'#fff4d8',mao2:'#ffd86a',rau:'#fff8e0',sg:'#fff0c8',kim:1,mat:'#ff5a2a'});
+ R('thanhlong','Thanh Long Biển Đông','Draco caeruleus',14,4,1,an,'Vảy xanh ngọc, bụng bạc, vây như sóng.','Lao xuống biển bắt cá rồi vọt lên mây trong một nhịp thở.','rongtq',{c:'#0f7a72',c2:'#d8fff0',c3:'#0a3f58',mao:'#3ae0c0',mao2:'#e0fff8',rau:'#c8fff0',sg:'#d8e8d0',mat:'#ffe86a'});
+ R('hacthuy','Hắc Thủy Long','Draco aquaniger',12,5,1,an+',r_tieulong','Vảy đen ánh tím, mắt đỏ rực.','Bay không tiếng động, thường tấn công từ phía sau.','rongtq',{c:'#1c1826',c2:'#8a7aa8',c3:'#3a1a4a',mao:'#8a3ad8',mao2:'#e8b0ff',lua:1,rau:'#d0b0ff',sg:'#5a5468',mat:'#ff2a1a'});
+ R('longtu','Long Tử','Draco puer',3.4,2,4,an,'Rồng con cam nhạt, bờm ngắn, mắt to.','Bay thành đàn, tập lao xuống nước bắt cá.','rongtq',{c:'#f08a3a',c2:'#fff0c8',c3:'#b8481a',mao:'#ffd04a',mao2:'#fff4c0',rau:'#ffe8a0',sg:'#fff0d0',dai:7,R:.42,dau:1.9,mat:'#5affc0'});
+ R('hoaduc','Hỏa Dực Long','Draco pyropteryx',9,5,2,an+',r_tieulong,r_thanlan','Vảy than đỏ, màng cánh cam rực, sừng cong.','Phun lửa thành dải dài hai mươi mét.','rongcanh',{c:'#5a1410',c2:'#e8a05a',c3:'#2a0a0a',mang:'#c8341a',mang2:'#ff9a3a',gai:'#ff6a1a',sg:'#2a1a16',nung:'#ff4a10',mat:'#ffd21a',nsg:3});
+ R('doclong','Độc Long Đầm Lầy','Draco venenatus',7,4,2,an+',r_thanlan','Vảy lục sẫm, màng cánh vàng chanh loang lổ.','Hơi thở làm héo cả bụi cây.','rongcanh',{c:'#2f5a1e',c2:'#d8e08a',c3:'#16300e',mang:'#7a9a1e',mang2:'#e8e05a',gai:'#c8e03a',sg:'#d8d0a0',mat:'#e8ff3a',sai:2.6},{tox:'b'});
+ R('bangduc','Băng Dực Long','Draco glacies',8,4,1,an,'Trắng xanh như băng, gai pha lê.','Chỉ sống ở sườn núi khuất nắng, thở ra sương giá.','rongcanh',{c:'#a8c8dc',c2:'#ffffff',c3:'#4a7a9a',mang:'#6ab0d8',mang2:'#e8fbff',gai:'#d0f4ff',sg:'#e8fbff',mat:'#3ad8ff',nsg:3});
+ R('tieulong','Tiểu Long Cánh Dơi','Draco minimus',2,3,6,an,'Nhỏ bằng con chó, vảy tía, cánh mỏng.','Đi săn cá theo đàn, là mồi của rồng lớn.','rongcanh',{c:'#8a2a5a',c2:'#ffd0b0',c3:'#4a1030',mang:'#d85a8a',mang2:'#ffc0a0',gai:'#ffb05a',sg:'#f0d8b0',R:.5,coL:1,duoi:1.9,dau:1.15,mat:'#ffe04a'});
+ R('thachlong','Thạch Long Giáp Đá','Draco lapideus',11,5,1,'r_thanlan','Đi bốn chân, vảy như đá bazan, khe nứt đỏ lửa.','Ngủ trong dòng dung nham nguội, tỉnh dậy là đói.','rongcanh',{c:'#3a3634',c2:'#8a7a6a',c3:'#1a1614',mang:'#4a3a34',mang2:'#a85a2a',gai:'#ff5a1a',sg:'#8a8078',nung:'#ff3a08',di:1,R:.6,cao:.92,coL:1.05,duoi:2.1,dau:.95,mat:'#ff7a1a'},{di:1});
+ R('luclong','Lục Long Rừng Già','Draco silvestris',8,4,1,'r_thanlan,r_tieulong','Đi bốn chân, vảy xanh rêu, sừng như gỗ.','Nằm im giữa bụi rậm, trông hệt một gò đất phủ rêu.','rongcanh',{c:'#3f6a34',c2:'#d8d8a0',c3:'#1f3a1c',mang:'#5a7a2a',mang2:'#b8c86a',gai:'#8ab04a',sg:'#8a6a44',di:1,R:.5,coL:1.4,mat:'#ffc83a'},{di:1});
+ R('thanlan','Thằn Lằn Rồng','Dracosaurus parvus',2.6,2,5,'','Rồng đất nhỏ màu cát, cánh tí hon.','Chạy nhanh giữa khe đá, là bữa ăn của mọi loài rồng.','rongcanh',{c:'#b8864a',c2:'#fff0c8',c3:'#6a4420',mang:'#d8a05a',mang2:'#ffe0a0',gai:'#e85a2a',sg:'#e8d8b0',di:1,R:.42,cao:.62,coL:.75,duoi:2.3,sai:1.5,dau:1.05,mat:'#3a1a10'},{di:1});
+ {const s=T(4,'r_chua','Rồng Chúa Xích Diệm','Draco imperator','AT',120,5,1,'r_hoaduc,r_thachlong','Vảy đen nứt lửa, mười sừng thành vương miện, sải cánh che kín miệng núi.','Ngủ trên ngai đá giữa hồ dung nham, thỉnh thoảng bay ra ngoài đi săn.',null,{bi:8,m:['rongcanh',{c:'#2a1210',c2:'#c8602a',c3:'#120606',mang:'#6a1410',mang2:'#ff6a1a',gai:'#ff7a1a',sg:'#1a1210',nung:'#ff3a08',nsg:3,vuongmien:'#ffb43a',mao:'#ff5a1a',mao2:'#ffc03a',R:.56,coL:1.5,duoi:2.7,sai:3.4,dau:1.05,mat:'#ffea3a',di:1,cao:.95}]});s.rg=1;s.gz=120;s.di=1;const b=T(4,'r_chuabay','Rồng Chúa Tung Cánh','Draco imperator volans','AT',150,5,1,'r_hoaduc,r_thachlong','Sải cánh che kín cả miệng núi, bụng đỏ rực như lò lửa.','Bay quanh đảo tuần tra lãnh địa rồi trở về ngai đá.',null,{bi:9,m:['rongcanh',{...s.m[1],di:0,sai:3.8}]});b.rg=1;b.gz=150}
+ R('vanlong','Vân Long Hoàng Liên','Draco nubium',11,1,1,'','Rồng lửa hiền, vảy đỏ cam, bờm vàng như ráng chiều.','Uốn mình quanh đỉnh Fansipan lúc bình minh, thích được cho ăn quả đỗ quyên.','rongtq',{c:'#e0482a',c2:'#ffe6a8',c3:'#9a1c14',mao:'#ffc04a',mao2:'#fff0c0',lua:1,rau:'#fff0c8',sg:'#fff4d8',mat:'#6affea'});{const s=id.get('r_vanlong');s.rg=0;s.fan=1;s.w=0;s.r='TV';s.food=['fan_doquyen']}
+ // ---------- Fansipan
+ const F=(i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'fan_'+i,n,l,r,z,d,h,food,look,trait,mau,o);s.fan=1;if(o.leo)s.leo=1;return s};
+ const P=(i,n,l,t,z,den,look,trait,leaf,bark,o={})=>{const q={id:'fan_'+i,w:0,k:'tv',n,l,r:'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den};q.fan=1;S.push(q);id.set(q.id,q)};
+ P('doquyen','Đỗ Quyên Hoàng Liên','Rhododendron hoanglienense','umb',5.4,1.6,'Cây cổ thụ phủ kín hoa đỏ hồng.','Nở rộ cả sườn núi từ tháng hai tới tháng tư.','#e8406a,#ff8aa8,#ffd0dc','#6a5444');
+ P('doquyenvang','Đỗ Quyên Vàng','Rhododendron sinofalconeri','bush',1.8,1.5,'Bụi hoa vàng nhạt.','Chỉ gặp trên cao, trong sương.','#3f6a34,#6a8a44,#f0e08a','#6a5a48',{fl:'#ffe88a'});
+ P('vansam','Vân Sam Fansipan','Abies fansipanensis','pine',11,1.1,'Tán tầng xanh thẫm, nón tím.','Loài cây quý chỉ có trên đỉnh Fansipan.','#24482e,#3a6a40,#5a8a58','#5a4a3c');
+ P('thietsam','Thiết Sam Núi Cao','Tsuga dumosa','scots',4.2,1.2,'Thân xoắn vì gió, tán xòe lớp.','Mọc ngay trên vách đá, có cây đã sống ngàn năm.','#2f5a38,#4f7a4a,#7a9a5a','#6a5040');
+ P('truclun','Trúc Lùn Đỉnh Núi','Arundinaria petelotii','reed',1.1,2.2,'Trúc thấp ngang gối, thân vàng.','Che kín sườn núi, giữ đất trước gió lớn.','#8aa04a,#c8d08a','#a8964a',{fl:'#e8dca0'});
+ P('hoanglien','Hoàng Liên Chân Gà','Coptis chinensis','fernlow',.6,2,'Lá xẻ như chân gà, rễ vàng.','Vị thuốc quý đặt tên cho cả dãy núi.','#4a7a3a,#8ab85a','#8a6a2a');
+ P('reudo','Rêu Đỏ Vách Núi','Sphagnum montanum','moss',.35,1.8,'Thảm rêu đỏ cam đọng sương.','Hút nước từ mây.','#b8482a,#e88a4a','#5a4030');
+ for(const q of['umb','bush','pine','reed','fernlow','moss'])if(!S.some(s=>s.fl&&s.m[1].t===q&&!s.fan))console.warn('khuôn cây',q);
+ const khi={nl:.32,lg:.84,hd:1.12};
+ F('vuon','Vượn Đen Tây Bắc','Nomascus concolor','TV',1.5,0,5,'fan_doquyen','Con đực đen tuyền, con cái vàng sẫm có chỏm đen.','Hót đôi lúc tan sương, nghe được từ chân núi.',{f:'TH_vuon',t:['#15130f','#3a342c'],ec:'#6a4a24',g:khi},{leo:1});
+ F('vooc','Voọc Xám Hoàng Liên','Trachypithecus crepusculus','TV',1.4,0,6,'fan_doquyen','Lông xám bạc, vòng mắt trắng, đuôi dài.','Ngồi thành hàng trên cành phơi nắng sớm.',{f:'TH_vooc',t:['#7a7c80','#e0e0dc'],ec:'#4a3018',g:khi},{leo:1});
+ F('sonduong','Sơn Dương','Capricornis milneedwardsii','TV',2.4,1,3,'fan_truclun,fan_hoanglien','Lông đen, bờm gáy dài, sừng nhọn.','Đứng vững trên vách đá dựng đứng.',{f:'TH_de',t:['#2a2624','#8a6a4a'],ec:'#3a2414'});
+ F('gaungua','Gấu Ngựa','Ursus thibetanus','TA',3.4,4,1,'fan_sonduong,fan_doquyen','Lông đen, ngực có hình chữ V trắng.','Đang được bảo vệ, hãy ngắm từ xa.',{f:'TH_gau',t:['#1c1816','#f0e0c0'],ec:'#3a2010'});
+ F('baomay','Báo Gấm Mây','Neofelis nebulosa','AT',2.6,4,1,'fan_sonduong,fan_soc','Hoa văn như đám mây, đuôi rất dài.','Leo cây giỏi nhất trong các loài mèo lớn.',{f:'TH_bao',t:['#c8a468','#fff4dc','#4a3a28'],pat:'spot',ec:'#c8b43a'},{leo:1});
+ F('soc','Sóc Bụng Đỏ','Callosciurus erythraeus','TV',.8,0,6,'fan_vansam','Lưng nâu ô liu, bụng đỏ hung.','Giấu hạt vân sam khắp sườn núi.',{f:'TH_sutukhi',t:['#6a5a34','#b8482a'],ec:'#1c120c',g:khi},{leo:1});
+ F('galoitia','Gà Lôi Tía','Tragopan temminckii','TA',1.2,0,4,'fan_hoanglien','Lông đỏ rực chấm bạc, mặt xanh lam.','Phồng yếm xanh để múa gọi bạn.',null,{tu:'phuongcong',c:{c:'#c8301a',c2:'#ffd8c0',c3:'#3a6ad8',head:'#1c1c20'}});
+ F('khuou','Khướu Hoàng Liên','Trochalopteron ngoclinhense','TA',.55,0,8,'fan_doquyen','Cánh vàng cam, ngực xám.','Hót hay nhất rừng già.',null,{tu:'ruoicong',c:{c:'#6a6460',c2:'#e8a02a',head:'#3a3430',beak:'#2a2420'}});
+ F('hutmat','Hút Mật Đuôi Lửa','Aethopyga ignicauda','TV',.5,0,8,'fan_doquyen,fan_doquyenvang','Đuôi đỏ rực dài gấp đôi thân.','Hoa đỗ quyên nở tới đâu, nó theo tới đó.',null,{tu:'ruoicong',c:{c:'#d8281a',c2:'#ffd23a',head:'#2a4ad8',beak:'#1c1c1c'}});
+ F('cocsung','Cóc Sừng Hoàng Liên','Megophrys hoanglienensis','AT',.55,0,4,'','Da nâu như lá mục, mí mắt có sừng.','Loài mới chỉ gặp trên dãy Hoàng Liên Sơn.',null,{tu:'echcanhla',c:{c:'#7a5232',c2:'#d8b48a',c3:'#4a2e1a'}});
+ F('luc','Rắn Lục Sừng','Protobothrops cornutus','AT',1.8,3,1,'fan_cocsung,fan_soc','Xám nâu hoa văn, trên mắt có cặp sừng nhỏ.','Hiếm tới mức từng bị cho là đã tuyệt chủng.',null,{tox:'c',m:['snake',{ran:1,c:'#8a7a5a',c2:'#e0d4b0',c3:'#4a3a28',sung:'#c8b48a',mat:'#e8a020',mong:17}]});
 };
