@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);
+ addD9(T,id);addD10(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -168,7 +168,7 @@ const addD9=(T,id)=>{
  C('quyet','Quyết Rủ Vách','Adiantum cavernae','fernlow',.8,2.2,'Thảm lá mỏng như lụa.','Phủ kín những thềm đá mà người ta gọi là vườn bậc thang.','#4f9040,#92c462','#4a5a34');
  C('reu','Rêu Cột Đá','Phytokarst viridis','fernlow',.34,1.9,'Thảm xanh mượt mọc nghiêng về phía ánh sáng.','Bám lên đá quanh hố sụt, giữ sương cho cây con nảy mầm.','#5a8f38,#a4cc6a','#4a5a34');
  // động vật
- H('camu','Cá Mù Sơn Đoòng','Speolabeo sondoongensis','TA',.55,0,9,'song','sd_tom','Trắng hồng trong suốt, không có mắt.','Tìm mồi bằng cảm nhận dòng nước. Trong hang thật ngoài đời, đoàn thám hiểm cũng từng gặp cá trắng không mắt.',null,{song:1,m:['fish',{sh:'reef',c:'#f2d8d2',c2:'#fff4f0',c3:'#e8b8b0',fin:'#ffe8e2',eye:'#f2d8d2'}]});
+ H('camu','Cá Mù Sơn Đoòng','Speolabeo sondoongensis','TA',.55,0,9,'song','sd_tom','Trắng hồng trong suốt, không có mắt.','Tìm mồi bằng cảm nhận dòng nước. Trong hang thật ngoài đời, đoàn thám hiểm cũng từng gặp cá trắng không mắt.',null,{song:1,m:['fish',{sh:'reef',c:'#f2d8d2',c2:'#fff4f0',c3:'#e8b8b0',fin:'#ffe8e2',eye:'#f2d8d2',mu:1}]});
  H('tom','Tôm Trắng Sông Ngầm','Macrobrachium cavernicola','PH',.5,0,10,'song','','Vỏ trong như thủy tinh, râu dài gấp đôi thân.','Dọn vụn hữu cơ nước lũ mang vào hang.',null,{song:1,tu:'tomden',c:{c:'#f4e4de',c2:'#ffffff',gl:0}});
  H('cua','Cua Đá Vôi Hang','Indochinamon cavernicum','TA',.6,1,5,'','sd_mot','Mai xám trắng, càng dài.','Leo được vách đá ướt thẳng đứng.',null,{tu:'cuaquet',c:{c:'#b8aca0',c2:'#f0e8dc'}});
  H('mot','Mọt Trắng Sơn Đoòng','Styloniscus sondoongensis','PH',.42,0,10,'','','Trắng muốt, nhiều chân, không có mắt.','Phân hủy lá rơi xuống hố sụt, trả chất dinh dưỡng cho khu vườn.',null,{tu:'retcuon',c:{c:'#efe6dc',c2:'#ffffff',leg:'#e0cfc0'}});
@@ -180,7 +180,7 @@ const addD9=(T,id)=>{
  H('yen','Yến Hang','Aerodramus germani','AT',.6,0,14,'','sd_buom','Nâu đen, cánh lưỡi liềm.','Định hướng bằng tiếng lách tách, làm tổ bằng nước bọt trên trần cao tám mươi mét.',null,{tu:'enkiem',c:{c:'#4a3e36',c2:'#a89a8a',head:'#3a302a'}});
  H('doi','Dơi Ngựa Sơn Đoòng','Pteropus cavernae','TV',1.5,0,8,'','sd_dahang,sd_chuoi','Mặt cáo, lông gáy vàng, sải cánh mét rưỡi.','Treo mình dưới trần ban ngày, gieo hạt cho khu vườn dưới hố sụt.',null,{tu:'doiqua',c:{c:'#4a3424',c2:'#d89a4a',wing:'#2a201c'}});
  H('buom','Bướm Phượng Hố Sụt','Troides cavernae','TV',.5,0,9,'lo','sd_thuhai','Cánh đen viền vàng.','Bay lên theo cột nắng mỗi buổi trưa.',null,{tu:'buomxanh',c:{c:'#1c1814',w1:'#1c1c20',w2:'#f0c02a',w3:'#fff0a0'}});
- H('vooc','Voọc Hà Tĩnh','Trachypithecus hatinhensis','TV',1.6,1,8,'lo','sd_dahang,sd_quyet','Lông đen tuyền, vệt trắng dài từ má ra sau tai, mào nhọn.','Leo vách hố sụt xuống ăn lá non. Loài có thật, chỉ sống ở vùng Phong Nha.',{f:'TH_vooc',t:['#26221f','#f2ece2'],ec:'#c8782a'});
+ H('vooc','Voọc Hà Tĩnh','Trachypithecus hatinhensis','TV',1.6,1,8,'lo','sd_dahang,sd_quyet','Lông đen tuyền, vệt trắng dài từ má ra sau tai, mào nhọn.','Leo vách hố sụt xuống ăn lá non. Loài có thật, chỉ sống ở vùng Phong Nha.',{f:'TH_vooc',t:['#26221f','#f2ece2'],ec:'#c8782a',g:{nl:.32,lg:.84,hd:1.12}});
  H('soc','Sóc Bay Lông Tai','Belomys cavernae','TV',.5,0,4,'lo','sd_dahang,sd_thung','Lông nâu đỏ, tai có túm lông.','Lượn từ miệng hố xuống ngọn cây.',{f:'Fox',dang:'soc',t:['#8a4a26','#f0dcc0'],g:{lg:.6}});
  H('ech','Ếch Cây Phong Nha','Gracixalus quyeti','AT',.45,0,6,'lo','sd_de,sd_buom','Xanh rêu lấm tấm, ngón chân có đĩa bám.','Đẻ trứng trong hốc đá đọng nước.',null,{tu:'echcanhla',c:{c:'#5a8a3a',c2:'#e8f0c0',c3:'#2f5a24'}});
  H('trandat','Trăn Hố Sụt','Python cavernae','AT',5.2,5,1,'lo','sd_vooc,sd_doi,sd_saola','Hoa văn nâu vàng, thân to bằng bắp đùi.','Nằm vắt trên tảng đá ấm giữa vườn chờ voọc xuống uống nước.',null,{m:['snake',{c:'#8a6a3a',c2:'#ecdcae',c3:'#3a2614',pat:'spot',ps:1,mong:14,ran:1,khuc:1.8,dau:1.4,mat:'#f0a020'}]});
@@ -188,4 +188,69 @@ const addD9=(T,id)=>{
  const ky=H('kygiong','Kỳ Giông Bạch Ngọc','Andrias albus','AT',5.5,4,1,'song','sd_camu,sd_cua','Trắng như ngọc, mang ngoài đỏ hồng phát sáng, đầu bè.','Người Rục kể rằng nó già bằng chính cái hang và chỉ lên bờ khi nghe tiếng chuông đá.',null,{song:1,m:['quad',{L:1.75,H:.34,R:.25,neck:.18,up:.12,head:.56,hr:.24,tail:1.9,tr:.17,tup:.05,c:'#f4e6e0',c2:'#ffffff',c3:'#e8c0b8',pat:'mottle',bare:1,leg:.1,ec:'#1a1418',frill:['#ff6a7a','#ffd0d0']}]});ky.bo6=1;
  // nấm sáng ở vùng tối
  C('nam','Nấm Đèn Hang','Mycena cavernae','mini',.6,1.3,'Mũ nhỏ xanh ngọc, cả cụm sáng dịu.','Mọc trên gỗ mục nước lũ cuốn vào, soi đường cho dế hang.','#5af0c0,#d8fff0','#c8f0e0',{gl:'#3ae0b0',cap:'#5af0c0'});Object.assign(id.get('sd_nam'),{k:'nam',r:'PH',vung:'toi'});
+};
+// Đợt 10: khỉ và thú leo cây, Cây Thế Giới (năm tầng tán, cay = số tầng) và sinh vật khổng lồ quanh gốc (ctg)
+const addD10=(T,id)=>{
+ const K=(w,i,n,l,r,z,d,h,food,look,trait,f,t,o={})=>{const s=T(w,'kh_'+i,n,l,r,z,d,h,food,look,trait,{f,t,ec:o.ec||'#8a5a24',...(o.pat?{pat:o.pat}:{}),g:o.g||{nl:.32,lg:.84,hd:1.12}},o);if(o.leo!==0)s.leo=1;return s};
+ K(0,'vang','Khỉ Vàng Rừng Mưa','Macaca silvae','TA',1.3,1,9,'sauvang,bomun','Lông vàng nâu, mặt đỏ hồng, đuôi ngắn.','Trèo cây hái quả rồi ném hạt xuống đầu kẻ lạ.','TH_khi',['#a8783a','#ecd8b4']);
+ K(0,'vuonden','Vượn Đen Má Vàng','Nomascus gabriellae','TV',1.4,0,5,'sauvang,dacothu','Không đuôi, tay dài, má vàng nhạt.','Cả nhà hát đồng ca lúc bình minh, vang xa hai cây số.','TH_vuon',['#1e1b1a','#e0b87a']);
+ K(0,'chava','Chà Vá Chân Nâu','Pygathrix nemaeus','TV',1.5,0,7,'dacothu,sauvang','Mặt cam, râu trắng, chân nâu đỏ, đuôi trắng muốt.','Được gọi là nữ hoàng linh trưởng. Có thật ở bán đảo Sơn Trà.','TH_chava',['#6a6a6c','#f6f2ea']);
+ K(0,'khidot','Khỉ Đột Lưng Bạc','Gorilla silvae','TV',2.5,3,5,'chuoirung,raydat','Vai gù, lưng xám bạc, mặt đen bóng.','Đấm ngực dọa trước, chỉ lao vào khi không còn cách nào.','TH_dot',['#26231f','#a8a49c'],{leo:0,g:{nl:.12,lg:.8,hd:1.08}});
+ K(0,'luoi','Lười Ba Ngón','Bradypus silvae','TV',1.1,0,2,'dacothu,chodo','Lông xám rêu, mặt luôn như đang cười.','Mỗi phút đi được bốn mét, tảo mọc cả trên lông.','TH_luoi',['#8a8468','#e8dcc0'],{ec:'#2a1a10'});
+ K(0,'mandrill','Khỉ Mặt Chó Sặc Sỡ','Mandrillus silvae','TA',1.7,3,8,'sauvang,bomun','Mũi đỏ, má xanh lam, râu vàng.','Màu mặt càng tươi thì vị trí trong đàn càng cao.','TH_mandrill',['#6a5a3c','#d8c08a']);
+ K(1,'khidau','Khỉ Đầu Chó Thảo Nguyên','Papio campi','TA',1.6,3,12,'keothap,chuotdong','Mõm dài, bờm xám vàng quanh cổ.','Ban ngày đi kiếm ăn dưới đất, đêm về ngủ trên cây keo.','TH_khidau',['#9a8354','#d8c898']);
+ K(3,'khituyet','Khỉ Tuyết','Macaca glaciei','TA',1.3,1,10,'chuottuyet','Lông xám dày, mặt đỏ.','Ngâm mình trong suối nóng và biết nặn cầu tuyết để chơi.','TH_khi',['#a8a298','#ece6dc']);
+ K(5,'sutu','Khỉ Sư Tử Vàng','Leontopithecus nubis','TA',.8,0,6,'quamay','Bờm vàng cam như sư tử con.','Cả gia đình thay nhau cõng con.','TH_sutukhi',['#e08a24','#ffd08a']);
+ // thú sẵn có cũng biết leo cây
+ for(const k of['soccay','socthong','socbay','gautrucdo','cayhuong','choncattai','linhmieu','baobong','sd_soc','sd_vooc'])if(id.get(k))id.get(k).leo=1;
+ // ---------- Cây Thế Giới
+ const Y=(c,i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'wt_'+i,n,l,r,z,d,h,food,look,trait,mau,{...o,troi:1});s.cay=c;if(o.leo)s.leo=1;return s};
+ const F=(c,i,n,l,t,z,den,look,trait,leaf,bark,o={})=>{const q={id:'wt_'+i,w:0,k:o.nam?'nam':'tv',n,l,r:o.nam?'PH':'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den,cay:c};S.push(q);id.set(q.id,q)};
+ F(1,'tochim','Dương Xỉ Tổ Chim','Asplenium gigas','broadleaf',1.5,1.4,'Lá bản to xòe thành chiếc tổ hứng lá rụng.','Mỗi khóm là một khu vườn nhỏ cho ốc và ếch.','#4c8c34,#9ccc5c','#5a4a34');
+ F(1,'sungbam','Sung Bám Cành','Ficus epiphytica','broad',5.6,.7,'Rễ ôm lấy cành của Cây Thế Giới.','Quả chín quanh năm nuôi khỉ và hồng hoàng.','#3f7a30,#6a9c42,#94bc5c','#7a6a54',{fr:'#e0803a'});
+ F(1,'quyetnen','Thảm Quyết Tán','Nephrolepis arboris','fernlow',.7,2.2,'Thảm lá mềm phủ kín mặt cành.','Giữ nước mưa cho cả tầng.','#4f8f3a,#98c862','#4a5a34');
+ F(2,'lanho','Lan Hồ Điệp Khổng Lồ','Phalaenopsis gigas','flower',1.5,1.9,'Hoa trắng hồng to bằng chiếc mũ.','Tỏa hương lúc chạng vạng.','#4a8a4a,#7ab07a','#4a5a34',{fl:'#f4b0d4'});
+ F(2,'lanvang','Lan Vũ Nữ Vàng','Oncidium arboris','flower',1.2,1.7,'Chùm hoa vàng như váy xòe.','Ong lạ mới biết cách mở hoa.','#5a8a3a,#94b85a','#4a5a34',{fl:'#ffc82a'});
+ F(2,'tutang','Tử Đằng Tầng Mây','Wisteria arboris','weep',4.4,.8,'Chùm hoa tím rủ từ mái vòm.','Cả tầng tím ngắt mỗi độ trăng tròn.','#9a7ae0,#c4a4f0,#e4d4ff','#6a5648');
+ F(3,'duanuoc','Dứa Nước Trời','Bromelia caeli','agave',1.3,1.8,'Lá xếp thành bát chứa nước mưa.','Ếch con lớn lên trong từng chiếc bát.','#3a9a7a,#8ad8a8,#e87a6a','#4a5a34');
+ F(3,'lausuong','Lau Sương','Miscanthus nebulae','reed',1.5,1.7,'Bông trắng đọng đầy giọt sương.','Lọc sương mù thành nước cho cả cây.','#8ab49a,#cfe4d4','#4a5a34',{fl:'#f4fbff'});
+ F(3,'lieusuong','Liễu Sương','Salix nebulae','weep',5.2,.6,'Cành rủ xanh bạc.','Mỗi chiếc lá giữ đúng một giọt nước.','#7ac0a4,#b4e4d0,#e4fff4','#7a7a70');
+ F(4,'denTroi'.toLowerCase(),'Nấm Đèn Trời','Lucerna caeli','mush',6.4,.9,'Mũ tím sẫm, phiến sáng xanh ngọc.','Soi sáng cả tầng thứ tư ngày cũng như đêm.','#4a3a8a','#8a7ca8',{gl:'#5affe0',nam:1});
+ F(4,'namchuong','Nấm Chuông Vàng','Campanella arboris','mini',.7,2,'Cụm chuông nhỏ sáng vàng.','Rung lên khi có bước chân tới gần.','#ffd06a','#e8dcc0',{nam:1});
+ F(4,'sancay','San Hô Vỏ Cây','Ramaria arboris','coral',1.6,1.2,'Nhánh hồng cam như san hô.','Phân hủy vỏ già để cây lớn thêm.','#ff9a7a,#ffd0b0','#e88a6a',{nam:1});
+ F(5,'canhvang','Chồi Vàng Thế Giới','Yggdrasil aureum','broad',6.2,.9,'Lá vàng óng như dát kim loại.','Chồi non của chính Cây Thế Giới.','#e8b02a,#ffd45a,#fff0a0','#b89a6a',{fr:'#ff7a4a'});
+ F(5,'hoavuong','Hoa Vương Miện Mây','Corona nubis','flower',1.5,1.9,'Hoa trắng viền vàng.','Nở khi mây chạm vào.','#7aa85a,#b4d484','#4a5a34',{fl:'#fff4c8'});
+ F(5,'comaytrang','Cỏ Lông Mây','Stipa caeli','reed',1,1.9,'Sợi bạc phất phơ trong gió cao.','Hạt bay đi khắp hành tinh từ đây.','#b8d8b0,#eef8e8','#4a5a34',{fl:'#ffffff'});
+ const kk=(c,i,n,l,r,z,h,food,look,trait,f,t,o={})=>Y(c,i,n,l,r,z,o.d||0,h,food,look,trait,{f,t,ec:o.ec||'#8a5a24',g:{nl:.32,lg:.84,hd:1.12}},{...o,leo:1});
+ kk(1,'vuontay','Vượn Tay Trắng','Hylobates arboris','TV',1.4,6,'wt_sungbam','Lông vàng kem, bàn tay trắng.','Chuyền cành nhanh hơn người chạy.','TH_vuon',['#c8a06a','#f8f0dc']);
+ kk(1,'socdo','Sóc Khổng Lồ Đỏ','Ratufa arboris','TV',1.1,6,'wt_sungbam','Lưng đỏ rượu, bụng kem, đuôi dài gấp rưỡi thân.','Làm tổ to như chiếc thuyền trên chạc cây.','TH_sutukhi',['#7a2a1a','#f0d0a0'],{ec:'#1c120c'});
+ Y(1,'hongh','Hồng Hoàng Cổ Thụ','Buceros arboris','TA',1.7,0,6,'wt_sungbam','Mỏ vàng đội mũ sừng, cánh sọc trắng.','Chim trống bịt kín cửa tổ để bảo vệ mẹ con.',null,{tu:'hongmoang',c:{c:'#1c1c20',c2:'#f4ecd8',head:'#1c1c20',beak:'#ffb02a'}});
+ Y(1,'ocla','Ốc Ngọc Cành Cao','Amphidromus arboris','TV',.8,0,5,'wt_quyetnen','Vỏ vàng chanh sọc xanh.','Để lại vệt nhớt óng ánh trên vỏ cây.',null,{tu:'ocvom',c:{c:'#e8d84a',c2:'#fff8d0'}});
+ Y(2,'buomtien','Bướm Tiên Khổng Lồ','Ornithoptera arboris','TV',1.7,0,9,'wt_lanho,wt_lanvang','Cánh xanh ngọc viền đen, sải rộng hai mét.','Thụ phấn cho lan ở mọi tầng.',null,{tu:'buomxanh',c:{c:'#1a1a1c',w1:'#0f8a6a',w2:'#3ae0a8',w3:'#f0ffd0'}});
+ Y(2,'chimruoi','Chim Ruồi Hồng Ngọc','Trochilus arboris','TV',.5,0,10,'wt_lanvang,wt_lanho','Họng đỏ ngọc, lưng xanh ánh kim.','Đập cánh tám mươi nhịp mỗi giây.',null,{tu:'ruoicong',c:{c:'#1f8a5a',c2:'#ffffff',head:'#e8203a',beak:'#1c1c1c'}});
+ Y(2,'bonguahoa','Bọ Ngựa Hoa Lan','Hymenopus gigas','AT',1.5,3,2,'wt_buomtien,wt_chimruoi','Trắng hồng, chân như cánh hoa.','Đứng yên giữa chùm lan, bướm tự bay tới.',null,{tu:'bongua',c:{c:'#fbe4ee',c2:'#f4a0c4'}});
+ kk(2,'luoitien','Lười Tiên','Choloepus arboris','TV',1.3,3,'wt_tutang','Lông vàng rơm, hoa lan mọc trên lưng.','Ngủ mười tám tiếng, tỉnh dậy để ngắm hoa.','TH_luoi',['#b89a5a','#f4e8c8'],{ec:'#2a1a10'});
+ Y(3,'echsuong','Ếch Sương Ngọc','Hyla nebulae','AT',.7,0,8,'wt_chuonsuong','Xanh ngọc trong suốt, thấy cả tim đập.','Tiếng kêu nghe như chuông gió.',null,{tu:'echcanhla',c:{c:'#3ac89a',c2:'#e8fff4',c3:'#1a8a6a'}});
+ Y(3,'chuonsuong','Chuồn Chuồn Sương','Aeshna nebulae','AT',1.1,0,9,'','Cánh đọng sương lấp lánh.','Bay thành vòng quanh hồ trên cành.',null,{tu:'chuonla',c:{c:'#4ab8d8',c2:'#e0fbff'}});
+ Y(3,'congsuong','Công Sương','Pavo nebulae','TA',2.6,0,3,'wt_chuonsuong,wt_duanuoc','Đuôi dài xanh lam đọng sương.','Xòe đuôi để hứng nước rồi uống.',null,{tu:'phuongcong',c:{c:'#1f6ac8',c2:'#8af0e0',c3:'#e8d070'}});
+ Y(3,'kysuong','Kỳ Nhông Hồ Trời','Ambystoma caeli','AT',1.2,0,4,'wt_echsuong','Hồng phấn, mang lông vũ tím.','Cả đời chưa từng xuống mặt đất.',null,{m:['quad',{L:1.5,H:.26,R:.17,neck:.16,up:.14,head:.42,hr:.17,tail:1.5,tr:.1,tup:.05,c:'#f8b8c8',c2:'#fff0f4',c3:'#e890b0',pat:'mottle',bare:1,leg:.07,ec:'#1a1418',frill:['#b86ad8','#f0d0ff']}]});
+ Y(4,'bohung','Bọ Hung Hercules','Dynastes arboris','PH',1.7,1,4,'wt_sancay','Sừng dài hơn thân, vỏ ánh đồng.','Vật nhau tay đôi trên mũ nấm.',null,{tu:'bohungq',c:{c:'#6a5a1c',c2:'#e8d05a'}});
+ Y(4,'ngaisang','Ngài Đèn Lồng','Actias arboris','TV',1.5,0,10,'wt_dentroi','Cánh lục bảo có đốm mắt sáng.','Bay theo hàng như dãy đèn trôi.',null,{tu:'ngaiso',c:{c:'#f4fff0',w1:'#5ae0b0',w2:'#b8ffd8',w3:'#ffe07a'}});
+ Y(4,'ongnen','Ong Nến','Apis lucerna','TV',.8,2,12,'wt_dentroi,wt_namchuong','Bụng phát sáng vàng.','Mật của nó cháy được cả đêm.',{f:'Bee'},{m:['arth',{hover:1,c:'#ffc23a'}],tox:'c'});
+ Y(4,'tackedem','Tắc Kè Dạ Quang','Gekko lucernae','AT',1.2,1,4,'wt_ngaisang,wt_ongnen','Lam tím, chấm cam phát sáng.','Bám ngược dưới mũ nấm chờ ngài.',null,{tu:'tackelc',leo:1,c:{c:'#4a5ad8',c2:'#c8d0ff',c3:'#ff8a3a',ec:'#ffd04a'}});
+ Y(5,'daibangv','Đại Bàng Vương Miện','Harpia caeli','AT',4.2,4,2,'wt_khitrang','Mào lông trắng dựng, vuốt to hơn tay gấu.','Làm tổ ở chạc cao nhất, nhìn thấy cả hành tinh.',null,{tu:'daibangm',c:{c:'#5a5048',c2:'#f8f4ea',head:'#e8e4dc',beak:'#ffb83a'}});
+ kk(5,'khitrang','Bạch Hầu Canh Quả','Trachypithecus caeli','TV',1.6,7,'wt_canhvang','Lông trắng ánh vàng, mặt sẫm.','Canh giữ Hạt Giống Thế Giới từ đời này qua đời khác.','TH_vooc',['#f0e8d4','#ffffff'],{ec:'#4a8ae0'});
+ Y(5,'huouvang','Hươu Gạc Vàng','Cervus aureus','TV',3.2,0,3,'wt_comaytrang,wt_hoavuong','Gạc như cành cây dát vàng.','Bước tới đâu cỏ mọc tới đó.',{f:'TH_nai',t:['#d8a84a','#fff4d8'],ec:'#5a3a10'});
+ // ---------- khổng lồ quanh gốc
+ const G=(i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'wt_'+i,n,l,r,z,d,h,food,look,trait,mau,{...o,gz:z,klo:1});s.ctg=1;return s};
+ G('khidotco','Khỉ Đột Cổ Đại','Gigantopithecus arboris','TV',7,4,3,'chuoirung,dacothu','Cao bằng ngôi nhà hai tầng, lưng phủ rêu bạc.','Coi mình là người gác gốc cây.',{f:'TH_dot',t:['#3a2c1e','#b8b4a0'],ec:'#c86a1a',g:{nl:.12,lg:.8,hd:1.05}});
+ G('voico','Voi Cổ Ngà Thẳng','Palaeoloxodon arboris','TV',11,3,4,'dacothu,codau','Ngà thẳng dài sáu mét, vai cao hơn ngọn cọ.','Mở đường cho mọi loài khác quanh Cây Thế Giới.',{f:'TH_voi',t:['#6a6054','#a89c8c'],ec:'#6a4a24'});
+ G('huouco','Hươu Gạc Lớn','Megaloceros arboris','TV',7,2,5,'raydat,quyetdat','Cặp gạc rộng bốn mét, dây leo quấn quanh.','Mùa đông rụng gạc, sóc tha về làm tổ.',{f:'TH_nai',t:['#6a4426','#e8d4b0'],ec:'#2a1810',add:[['la',{c:'#5a8a3a',h:.62,w:.5}]]});
+ G('luoidat','Lười Đất Khổng Lồ','Megatherium arboris','TV',7.5,3,2,'dacothu,chuoirung','Thân như con voi, vuốt dài như lưỡi liềm.','Đứng trên hai chân để kéo cả cành xuống.',{f:'TH_gau',t:['#8a6238','#d8b888'],ec:'#3a2414'});
+ G('ruarung','Rùa Cõng Rừng','Meiolania arboris','TV',13,1,2,'quyetdat,raydat','Mai phủ kín cây con và rêu.','Đi một vòng quanh gốc cây mất đúng một năm.',null,{tu:'tt_huyenvu',c:{c:'#5a6a3a',c2:'#a8b87a',c3:'#3a4424',shell:{c:'#6a5a34',c2:'#a89a55',top:'garden'}}});
+ G('longreu','Long Cổ Rêu','Brachiosaurus arboris','TV',30,2,2,'chodo,dacothu','Cổ vươn tới tận tầng tán thứ nhất.','Chim làm tổ trên lưng nó mà nó không hay.',{f:'Apatosaurus',t:['#5a6a4a','#d0d0a0'],g:{gi:1.1},add:[['coDoi',{c:'#6f9a3a'}]]});
+ G('retto','Rết Tổ','Arthropleura arboris','PH',6,3,2,'','Giáp nâu đỏ, dài hơn chiếc xe.','Dọn lá mục dưới gốc, hiền hơn vẻ ngoài.',null,{tu:'retdot',c:{c:'#6a2a1a',c2:'#d8904a',leg:'#e8b05a'}});
+ G('chuonto','Chuồn Chuồn Tổ','Meganeura arboris','AT',3.4,2,5,'','Sải cánh ba mét, mắt xanh như ngọc.','Tổ tiên còn sót lại của mọi loài chuồn chuồn.',null,{tu:'chuonla',c:{c:'#8a4a2a',c2:'#f0d08a'}});
+ G('senui','Ốc Sên Núi','Achatina montis','TV',5.5,0,3,'quyetdat','Vỏ xoắn cao như túp lều.','Khỉ con hay ngồi trên vỏ đi nhờ.',null,{tu:'ocvom',c:{c:'#a8743a',c2:'#f0dcb0'}});
+ G('hothieng','Hổ Thiêng Rừng Già','Panthera arboris','AT',5.5,5,1,'wt_huouco','To bằng con voi nhỏ, vằn phát sáng nhạt.','Chỉ săn kẻ làm hại Cây Thế Giới.',{f:'TH_ho',t:['#c8741e','#f8ecd4','#17100c'],pat:'stripe',ec:'#6affc0'});
 };
