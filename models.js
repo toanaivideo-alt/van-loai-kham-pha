@@ -47,19 +47,20 @@ function skin(o){const c=C(o.c),c2=C(o.c2||o.c),c3=C(o.c3||o.c2||o.c),q=new THRE
  q.lerp(c3,m);if(o.c2&&o.belly!==0)q.lerp(c2,smooth(-.25,-.8,up)*.95);
  q.multiplyScalar(.86+.28*noise(p.x*11,p.y*11,p.z*11));return q}}
 // thân ống uốn theo đường cong; R: danh sách bán kính [cao, rộng] hoặc số
-const PKIND={spot:1,leaf:2,stripe:3,band:4,side:5,saddle:6,bark:7,rib:8,ring:9,mottle:10};
+const PKIND={vay:12,thoi:11,spot:1,leaf:2,stripe:3,band:4,side:5,saddle:6,bark:7,rib:8,ring:9,mottle:10};
 function loft(P,R,o={}){const N=QL===1?o.n||48:Math.max(4,Math.round((o.n||48)*QL)),M=QL===1?o.m||20:Math.max(5,Math.round((o.m||20)*Math.min(1,QL*1.15))),cv=new THREE.CatmullRomCurve3(P.map(p=>V(...p)),false,'centripetal');
  const rh=R.map(r=>r.length?r[0]:r),rw=R.map(r=>r.length?r[1]:r),pos=[],col=[],uv=[],ix=[],PK=BAKE&&!o.col&&!o.mat?PKIND[o.pat]||0:0,PP=PK?[]:null,sk=o.col||skin(PK?{...o,pat:''}:o);
  let nrm=V(0,1,0);const len=cv.getLength();const T=V();
  for(let i=0;i<=N;i++){let t=i/N;if(!o.open)t=.5-.5*cos(PI*t)*(.55+.45*Math.abs(cos(PI*t)));const p=cv.getPoint(t);T.copy(cv.getTangent(clamp(t,.001,.999)));
   if(!i&&Math.abs(T.y)>.92)nrm.set(-1,0,0);nrm.addScaledVector(T,-nrm.dot(T)).normalize();const b=V().crossVectors(T,nrm).normalize();
+  let nrm0=nrm;if(o.tw){const w=o.tw(t),c=cos(w),s=sin(w),n0=nrm.clone();nrm0=n0.clone().multiplyScalar(c).addScaledVector(b,s);b.multiplyScalar(c).addScaledVector(n0,-s)}
   const cap=o.open?1:Math.sqrt(clamp(1-Math.pow(Math.max(0,1-Math.min(t,1-t)/(o.cap||.03)),2)))||0;
   const h=spl(rh,t)*cap,w=spl(rw,t)*cap;
-  for(let j=0;j<=M;j++){const a=j/M*TAU,k=o.rib?o.rib(a,t):1,ca=cos(a),sa=sin(a),q=p.clone().addScaledVector(nrm,ca*h*k).addScaledVector(b,sa*w*k);
+  for(let j=0;j<=M;j++){const a=j/M*TAU,k=o.rib?o.rib(a,t):1,ca=cos(a),sa=sin(a),q=p.clone().addScaledVector(nrm0,ca*h*k).addScaledVector(b,sa*w*k);
    if(o.lump){const l=(noise(q.x*o.lf||q.x*5,q.y*(o.lf||5),q.z*(o.lf||5))-.5)*o.lump;q.addScaledVector(nrm,ca*l).addScaledVector(b,sa*l)}
-   pos.push(q.x,q.y,q.z);const up=ca*nrm.y+sa*b.y,c=sk(t,a,q,up);if(PK){const z=o.ps||1;PK===4||PK===9?PP.push(t*z,0,0,up):PK===8?PP.push(a,0,0,up):PK===7?PP.push(q.x,q.y,q.z,up):PP.push(q.x*z,q.y*z,q.z*z,up)}col.push(c.r,c.g,c.b);uv.push(t*len*3,j/M*2)}}
+   pos.push(q.x,q.y,q.z);const up=ca*nrm.y+sa*b.y,c=sk(t,a,q,up);if(o.vay&&PK){PP.push(t*o.vay,ca,sa,ca)}else if(PK){const z=o.ps||1;PK===4||PK===9?PP.push(t*z,0,0,up):PK===8?PP.push(a,0,0,up):PK===7?PP.push(q.x,q.y,q.z,up):PP.push(q.x*z,q.y*z,q.z*z,up)}col.push(c.r,c.g,c.b);uv.push(t*len*3,j/M*2)}}
  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;ix.push(a,a+1,b,b,a+1,b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();if(PK)g.userData.pt={P:PP,c:C(o.c3||o.c2||o.c),k:PK+(o.c2&&o.belly!==0?16:0)};
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();if(PK)g.userData.pt={P:PP,c:C(o.c3||o.c2||o.c),k:PK+(o.c2&&o.belly!==0?16:0)+(o.vay?32:0)};
  const n=g.attributes.normal;for(let i=0;i<=N;i++){const a=i*(M+1),b=a+M,x=n.getX(a)+n.getX(b),y=n.getY(a)+n.getY(b),z=n.getZ(a)+n.getZ(b),l=Math.hypot(x,y,z)||1;n.setXYZ(a,x/l,y/l,z/l);n.setXYZ(b,x/l,y/l,z/l)}
  const m=mesh(g,o.mat||vm(o));m.userData.cv=cv;return m}
 // mặt lưới tham số: f(u,v) -> [x,y,z], màu g(u,v)
@@ -214,7 +215,7 @@ B.bat=o=>{const g=new THREE.Group(),A=[];g.add(loft([[-.42,-.08,0],[-.15,0,0],[.
  both(s=>g.add(tube([[-.4,-.1,s*.06],[-.5,-.2,s*.08],[-.6,-.2,s*.08]],.022,.01,'#43304f')));g.rotation.set(.62,0,.2);g.userData.float=1;g.userData.anim=t=>A.forEach(f=>f(t));return g};
 // ===== RẮN, LƯƠN, RỒNG, GIUN, RẾT: thân dựng lại mỗi khung hình
 function living(g,make,every=1){let k=0,cur=make(0);g.add(cur);return t=>{if(!BAKE&&k++%every)return;const n=make(t);cur.geometry.dispose();cur.geometry=n.geometry;n.material!==cur.material&&n.material.dispose()}}
-B.snake=o=>{const g=new THREE.Group(),A=[],sw=o.swim,M=vm({metal:o.metal,rough:o.metal?.2:.42,bump:.02}),L=sw?4.6:6;
+B.snake=o=>{if(o.ran)return ranCan(o);const g=new THREE.Group(),A=[],sw=o.swim,M=vm({metal:o.metal,rough:o.metal?.2:.42,bump:.02}),L=sw?4.6:6;
  const pt=(u,t)=>{if(sw){const x=(u-.5)*L,amp=.12+.42*u;return[-x*.72,sin(u*7-t*1.5)*amp*.85+(o.sky?sin(u*3)*.4:0),cos(u*7.4-t*1.5)*amp]}
   if(MV)return[(.42-u)*5.4,.15+.32*smooth(.13,0,u),.4*sin(u*11-t*3)*smooth(0,.16,u)];const q0=[.12,.5,.1];if(u<.2){const k=u/.2,e=smooth(0,1,k);return[lerp3(.8,q0[0],Math.pow(k,1.6)),lerp3(1.35,q0[1],e)+.12*sin(k*PI),lerp3(sin(t*.9)*.12,q0[2],k)]}const v=(u-.2)/.8,an=.7+v*14.2,rd=.16+.98*Math.pow(v,.75);return[cos(an)*rd,.15+.35*Math.pow(1-smooth(0,.55,v),1.2)+.008*sin(t+v*9),sin(an)*rd*.92]};
  const Rf=sw?(o.sky?[[.13,.1],[.2,.09],[.22,.08],[.2,.07],[.14,.05],[.03,.02]]:[[.13,.12],[.17,.13],[.17,.12],[.14,.09],[.09,.05],[.02,.02]]):(o.hood?[.08,[.1,.3],.1,.15,.16,.165,.16,.15,.13,.1,.05,.015]:[.1,.14,.15,.1,.02]);
@@ -230,16 +231,54 @@ B.snake=o=>{const g=new THREE.Group(),A=[],sw=o.swim,M=vm({metal:o.metal,rough:o
  A.push(t=>{const a=V(...pt(0,t)),b=V(...pt(sw?.03:.04,t)),d=a.clone().sub(b).normalize();h.position.copy(a);if(sw)h.quaternion.setFromUnitVectors(V(1,0,0),d);else h.rotation.set(0,MV?0:sin(t*.9)*-.12,-.12)});
  g.userData.float=sw;g.userData.anim=t=>A.forEach(f=>f(t));return g};
 
-B.worm=o=>{const g=new THREE.Group(),A=[],M=vm({rough:.55,bump:.03}),pt=(u,t)=>{const k=u;return[1.1-Math.pow(1-k,1.0)*0-1.9*sin(k*2.1)*.9+.6*k,-.35+2.15*sin(PI*clamp(k*.8+.0))*.95,sin(t*.7+k*3)*.1*k]};
- const P=(u,t)=>[-1.5+2.1*u+.15*sin(t*.6)*u,-.5+2.5*Math.pow(sin(PI*.62*u),.85),sin(t*.7+u*3)*.14*u];
- A.push(living(g,t=>loft(Array.from({length:14},(_,i)=>P(i/13,t)),[.52,.54,.55,.54,.5,.47,.5],{c:o.c,c3:'#5f261e',c2:o.c2,n:190,m:32,open:1,mat:M,rib:(a,u)=>1+.05*Math.pow(Math.abs(sin(u*62)),.6)-.03}),2));
- const h=grp();g.add(h);h.add(mesh(new THREE.CircleGeometry(.46,36),mat('#33100f',{r:.4}),[.02,0,0],1,[0,PI/2,0]));
- for(let i=0;i<8;i++){const a=i/8*TAU,p=grp();p.rotation.x=a;const q=grp([0,.4,0]);q.add(sheet((u,v)=>{const b=(v-.5)*2,w=.24*Math.pow(1-u*.92,.55)*(1+.35*sin(u*PI));return[u*.62,u*.28+u*u*.12-(b*b)*.05,b*w]},(u,v)=>mix(C(o.mouth),C(o.c),smooth(.7,1,Math.abs(v-.5)*2)*.8+u*.25),18,10,vm({side:DS})));
-  const l=[];for(let j=0;j<46;j++){const u=rr(.05,.85);l.push({p:[u*.6,u*.27-.01,rr(-.14,.14)*(1-u*.5)],q:qUp(V(.5,-1,rr(-.3,.3))),s:rr(.1,.2)})}q.add(fur(l,1,'#fff2d8',o.mouth,.07));p.add(q);h.add(p);A.push(t=>q.rotation.z=.12+sin(t*1.2+i*.5)*.14)}
+// giun cày: thân có đốt, vành sinh dục, miệng cánh hoa. MV=3 là lúc chết: trườn cả thân lên mặt cát rồi xẹp xuống
+B.worm=o=>{const g=new THREE.Group(),A=[],M=vm({rough:.36,bump:.02}),c1=C(o.c),c2=C(o.c2),cv=C(o.vanh||'#d8785a'),c3=C('#5f261e');
+ const S0=(u,t)=>[-1.5+2.1*u+.15*sin(t*.6)*u,-.5+2.5*Math.pow(sin(PI*.62*u),.85),sin(t*.7+u*3)*.14*u];
+ const D0=(()=>{const n=40,P=[[0,0]];for(let i=0;i<n;i++){const u=i/n,a=.85*sin(u*7.2+.5)+.4*sin(u*3.1+2);P.push([P[i][0]+cos(a)*5.6/n,P[i][1]+sin(a)*5.6/n])}const m=P[n];return P.map(p=>[p[0]-m[0]*.52,p[1]-m[1]*.4])})();
+ const P=(u,t)=>{if(MV!==3)return S0(u,t);const x=clamp(u)*40,i=Math.min(39,x|0),f=x-i;return[lerp3(D0[i][0],D0[i+1][0],f),.29+.05*sin(u*9),lerp3(D0[i][1],D0[i+1][1],f)]};
+ const N=o.dot||44,rib=(a,u)=>{const q=(u*N)%1,k=Math.pow(sin(PI*q),.5);return(MV===3?.94:1)*(.9+.12*k)+(u>.62&&u<.74?.07:0)};
+ A.push(living(g,t=>loft(Array.from({length:18},(_,i)=>P(i/17,t)),MV===3?[[.05,.05],[.24,.34],[.31,.5],[.32,.53],[.33,.55],[.3,.5],[.27,.46],[.29,.48]]:[.5,.53,.55,.55,.54,.5,.47,.5],{n:240,m:34,open:1,mat:M,rib,col:(t,a,p,up)=>{const q=(t*N)%1,b=smooth(-.2,-.85,cos(a)),n=noise(p.x*5,p.y*5,p.z*5);const c=c1.clone().lerp(c3,(1-Math.pow(sin(PI*q),.4))*.6).lerp(c2,b*.75);if(t>.6&&t<.76)c.lerp(cv,smooth(.6,.63,t)*smooth(.76,.73,t)*.85);return c.multiplyScalar(.82+.34*n)}}),1));
+ const h=grp();g.add(h);h.add(mesh(new THREE.CircleGeometry(.46,36),mat('#33100f',{r:.3}),[.02,0,0],1,[0,PI/2,0]));
+ for(let i=0;i<8;i++){const a=i/8*TAU,p=grp();p.rotation.x=a;const q=grp([0,.4,0]);q.add(sheet((u,v)=>{const b=(v-.5)*2,w=.26*Math.pow(1-u*.92,.55)*(1+.35*sin(u*PI));return[u*.62,u*.28+u*u*.12-(b*b)*.05,b*w]},(u,v)=>mix(mix(C(o.mouth),C(o.c),smooth(.7,1,Math.abs(v-.5)*2)*.8+u*.25),C('#7a1f1a'),smooth(.35,0,u)*.7),18,10,vm({side:DS,rough:.4})));
+  const l=[];for(let j=0;j<30;j++){const u=rr(.08,.85);l.push({p:[u*.6,u*.27-.01,rr(-.14,.14)*(1-u*.5)],q:qUp(V(-.35,-1,rr(-.2,.2))),s:[.014,rr(.05,.1),.014]})}q.add(inst(CONE,mat('#fff2d8',{r:.3}),l));p.add(q);h.add(p);A.push(t=>q.rotation.z=MV===3?-.62-.35*Math.max(0,cos(a))*1.1+.2*sin(i*2.3):.12+sin(t*1.2+i*.5)*.14)}
  for(let r=0;r<2;r++){const l=[];for(let i=0;i<22;i++){const a=i/22*TAU;l.push({p:[.05-r*.02,cos(a)*(.42-r*.1),sin(a)*(.42-r*.1)],q:qUp(V(.6,-cos(a),-sin(a))),s:[.025,.13,.025]})}h.add(inst(CONE,mat('#f6e8cf',{r:.3}),l))}
- A.push(t=>{const a=V(...P(1,t)),b=V(...P(.96,t));h.position.copy(a);h.quaternion.setFromUnitVectors(V(1,0,0),a.sub(b).normalize())});
- g.add(loft([[-1.5,-.12,0],[-1.5,.02,0],[-1.5,.12,0]],[1.15,1,.55],{c:'#c4703f',c3:'#a4552e',pat:'mottle',lump:.12,n:30,m:44,open:1}));for(let i=0;i<14;i++){const a=rnd()*TAU,r=rr(.8,1.3);g.add(ball(mat('#a85a34',{flat:1,r:1}),[-1.5+cos(a)*r,.02,sin(a)*r],rr(.05,.14)))}
+ A.push(t=>{const a=V(...P(1,t)),b=V(...P(.96,t));h.position.copy(a);h.quaternion.setFromUnitVectors(V(1,0,0),a.sub(b).normalize());h.scale.set(1,MV===3?.66:1,1)});
+ const go=grp();g.add(go);go.add(loft([[-1.5,-.12,0],[-1.5,.02,0],[-1.5,.12,0]],[1.15,1,.55],{c:'#c4703f',c3:'#a4552e',pat:'mottle',lump:.12,n:30,m:44,open:1}));for(let i=0;i<14;i++){const a=rnd()*TAU,r=rr(.8,1.3);go.add(ball(mat('#a85a34',{flat:1,r:1}),[-1.5+cos(a)*r,.02,sin(a)*r],rr(.05,.14)))}
+ A.push(()=>go.scale.set(1,MV===3?.12:1,1));g.userData.them={chet:1};
  g.userData.anim=t=>A.forEach(f=>f(t));return g};
+// ---------- rắn cạn: thân dài uốn khúc, khúc sau trườn đúng vệt khúc trước, có vảy lưng và vảy bụng
+const UON=(th,n=256)=>{const X=[0],Z=[0];for(let i=0;i<n;i++){const a=th*sin((i+.5)/n*TAU);X.push(X[i]+cos(a)/n);Z.push(Z[i]+sin(a)/n)}const c=X[n],mz=(Math.min(...Z)+Math.max(...Z))/2;const f=s=>{const k=Math.floor(s),q=(s-k)*n,i=q|0,r=q-i;return[k*c+lerp3(X[i],X[i+1]??X[i],r),lerp3(Z[i],Z[i+1]??Z[i],r)-mz]};f.c=c;return f};
+const UDI=UON(.86),UNGHI=UON(1.32);
+function ranCan(o){const g=new THREE.Group(),A=[],L=10,R0=L/(2.36*(o.mong||21)),W=(o.khuc||2.1)*1.25,PD=TAU/3,la=L/W,cu=o.hood?.15:.075,nang=o.hood?1.5:.42;
+ const CHET=(()=>{const n=60,P=[[0,0]];for(let i=0;i<n;i++){const u=i/n,a=1.15*sin(u*9.4+.6)+.75*sin(u*17+2.1)+.3;P.push([P[i][0]-cos(a)*L/n,P[i][1]+sin(a)*L/n])}let mx=0,mz=0;for(const p of P){mx+=p[0]/P.length;mz+=p[1]/P.length}return u=>{const x=clamp(u)*n,i=Math.min(n-1,x|0),f=x-i;return[lerp3(P[i][0],P[i+1][0],f)-mx,lerp3(P[i][1],P[i+1][1],f)-mz]}})();
+ const bk=u=>R0*(u<.05?lerp3(.66,.62,u/.05):u<.4?lerp3(.62,1,smooth(.05,.4,u)):u<.68?lerp3(1,.86,smooth(.4,.68,u)):Math.max(.035,.86*Math.pow(1-(u-.68)/.32,.8)));
+ const pt=(u,t)=>{const r=bk(u);if(MV===3){const p=CHET(u);return[p[0],r*.82,p[1]]}
+  const di=MV===1,F=di?UDI:UNGHI,s0=di?t/PD:.62+.012*sin(t*.9),p=F(s0-u*W);let x=(p[0]-F.c*s0)*la+L*.5*F.c,z=p[1]*la*(di?lerp3(.45,1,smooth(0,.22,u)):1),y=r;const k=smooth(cu*1.5,0,u);
+  if(MV===2){const q=sin(PI*clamp(t));x+=1.4*q*smooth(.3,0,u);y+=(nang*.9+.5*q)*smooth(.24,0,u);z*=lerp3(1,1-.7*q,smooth(.3,0,u))}
+  else{const h=di?(o.hood?.5:.2):nang;y+=h*k+(di?0:.03*sin(t*1.1)*k);if(!di&&o.hood)x-=.55*Math.pow(k,1.5)*(1-k)*2;z+=di?0:.12*sin(t*.7)*k}
+  return[x,y,z]};
+ const NP=64,mang=()=>o.hood?(MV===1?1.35:MV===3?1.1:2.9):1;
+ const Rf=()=>Array.from({length:41},(_,i)=>{const u=i/40,r=bk(u),m=lerp3(1,mang(),smooth(.012,.05,u)*smooth(cu*1.05,cu*.62,u)),d=MV===3?.86:1;return[r*(m>1.4?.8:1)*d,r*m*(MV===3?1.1:1.02)]});
+ const xo=u=>MV===3?PI*smooth(.22,.4,u)*smooth(.86,.66,u)+.5*smooth(.1,0,u):0;
+ A.push(living(g,t=>loft(Array.from({length:NP},(_,i)=>pt(i/(NP-1),t)),Rf(),{c:o.c,c2:o.c2,c3:o.c3||o.c,pat:o.pat||'vay',vay:L/(R0*.44),rough:.34,metal:o.metal,n:230,m:20,cap:.006,tw:xo}),1));
+ // sống lưng: bờm lửa hoặc vây
+ if(o.mao){const FM=vm({side:DS,em:o.mao,ei:.5});A.push(living(g,t=>{const cv=new THREE.CatmullRomCurve3(Array.from({length:40},(_,i)=>V(...pt(i/39*.6,t))));return sheet((u,v)=>{const p=cv.getPoint(u*.98),r=bk(u*.6),h=r*(MV===3?.5:1.9)*Math.pow(sin(PI*clamp(u*.9+.08)),.7)*(.7+.3*Math.abs(sin(u*46)));return[p.x-v*h*.5,p.y+r*.8+v*h,p.z+(MV===3?v*r*1.2:0)]},(u,v)=>mix(C(o.mao2||o.c),C(o.mao),v),90,4,FM)},1))}
+ if(o.may){const n=22,I=inst(SPH,glowMat('#4ae8ff',2),Array.from({length:n},()=>({p:[0,0,0],s:.02}))),O=new THREE.Object3D();g.add(I);A.push(t=>{for(let i=0;i<n;i++){const u=.08+i/n*.8,p=pt(u,t);O.position.set(p[0],p[1]+bk(u)*.96,p[2]);O.scale.set(.09,.035,.05).multiplyScalar(R0/.24);O.updateMatrix();I.setMatrixAt(i,O.matrix)}I.instanceMatrix.needsUpdate=true})}
+ // đầu
+ const k=R0*(o.dau||1.55),h=grp(),dd=o.may?{c:o.c,c3:o.c3,pat:'ring',ps:1,rough:.3,metal:1}:{c:o.c,c2:o.c2,c3:o.c3||o.c,pat:'mottle',rough:.34},rong=o.dau>1.6?1.22:1;g.add(h);
+ h.add(loft([[-.75*k,0,0],[-.2*k,.1*k,0],[.45*k,.14*k,0],[1.05*k,.05*k,0],[1.5*k,-.06*k,0]],[[.42*k,.42*k],[.5*k,.78*k*rong],[.46*k,.7*k],[.32*k,.46*k],[.13*k,.2*k]],{...dd,n:40,m:26,cap:.12}));
+ const ham=grp([-.25*k,-.2*k,0]);h.add(ham);ham.add(loft([[0,-.04*k,0],[.6*k,-.09*k,0],[1.2*k,-.05*k,0],[1.62*k,.03*k,0]],[[.2*k,.62*k*rong],[.17*k,.56*k],[.12*k,.36*k],[.05*k,.13*k]],{c:o.c2||o.c,n:26,m:18,rough:.4}));
+ ham.add(loft([[.1*k,.06*k,0],[.8*k,.02*k,0],[1.4*k,.06*k,0]],[[.05*k,.48*k],[.05*k,.36*k],[.03*k,.12*k]],{c:'#c8606a',n:16,m:12,rough:.3}));
+ both(s=>{h.add(ball(mat('#1a100a',{r:.4}),[.58*k,.3*k,s*.5*k],.17*k),ball(mat(o.may?'#ff3020':o.mat||'#e8b030',{r:.05,em:o.may?'#ff3020':o.mat||'#e8b030',ei:.5}),[.6*k,.3*k,s*.55*k],.145*k),ball(mat('#050404',{r:.04}),[.64*k,.3*k,s*.63*k],[.03*k,.12*k,.075*k]),ball(mat('#ffffff',{em:'#ffffff',ei:.9}),[.7*k,.37*k,s*.67*k],.02*k));h.add(loft([[.2*k,.42*k,s*.5*k],[.62*k,.5*k,s*.56*k],[.98*k,.3*k,s*.42*k]],[.05*k,.07*k,.03*k],{c:o.c,n:12,m:8,rough:.4}));h.add(ball(mat('#1a1210'),[1.38*k,.05*k,s*.13*k],.035*k));h.add(loft([[1.05*k,-.1*k,s*.2*k],[1.08*k,-.32*k,s*.2*k],[1.0*k,-.5*k,s*.19*k]],[.05*k,.035*k,.004*k],{c:'#f8f0e0',n:8,m:7}));
+  if(o.sung)h.add(loft([[.45*k,.42*k,s*.42*k],[.4*k,.85*k,s*.5*k],[.22*k,1.25*k,s*.54*k]],[.12*k,.08*k,.006*k],{c:o.sung,c3:'#3a2418',pat:'ring',ps:1.6,n:18,m:9}))});
+ if(o.vuong)for(let i=0;i<7;i++){const a=(i/6-.5)*2.5;h.add(loft([[(-.05+.25*cos(a))*k,.42*k,sin(a)*.5*k],[(-.15+.32*cos(a))*k,(.95+.35*cos(a))*k,sin(a)*.7*k]],[.1*k,.006*k],{c:o.vuong,rough:.25,metal:1,n:10,m:7}))}
+ const lu=grp([.9*k,-.14*k,0]);h.add(lu);lu.add(tube([[0,0,0],[.7*k,.0,0]],.035*k,.028*k,'#2a1420'));both(s=>lu.add(tube([[.68*k,0,0],[.95*k,.02*k,s*.09*k],[1.15*k,.07*k,s*.2*k]],.026*k,.006*k,'#2a1420')));
+ // đuôi: lục lạc
+ if(o.lac){const q=grp();g.add(q);for(let i=0;i<7;i++)q.add(ball(mat(i%2?'#d8c090':'#a8825a',{r:.5}),[-i*.1,0,0],[.085,.085*(1-i*.07),.11*(1-i*.07)]));A.push(t=>{const a=pt(1,t),b=pt(.97,t);q.position.set(a[0],a[1]+.04,a[2]);q.rotation.set(0,Math.atan2(-(b[2]-a[2]),b[0]-a[0]),MV===1||MV===3?0:-.9+.18*sin(t*14))})}
+ A.push(t=>{const a=pt(0,t),b=pt(.035,t),yaw=Math.atan2(-(a[2]-b[2]),a[0]-b[0]);h.position.set(a[0],a[1]+(MV===3?.04:.05*k),a[2]);const ng=MV===2?sin(PI*clamp(t)):MV===3?.55:0;h.rotation.set(MV===3?1.15:0,yaw*(MV===3?1:.45),MV===2?.18*ng:MV===3?0:-.06);ham.rotation.z=-ng*.75-.02;const l=MV===2||MV===3?(MV===3?.9:0):Math.max(0,sin(t*(MV===1?3:TAU/ (period0(o))*2)));lu.scale.set(Math.max(.02,l),1,1);lu.rotation.z=.12*sin(t*9)});
+ g.userData.them={can:1,chet:1,buoc:UDI.c*la};
+ g.userData.anim=t=>A.forEach(f=>f(t));return g}
+const period0=()=>TAU/3;
 B.centi=o=>{const g=new THREE.Group(),n=30,segs=[],A=[];const p=(u,t)=>{const x=2.5-u*5;return[x*.9,.32+.75*Math.pow(smooth(.2,-.02,u),1.2)+.02*sin(u*40-t*5),sin(u*7+t*.6)*.5*smooth(0,.25,u)]};
  const M=vm({gloss:1}),gg=loft([[-.13,0,0],[0,.04,0],[.13,0,0]],[[.1,.17],[.14,.25],[.1,.18]],{c:o.c,c3:o.c2,pat:'side',belly:0,n:18,m:26,cap:.3,mat:M}).geometry;
  for(let i=0;i<n;i++){const s=i<2?.85:1-.45*Math.pow(i/n,3),k=grp();k.scale.setScalar(s);k.add(mesh(gg,M));k.add(ball(mat(o.c2,{r:.3}),[-.11,.1,0],[.03,.05,.13]));const L=[];if(i>0)both(q=>{const l=grp([0,-.02,q*.17],loft([[0,0,0],[.02,.12,q*.2],[-.05,-.05,q*.42],[-.12,-.3,q*.5]],[.035,.032,.02,.005],{c:o.leg,c3:o.c2,pat:'ring',ps:.4,rough:.35,n:22,m:8}));k.add(l);L.push([l,q])});g.add(k);segs.push([k,L])}
@@ -369,7 +408,7 @@ B.vine=o=>{const g=new THREE.Group(),A=[],pt=(k,u)=>{const a=u*9+k*2.1,r=.3+.12*
 
 // Dựng một loài: chuẩn hóa kích thước về khung chung, đặt trên mặt đất hoặc lơ lửng
 function buildSpecies(s,i){seed=1000+i*7919;const g=B[s.m[0]](s.m[1]);g.userData.anim(0);g.updateMatrixWorld(true);const bx=new THREE.Box3();g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry.attributes.position?.count){o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
- const F=g.userData.fit;if(F){bx.min.set(-F/2,Math.min(0,bx.min.y),-F/2);bx.max.set(F/2,F*.8,F/2)}const z=bx.getSize(V()),c=bx.getCenter(V()),k=2.9/Math.max(z.x,z.y*1.12,z.z*.95),w=new THREE.Group(),inr=new THREE.Group();inr.add(g);g.position.sub(V(c.x,g.userData.float?c.y:0,c.z));inr.scale.setScalar(k);w.add(inr);w.userData={anim:g.userData.anim,float:!!g.userData.float,h:z.y*k,r:Math.max(z.x,z.z)*k/2};if(g.userData.float)inr.position.y=Math.max(1.55,z.y*k/2+.12);return w}
+ const F=g.userData.fit;if(F){bx.min.set(-F/2,Math.min(0,bx.min.y),-F/2);bx.max.set(F/2,F*.8,F/2)}const z=bx.getSize(V()),c=bx.getCenter(V()),k=2.9/Math.max(z.x,z.y*1.12,z.z*.95),w=new THREE.Group(),inr=new THREE.Group();inr.add(g);g.position.sub(V(c.x,g.userData.float?c.y:0,c.z));inr.scale.setScalar(k);w.add(inr);w.userData={anim:g.userData.anim,float:!!g.userData.float,them:g.userData.them,h:z.y*k,r:Math.max(z.x,z.z)*k/2};if(g.userData.float)inr.position.y=Math.max(1.55,z.y*k/2+.12);return w}
 function dispose(g){g.traverse(o=>{o.geometry&&o.geometry!==SPH&&o.geometry!==CONE&&o.geometry.dispose();if(o.material){o.material.dispose()}})}
 
 // Bối cảnh từng thế giới
