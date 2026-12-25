@@ -76,3 +76,21 @@ for(const k in RAN){const s=id.get(k);if(!s)continue;const q=s.mau||{},o=s.m[1]|
  for(const k of['gaungua','gautrang','sutucat'])if(id.get(k).mau)id.get(k).mau.pat='';
  for(const k of['mamut','ts_telong2'])if(id.get(k)&&id.get(k).mau)id.get(k).mau.pat='mottle'}
 }
+
+// chim và cá sấu trên mặt đất: mẫu nặn riêng, mỗi loài một bộ màu [nền, phụ, ba, đầu, mỏ, chân]
+{const id=new Map(S.map(s=>[s.id,s])),M={
+ TV_ung:'kenken dieuhau daibang dieusa daibangm cat tt_horus wt_daibangv gl_roc wg_daibangre ck_ung ru_unganui th_kimsi th_loidieu',
+ TV_cu:'cucat cutuyet cumeod cuvach',TV_nhan:'enkiem nhanbien chimbaod sd_yen',TV_haiau:'haiau',
+ TV_se:'hongtoc senho trungda gaotuyet gacat q_chim chimbatve fan_khuou senmayc',TV_mao:'chimgokien',TV_qua:'quabong tt_huginn',
+ TV_vet:'vetba vetmao gl_vetdo',TV_hong:'hongmoang wt_hongh',TV_ruoi:'ruoicong wt_chimruoi fan_hutmat ru_hutmat',TV_ngong:'nganma tm_ngong vitmoc',TV_seu:'tm_seuvan',
+ TV_phuong:'phuongcong tricong t_phuong wt_congsuong tm_congtroi th_bangphuong th_thanhloan'},
+ // màu thứ ba, màu chân cho loài cần khác mặc định
+ X={kenken:['#2e2a2e'],dieuhau:['#2a2e34'],daibang:['#2a1a10'],dieusa:['#1c1416'],daibangm:['#141218'],cat:['#1e2836'],tt_horus:['#e8a82a','#e8b030'],wt_daibangv:['#1c1a1a'],gl_roc:['#24180e'],wg_daibangre:['#2c1c10'],ck_ung:['#2a323c','#8a94a0'],ru_unganui:['#0c0b0d'],th_kimsi:['#b0541a'],th_loidieu:['#ffe85a'],
+ cucat:['#4a3420'],cutuyet:['#7a7a80'],cumeod:['#6a5a8a'],cuvach:['#2e2844'],enkiem:['#16283e'],nhanbien:['#5a6470','#d8302a'],chimbaod:['#14161c'],sd_yen:['#241c18'],haiau:['#16181c','#e8b0a0'],
+ hongtoc:['#4a1a20'],senho:['#2a2420'],trungda:['#e8843a'],gaotuyet:['#2a2a30'],gacat:['#3a2818'],q_chim:['#c85aa0'],chimbatve:['#3a3028'],fan_khuou:['#d8302a'],senmayc:['#e8303a'],chimgokien:['#16161a'],
+ vetba:['#f0c030','#4a4440'],vetmao:['#ffb03a','#6a6068'],gl_vetdo:['#1f4ad8','#4a4440'],hongmoang:['#f6f0e0'],wt_hongh:['#f6f0e0'],ruoicong:['#14402e'],wt_chimruoi:['#12382a'],fan_hutmat:['#1a5a2a'],ru_hutmat:['#1a8a6a'],nganma:['#d8dce4','#2a2a2c'],tm_ngong:['#2a3240','#e8903a'],vitmoc:['#2a4ab0','#e8903a'],tm_seuvan:['#1c1c22','#3a3a3a'],
+ phuongcong:['#f4b83a'],tricong:['#2a2a5a'],t_phuong:['#fff0a0'],wt_congsuong:['#e8d070'],tm_congtroi:['#f4b83a'],th_bangphuong:['#3a7ad8'],th_thanhloan:['#f4c84a']};
+ const sam=(h,k)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('')};
+ for(const f in M)for(const k of M[f].split(' ')){const s=id.get(k);if(!s||s.mau)continue;const o=s.m[1],x=X[k]||[];s.mau={f,tl:[o.c,o.c2,x[0]||sam(o.c,.4),o.head||o.c,o.beak||'#4a4038',x[1]||(f==='TV_ung'?'#e0b040':f==='TV_phuong'?'#c8a060':'#5a4c40')],pat:''}}
+ const CS={casaurung:['#4a4a2a','#c8b888','#262a18'],pk_sauvang:['#8a7440','#e8d8a0','#4a3a1c'],pk_saucat:['#a8865a','#f0dcb0','#5e4426'],pk_saubang:['#8aa4b4','#eef6fa','#4a6474'],pk_saunam:['#5a3f6e','#d8b8e0','#2c1c3a'],pk_gavial:['#5e6238','#dcd4a8','#33361c']};
+ for(const k in CS){const s=id.get(k);if(s&&s.k!=='tv')s.mau={f:k==='pk_gavial'?'TV_gavi':'TV_sau',tl:[...CS[k],'#d88a7a','#000000','#000000'],pat:''}}}
