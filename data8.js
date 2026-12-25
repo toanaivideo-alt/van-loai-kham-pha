@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);addD16(T,id);addVuc(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);addD16(T,id);addD17(T,id);addTK(T,id);addVuc(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -517,6 +517,125 @@ const addD13=(T,id)=>{
 
 // Đợt 16: Đảo Rùa. Hòn đảo trên mai Quy Khư tách khỏi đất liền từ rất lâu: thú lớn hóa lùn, thú nhỏ hóa khổng lồ, chim quên bay, cây cỏ dại hóa thành cây gỗ.
 // o.ov: vùng mai mà loài sống (0 đỉnh sương, 1 rừng huyết rồng, 2 vườn nấm, 3 đồng cúc, 4 vách khô, 5 vành mai rêu)
+// Đợt 17: Địa Tâm, khu Rừng Đồng Xanh. Thân bằng kim loại (kim: s ánh trong khe, g màu gỉ, q cỡ tấm giáp, lượng gỉ, độ sáng khe), cây phân giải khoáng
+const addD17=(T,id)=>{
+ const K=(i,n,l,r,z,d,h,food,look,trait,mau,kim,o={})=>{const s=T(0,'dt_'+i,n,l,r,z,d,h,food,look,trait,mau,{...o,hang:7});s.kim=kim;s.dt=1;if(o.cuoi)s.cuoi=1;return s};
+ K('huou','Hươu Gạc Đồng','Cervus cupreus','TV',2.3,0,7,'dt_xi,dt_co','Mình phủ giáp đồng đỏ, gạc mọc nhánh như tinh thể đồng.','Gặm dương xỉ malachit để lấy đồng đắp gạc. Bước chân kêu như chuông gió.',{f:'TH_nai',t:['#a8562a','#d89a60'],ec:'#4affd0',bo:['White'],add:[['gacdong',{c:'#e08a48',c2:'#3fc0a0'}],['giapdt',{c:'#d07a3e',c2:'#8a4a26',n:10,h:.05}]]},{s:'#ffb45a',g:'#2f9a80',q:[5.2,.8,.9],ch:.44,a:.012});
+ K('soi','Sói Đồng Thanh','Lupus aeneus','AT',1.9,4,4,'dt_huou','Đồng thanh sẫm, bờm là những lưỡi kim loại, răng thép.','Gọi nhau bằng cách gõ vuốt vào đá, cả rừng cùng ngân lên.',{f:'TH_soi',t:['#6e5230','#b08a50'],ec:'#ff5a1a',g:{hd:1.08},add:[['bomtt',{c:'#d8a85a',c2:'#8a6428',l:.3,n:30,w:.075}],['giapdt',{c:'#9a7238',c2:'#5a3c18',n:7,h:.1}]]},{s:'#ff5a1a',g:'#3f8a6a',q:[6,.55,1.3],ch:.42,a:.012});
+ K('mot','Mọt Gỉ','Ferrophagus rubiginosus','PH',.7,0,16,'','Mai sắt gỉ đỏ, sáu chân như đinh rèn.','Nghiền xác kim loại thành bụi quặng nuôi thực khoáng.',null,{s:'#ff8a3a',g:'#a8481c',q:[6.5,.9,.6],ch:.2,a:.01},{tu:'bomun',c:{c:'#8a5a3e',c2:'#c87a48'}});
+ const C=(i,n,l,t,z,den,look,trait,leaf,bark,kim,o={})=>{const q={id:'dt_'+i,w:0,k:'tv',n,l,r:'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den,hang:7,dt:1,kim};S.push(q);id.set(q.id,q)};
+ C('nhanh','Cây Đồng Nhánh','Cuprodendron ramosum','dongnhanh',12,1,'Thân đồng đỏ, cành tách đôi mãi như dương xỉ, ngọn phủ malachit.','Rễ tiết axit làm tan đá, đồng kết tinh dài thêm mỗi năm một gang.','#3fc8a0,#1f8a72','#c06a38',{s:'#5affd0',g:'#2f9a80',q:[3,.9,0]},{glow:1});
+ C('nhanhcon','Cây Đồng Non','Cuprodendron ramosum minor','dongnhanh',4.6,1,'Cây non còn đỏ rực, chưa kịp phủ gỉ xanh.','Mọc ở chỗ có mạch đồng nằm nông.','#5ad8b0,#2f9a80','#d87a40',{s:'#5affd0',g:'#2f9a80',q:[3,.5,0]},{glow:1});
+ C('xi','Dương Xỉ Malachit','Malachitopteris viridis','ximal',1.7,1.8,'Tàu lá xanh ngọc có vân tròn, cứng như đá.','Không có diệp lục. Màu xanh là đồng mà nó ăn từ đá.','#1f9a78,#5ae0b0,#0f5a4c','#1f7a62',{s:'#5affc8',g:'#1f8a70',q:[3,.2,0]});
+ C('co','Cỏ Dây Bạc','Argentofilum crispum','daybac',.8,2.6,'Sợi bạc xoăn mọc thành búi, đầu sợi lấp lánh.','Sợi rung lên khi có tiếng động, nên cả đồng cỏ báo trước kẻ săn mồi.','#e8eef0,#b8c4c8','#c8d0d4',{s:'#c8ffff',g:'#6a8a88',q:[3,.15,0]});
+ C('hoa','Hoa Azurit','Azuriflora caerulea','hoaaz',1.2,.9,'Cụm tinh thể xanh lam xòe như hoa, lõi phát sáng.','Sáng hơn khi rễ chạm tới mạch quặng mới.','#2a5aff,#6ab8ff','#2f6a7a',{s:'#5aa8ff',g:'#1f6a8a',q:[3,.2,0]},{glow:1});
+ for(const s of S)if(s.dt)s.food=(s.food||[]).filter(f=>id.get(f));
+};
+// Bản thiết kế 57 sinh vật Địa Tâm chờ duyệt (chỉ gộp vào khi chạy TK=1)
+const addTK=(T,id)=>{const DTK=globalThis.DTK=[];
+ const KL=(s,g,F,gi,sg,o={})=>({s,g,q:[F,gi,sg],ch:.42,a:.012,...o}),NG=(s,F,sg,o={})=>({n:1,s,g:s,q:[F,0,sg],ch:.4,a:.014,tr:.4,...o});
+ const D=(khu,i,n,z,mau,kim,o={})=>{const q=MTK[i]||[];const s=T(0,'tk_'+i,n,q[5]||'',q[0]||'TV',GTT[i]||z,q[1]??2,q[2]||1,q[3]||'',q[6]||'',q[7]||'',mau,{...o,hang:7});if(q[4])s.hb=q[4];s.kim=kim;s.dt=1;s.khu=Math.min(6,khu);if(khu===7)s.titan=1;if(GTT[i])s.gz=GTT[i];DTK.push(s.id);return s},G=(f,t,x={})=>({f,t,...x});
+// [ăn gì, nguy hiểm, cỡ bầy, thức ăn, nơi ở, tên khoa học, hình dáng, tập tính]
+ const MTK={soc:['TV',0,4,'dt_co,dt_hoa','','Sciurus stanneus','Lông thiếc óng, đuôi xù kêu lách tách.','Giấu hạt đồng vào hốc cây rồi quên, nhờ vậy rừng mọc thêm.'],oc:['TV',0,3,'dt_xi','','Helix tessellata','Vỏ khảm từng ô đồng xanh.','Bò tới đâu mài bóng đá tới đó.'],chim:['TA',1,6,'dt_mot','khi','Campana avis','Ngực rỗng như chuông.','Cả bầy hót thành hòa âm khi có người lạ.'],nhim:['PH',1,2,'dt_mot','','Erinaceus argenteus','Hàng trăm kim bạc rung khẽ.','Cuộn tròn thì kim dựng thẳng, thú săn phải bỏ đi.'],kyda:['AT',4,1,'tk_soc,dt_huou','','Varanus cuprivomus','Da sần phủ gỉ, diềm cổ xanh.','Phun dịch đồng nóng làm chảy giáp con mồi.'],voi:['TV',3,2,'dt_xi,dt_nhanhcon','','Elephas tympanum','Mặt trống đồng đúc liền hai bên sườn.','Giậm chân đánh trống để báo động cho cả rừng.'],
+ linhduong:['TV',1,6,'tk_coqz,tk_hoaqz','','Gazella crystallina','Mình trong như băng, sừng là hai lưỡi thạch anh.','Chạy nhanh tới mức ánh sáng vỡ thành cầu vồng.'],buom:['PH',0,5,'tk_hoaqz','khi','Papilio mica','Cánh là hai lá mica mỏng.','Đậu thành hàng trên trụ pha lê để sưởi.'],nhimtim:['PH',1,3,'tk_coqz','','Erinaceus amethystus','Gai là tinh thể ametit.','Rụng gai nào mọc lại gai ấy to hơn.'],rua:['TV',1,1,'tk_coqz','','Testudo geoda','Mai là một hốc đá đầy tinh thể.','Sống tới khi mai nứt, để lại một hốc ametit.'],ech:['TA',2,3,'tk_buom','','Rana fluorita','Da đổi màu xanh tím theo ánh sáng.','Phun axit làm mờ mắt thú săn.'],ngua:['TV',2,4,'tk_coqz,tk_hoaqz','','Equus opalinus','Bờm nhiều màu như opal.','Đá hậu rất mạnh, cả đàn quay vòng che con non.'],cao:['AT',2,2,'tk_nhimtim,tk_ech','','Vulpes citrinus','Lông vàng chanh gắn tinh thể.','Lừa con mồi bằng ánh phản chiếu.'],thanlua:['AT',4,1,'tk_linhduong,tk_cao','','Salamandra fumifera','Da màu thạch anh khói.','Nung nóng bụng rồi phun lửa một hơi dài.'],tegiac:['TV',4,1,'tk_coqz','','Rhinoceros crystallus','Giáp pha lê dày cả gang.','Húc đổ trụ pha lê để đánh dấu lãnh địa.'],
+ cavang:['TA',0,10,'','nuoc','Carassius aureus verus','Vảy là lá vàng thật.','Bơi thành dòng sáng trên mặt thủy ngân.'],ruavang:['TV',1,2,'tk_rongbac','','Chelonia aurea','Mai vàng ròng.','Lên đảo đẻ trứng rồi lấp bằng cát vàng.'],cakiem:['AT',4,2,'tk_cavang','nuoc','Xiphias wolframi','Mũi kiếm vonfram.','Phóng khỏi mặt thủy ngân đâm con mồi.'],luon:['AT',3,2,'tk_cavang','nuoc','Anguilla platina','Thân bạch kim trơn bóng.','Phun axit khi bị dồn vào chân tường.'],sua:['PH',2,4,'','nuoc','Medusa vitrea','Thân thủy tinh trong suốt.','Trôi theo dòng, sáng lên khi có tiếng động.'],tom:['TA',2,2,'tk_cua','','Alpheus titanus','Càng súng bằng titan.','Búng càng tạo tia lửa làm choáng con mồi.'],cua:['PH',1,5,'tk_rongbac','','Carcinus tantali','Mai xanh tantal.','Dọn sạch xác trên bãi cát vàng.'],nhan:['TA',0,6,'tk_cavang','khi','Sterna titanica','Cánh titan mỏng.','Báo trước khi có sóng thủy ngân.'],cavoi:['TV',3,1,'','nuoc','Balaena platinifera','Khổng lồ, lưng bạch kim nhô khỏi mặt biển.','Tiếng hát của nó làm mặt thủy ngân gợn thành hoa văn.'],
+ kien:['PH',2,14,'tk_cosat','','Formica ferri','Mình sắt non chưa tôi.','Nối thân thành cầu cho cả đàn đi qua khe.'],tete:['PH',1,2,'tk_kien','','Manis hematitica','Vảy hematit đỏ.','Cuộn tròn lăn xuống dốc để chạy trốn.'],doi:['TA',2,6,'tk_kien','khi','Vespertilio magneticus','Trong tai có kim la bàn.','Luôn bay theo hướng từ trường.'],duoi:['AT',3,2,'tk_doi','khi','Manta magnes','Bay lơ lửng nhờ lực đẩy của đá.','Lao từ trần xuống bắt mồi.'],cu:['AT',2,1,'tk_tete','khi','Bubo magnetis','Mặt cú phủ mạt sắt.','Hút con mồi bằng kim loại về phía vuốt.'],tran:['AT',4,1,'tk_tete,tk_cu','','Python elasticus','Thân cuộn như lò xo thép.','Nén mình lại rồi bật xa hai chục mét.'],gau:['AT',4,1,'tk_tete,tk_kien','','Ursus chalybs','Giáp thép tấm trên lưng.','Mài vuốt vào đá từ tính cho sắc.'],bao:['AT',5,2,'tk_gau,tk_tete','','Panthera ferrifera','Lông mạt sắt dựng theo từ trường.','Săn theo cặp, một con lùa một con chặn.'],khi:['TV',4,1,'tk_cosat','','Gorilla magnetica','Hai nắm đấm hai cực nam châm.','Ném đá từ bằng cách đảo cực hai tay.'],
+ chinh:['AT',4,3,'tk_ca','nuoc','Muraena ignea','Vệt lửa dọc thân.','Trườn qua cả lớp vỏ nham vừa nguội.'],trau:['TV',3,6,'tk_coluada','','Bubalus basalticus','Gai đá bazan trên lưng.','Đứng vòng tròn che con non khi có thú săn.'],cuatitan:['PH',2,4,'tk_coluada','','Cancer ardens','Càng nung đỏ.','Nhúng càng vào nham thạch trước khi đánh nhau.'],ca:['AT',3,10,'tk_chinh','nuoc','Pygocentrus molybdenus','Răng molypden.','Cả đàn nhảy khỏi dòng nham bắt côn trùng.'],camapnham:['AT',5,1,'tk_chinh,tk_ca','nuoc','Carcharias ignivorus','Khe mang rực lửa.','Vây lưng rẽ dòng dung nham.'],phuong:['TV',2,1,'tk_hoalua','khi','Phoenix olivina','Lông màu olivin.','Tắm trong khí nóng để thay lông.'],kynhong:['AT',4,2,'tk_cuatitan','','Salamandra wolframi','Da vonfram chịu nhiệt.','Phơi mình trên đá đỏ rực.'],rongdat:['AT',5,1,'tk_trau,tk_cuatitan','','Draco obsidianus','Vảy đá vỏ chai, diềm cổ đỏ.','Phun lửa vào vách để sưởi tổ.'],sau:['AT',5,1,'tk_trau','','Crocodylus magmaticus','Khe vảy sáng như than.','Nằm im bên dòng nham như một khúc đá.'],
+ bo:['PH',0,8,'tk_hoakc','','Scarabaeus granatus','Cánh cứng garnet đỏ.','Đẩy viên ngọc tròn về tổ.'],nai:['TV',2,5,'tk_hoakc','','Cervus uvarovitus','Gạc garnet lục.','Gạc rung lên khi titan tới gần.'],ruakc:['TV',2,1,'tk_hoakc','','Testudo adamas','Mai kim cương không gì xước nổi.','Đi rất chậm nhưng không con nào cắn nổi.'],sau2:['PH',4,1,'tk_bo','','Vermis carbonicus','Mũi khoan than đen.','Khoan từ dưới đất lên nuốt cả tổ bọ.'],bachtuoc:['AT',4,1,'tk_bo,tk_nai','','Octopus spinelli','Tám tay tinh thể tím.','Bò trên cạn, phun axit khi bị vây.'],daibang:['AT',4,1,'tk_nai','khi','Aquila sapphirina','Lông màu lam ngọc.','Làm tổ trên sừng titan đã chết.'],camap:['AT',5,1,'tk_nai','khi','Carcharodon kimberlitis','Bơi trong không khí đặc của vực.','Đánh hơi được vết nứt trên giáp con mồi.'],ho:['AT',5,2,'tk_nai,tk_ruakc','','Panthera rubina','Vằn đen trên nền hồng ngọc.','Tiếng gầm làm nứt tinh thể.'],
+ kylan:['TV',5,1,'','','Monoceros adamantinus','Kỳ lân kim cương, sừng cao như ngọn tháp.','Mỗi bước để lại một vệt tinh thể.'],mamut:['TV',5,1,'','','Mammuthus rubineus','Ngà hồng ngọc cong vút.','Húc vào vách cho đá trần rơi xuống.'],vuon:['AT',5,1,'','','Simia lazulina','Vượn lam ngọc cao hơn cây cổ thụ.','Đấm ngực vang như sấm trong lòng đất.'],cuanui:['AT',5,1,'','','Cancer mons','Cua mang cả ngọn núi garnet.','Nằm im hàng trăm năm, cỏ mọc kín lưng.'],mangxa:['AT',5,1,'','','Serpens platinus rex','Mãng xà bạch kim dài hàng trăm mét.','Trườn quanh vực như một dòng sông.'],rongthan:['AT',5,1,'','','Draco carbonis','Rồng than đen, lửa cháy trong khe vảy.','Hơi thở nung chảy được đá mẹ.'],phuongtitan:['TV',5,1,'','khi','Phoenix moissanita','Phượng moissanit, đuôi dài như dải sao.','Bay quanh trần vực, không bao giờ đáp xuống.']},
+ GTT={kylan:58,mamut:62,vuon:46,cuanui:58,mangxa:120,rongthan:84,phuongtitan:64,cavoi:22,sau:13,tegiac:7,khi:9};
+ // 1. Rừng Đồng Xanh
+ D(1,'soc','Sóc Thiếc',.7,null,KL('#bfe8ff','#7a8488',7,.35,.5),{tu:'fan_soc',c:{c:'#b8c0c6',c2:'#e8eef0',c3:'#7c868e'}});
+ D(1,'oc','Ốc Khảm',1,null,KL('#5affc8','#1f8a70',5,.5,.6),{tu:'oxoan',c:{c:'#c88a54',c2:'#8a5426',shell:'#0f7a5a',shell2:'#6af0c0'}});
+ D(1,'chim','Chim Chuông',.7,G('TT_chim'),KL('#ffc86a','#2f8a72',9,.05,0,{a:.002,mt:.35,rg:.46,sp:.42}),{m:['quad',{c:'#222'}]});
+ D(1,'nhim','Nhím Kim Bạc',.6,G('Rat',['#8a9096','#d0d8dc'],{ec:'#5affd0',add:[['gaitt',{c:'#f2f8fa',c2:'#b8c4cc',n:230,l:.34,r:.009}]]}),KL('#c8f4ff','#6a7a80',7,.3,.5));
+ D(1,'kyda','Kỳ Đà Phun Axit Đồng',2.6,null,KL('#7affa0','#1f8a5a',4.4,.9,.8),{tu:'gl_casauchua',c:{c:'#a8622c',c2:'#e8b070',c3:'#2f9a78',frill:['#3fc89a','#b8ffd8']}});
+ D(1,'voi','Voi Trống Đồng',9,G('TH_voi',['#7a5a30','#c89a58'],{cn:'#f0d8a0',ec:'#ffb43a',add:[['trong',{c:'#f0c878',c2:'#8a6430',R:.28,x:.3,y:.5,z:.355}]]}),KL('#ffb43a','#2f8a72',4.4,.75,.8));
+ // 2. Đồng Thạch Anh
+ D(2,'linhduong','Linh Dương Pha Lê',1.9,G('TH_linhduong',['#cfe8f4','#ffffff'],{ec:'#8adcff',cn:'#e0f8ff',add:[['tinh',{c:'#e0f6ff',c2:'#b0dcf0',n:7,l:.13,k:4}]]}),NG('#bfeaff',4.5,.3,{tr:1}));
+ D(2,'buom','Bướm Mica',.5,null,NG('#ffe0f4',5,.3,{op:.75,tr:1}),{tu:'buomkinhm',c:{c:'#f4e4f0',c2:'#c8b0d8'}});
+ D(2,'nhimtim','Nhím Ametit',.7,G('Rat',['#5a4a6a','#9a88b0'],{ec:'#ffc8ff',add:[['gaitt',{c:'#a45aff',c2:'#5a24b8',n:130,l:.36,r:.024}]]}),NG('#d88aff',5,.6,{tr:.6}));
+ D(2,'rua','Rùa Hốc Đá',1.5,null,NG('#c07aff',3.5,.7,{tr:.5}),{tu:'h5rua',c:{c:'#8a8490',c2:'#c8b8d8',c3:'#5a5460',shell:{c:'#6a6470',c2:'#a89ab8',top:'tt',tl:.42}}});
+ D(2,'ech','Ếch Fluorit Phun Axit',.9,G('Frog',['#3ad8a0','#e8a8ff'],{m:{Green:0,Yellow:1},ec:'#ffe04a'}),NG('#b8ffd8',4,.6,{tr:1,op:.35}),{m:['frog',{c:'#3ad8a0'}]});
+ D(2,'ngua','Ngựa Opal',2.4,G('TH_ngua',['#e4e8f4','#ffffff'],{ec:'#ff9ae0',add:[['bomtt',{c:'#f8f0ff',c2:'#c8f0ff',l:.3}],['sungtt',{c:'#ffffff',c2:'#ffc8f0',tran:1,l:.22,w:.1}]]}),NG('#ffd0ff',3.6,.35,{op:1,tr:1}));
+ D(2,'cao','Cáo Citrin',.9,G('TH_cao',['#f0a01a','#fff0b8'],{ec:'#ffffff',add:[['tinh',{c:'#ffcf3a',c2:'#ff9a1a',n:6,l:.17}]]}),NG('#fff0a0',4.6,.5,{tr:1}));
+ D(2,'thanlua','Thằn Lằn Khói Phun Lửa',2.2,null,NG('#ff9a4a',4,.7,{tr:.9}),{tu:'h2ky',c:{c:'#6a4c3a',c2:'#d8a070',c3:'#ff8a3a',frill:['#ff9a3a','#6a2a14'],ec:'#ffd04a'}});
+ D(2,'tegiac','Tê Giác Pha Lê',8,G('TH_tegiac',['#b8d4e8','#f4fbff'],{ec:'#9af0ff',add:[['sungtt',{c:'#ffffff',c2:'#a8e4ff',l:.72,w:.13}],['tinh',{c:'#e8f8ff',c2:'#b89af0',n:8,l:.3,ben:1}]]}),NG('#a8ecff',3.2,.6,{tr:1}));
+ // 3. Biển Thủy Ngân
+ D(3,'cavang','Cá Vàng Lá',.6,G('Koi',['#f0b42a','#ffe08a'],{nho:.5,g:{s:[1.35,.9,.85]}}),KL('#fff0b0','#c88a1a',7,.2,.5));
+ D(3,'ruavang','Rùa Biển Vàng Ròng',3,null,KL('#ffe89a','#a8701a',4.4,.35,.6),{tu:'ruasanho',c:{c:'#e8b030',c2:'#fff0b0',c3:'#a8701a',shell:{c:'#d8981e',c2:'#fff0a8'}}});
+ D(3,'cakiem','Cá Kiếm Wolfram',3.4,G('Swordfish',['#4a525c','#a8b4c0'],{nho:.42,g:{s:[1.5,.8,.8]}}),KL('#7ad0ff','#2a3038',5,.3,.8));
+ D(3,'luon','Lươn Bạch Kim Phun Axit',2.6,null,KL('#a8ff6a','#7a8a94',5,.25,1.1),{tu:'n_chinh',c:{c:'#b8c4cc',c2:'#f4faff',c3:'#c8ff6a',fin:'#a8e84a',gl:'#c8ff5a'}});
+ D(3,'sua','Sứa Thủy Tinh',1.4,null,NG('#d8ffa0',2.5,.25,{tr:1,a:.004}),{tu:'suathaom',c:{c:'#c8e0c8',c2:'#f0fff0',gl:'#b8ff6a'}});
+ D(3,'tom','Tôm Súng Titan',1.2,null,KL('#b8ff5a','#5a6a88',5,.4,.9),{tu:'tomden',c:{c:'#7a8290',c2:'#d8e0ea',gl:'#b8ff5a'}});
+ D(3,'cua','Cua Tantal',.9,null,KL('#c8ff6a','#4a5a78',4,.5,.7),{tu:'n_cuahue',c:{c:'#4a5a78',c2:'#a8bcd8'}});
+ D(3,'nhan','Nhạn Titan',.7,G('TT_nhan'),KL('#e0f4ff','#a0acb8',9,0,0,{a:.002,mt:.35,rg:.48,sp:.40}),{m:['quad',{c:'#222'}]});
+ D(3,'cavoi','Cá Voi Bạch Kim',26,G('Whale',['#b8c0c8','#f4f8fa']),KL('#a8f0ff','#6a7884',3.4,.3,1));
+ // 4. Rừng Từ Thạch
+ D(4,'kien','Kiến Sắt Non',.5,null,KL('#ff7a3a','#7a3a1c',6,.7,.9),{tu:'kienlua',c:{c:'#4a4c52',c2:'#8a8e96'}});
+ D(4,'tete','Tê Tê Hematit',1.3,G('Rat',['#7a3a30','#d8a088'],{ec:'#ffb05a',g:{gi:1.12,sn:1.2,ear:.5,tl:.35},add:[['vaylop',{c:'#c8604a',c2:'#5a1e18',R:.158,y:.235,doc:1,x0:.02,k:.62,h:17,l:.62,rd:.065}]]}),KL('#ff5a3a','#8a2a1a',5,.35,.6));
+ D(4,'doi','Dơi La Bàn',.9,{f:'TV_doi',tl:['#5a646e','#a8b4be','#3a444e','#c85a5a','#20262c','#20262c','#7a8694','#a8b4be','#ff4a4a'],pat:'',mq:.8},0,{m:['bat',{c:'#5a646e'}]});
+ D(4,'duoi','Cá Đuối Nam Châm',4,G('Manta_ray',['#2c2e36','#8a90a0']),KL('#5a9aff','#4a3a3a',4.2,.4,1.4));
+ D(4,'cu','Cú Từ Thạch',1.2,G('TT_cu'),KL('#ffb02a','#2a2a30',9,0,0,{a:.002,mt:.25,rg:.55,sp:.32}),{m:['quad',{c:'#222'}]});
+ D(4,'tran','Trăn Lò Xo',7,{f:'TV_rkhoang',tl:['#7a848e','#d8e2ea','#20262c','#c85a6a','#e8f0f4','#8a949e','#5a626c','#8a949e','#5ac8ff'],pat:'',mq:.8,kim:{rg:.24,mt:.7}},0,{m:['snake',{c:'#5a626c',c2:'#c8d4de',c3:'#20262c'}]});
+ D(4,'gau','Gấu Thép',2.8,G('TH_gau',['#59626c','#b4bec8'],{ec:'#ff6a2a',g:{hd:1.05},add:[['giapdt',{c:'#8a96a2',c2:'#3a424c',n:7,h:.12}],['bomtt',{c:'#a8b4c0',c2:'#4a545e',l:.28,n:30,w:.075}]]}),KL('#ff6a2a','#7a4a30',4.6,.45,1));
+ D(4,'bao','Báo Mạt Sắt',2,G('TH_bao',['#24262b','#585c66'],{ec:'#ff2a3a',add:[['gaitt',{c:'#3a3c44',c2:'#1c1d22',n:260,l:.17,r:.0055,mo:1.5}]]}),KL('#ff2a3a','#1a1a1e',6,.3,1.5));
+ D(4,'khi','Khỉ Đột Nam Châm',11,G('TH_dot',['#2c2d33','#6a6e7a'],{ec:'#ff3a3a',add:[['tinh',{c:'#5a8aff',c2:'#ff4a4a',n:5,l:.2}]]}),KL('#4a8aff','#3a2a28',4,.4,1.5));
+ // 5. Sông Lửa
+ D(5,'chinh','Cá Chình Nham',3.4,null,KL('#ff6a1a','#2a1a1a',4,.4,2.4),{tu:'n_chinh',c:{c:'#3a2a28',c2:'#ff8a3a',c3:'#ff5a10',fin:'#ff7a1a',gl:'#ffb03a'}});
+ D(5,'trau','Trâu Bazan',2.9,G('TH_trau',['#26262a','#4e4c50'],{ec:'#ff8a1a',add:[['tinh',{c:'#4a484e',c2:'#222126',n:8,l:.24,w:.2,ben:1}]]}),KL('#ff5a10','#1a1818',4,.4,2));
+ D(5,'cuatitan','Cua Titan Nung',1.8,null,KL('#ff7a2a','#7a4a6a',4,.6,1.6),{tu:'cuatuyet',c:{c:'#7a7484',c2:'#e8a070'}});
+ D(5,'ca','Cá Lửa Molypden',1,G('Piranha',['#6a4a4a','#ffb06a'],{nho:.55,g:{s:[1.25,.92,.9]}}),KL('#ff5a1a','#8a2a1a',5,.6,1.9));
+ D(5,'camapnham','Cá Mập Dung Nham',6,G('Shark',['#3a302e','#ff8a3a']),KL('#ff5a14','#1c1412',3.6,.3,2.4));
+ D(5,'phuong','Phượng Olivin',3,G('TT_phuong'),KL('#ffd04a','#6a8a1a',9,0,0,{a:.002,mt:.3,rg:.42,sp:.42}),{m:['quad',{c:'#222'}]});
+ D(5,'kynhong','Kỳ Nhông Wolfram',3.2,null,KL('#ff4a10','#3a3438',4.4,.4,2.2),{tu:'h2ky',c:{c:'#4a4c54',c2:'#8a8c98',c3:'#ff5a1a'}});
+ D(5,'rongdat','Rồng Đất Phun Lửa',3.6,null,NG('#ff6a2a',4,.9,{tr:.7}),{tu:'ru_kydarong',c:{c:'#1a1418',c2:'#4a2a28',c3:'#0c0a10',frill:['#ff5a1a','#4a0c08'],ec:'#ffb03a'}});
+ D(5,'sau','Cá Sấu Lõi Lửa',14,G('TT_sau'),KL('#ff5a14','#2a1c1a',5,0,0,{v:[44,.10,0,1],a:.006,mt:.18,rg:.55,sp:.34}),{m:['quad',{c:'#222'}]});
+ // 6. Vực Kim Cương
+ D(6,'bo','Bọ Cánh Garnet',.6,null,NG('#ff5a6a',4,.6,{tr:.9}),{tu:'wt_bohung',c:{c:'#8a0a1e',c2:'#ff4a5a'}});
+ D(6,'nai','Nai Garnet Lục',2.2,G('TH_nai',['#1a7a3a','#7af0a0'],{ec:'#d8ffb0',bo:['White'],add:[['gacdong',{c:'#5af08a',c2:'#c8ffb0'}],['tinh',{c:'#2ad86a',c2:'#8affb0',n:7,l:.13}]]}),NG('#8affa8',4.6,.7,{tr:1}));
+ D(6,'ruakc','Rùa Kim Cương',3,null,NG('#d8f4ff',3,.5,{tr:1,op:.3}),{tu:'dc_ruadao',c:{c:'#c8dce8',c2:'#ffffff',c3:'#8ab0c8',shell:{c:'#b8d8ec',c2:'#ffffff',top:'tt',tc:'#ffffff',tc2:'#b8e4ff',tl:.34,tu:.9}}});
+ D(6,'sau2','Sâu Khoan Than Đen',5,null,NG('#8a9aff',3.6,.6,{tr:.6}),{tu:'giuncay',c:{c:'#22242c',c2:'#5a6078',mouth:'#8aa0ff',vanh:1}});
+ D(6,'bachtuoc','Bạch Tuộc Spinel Phun Axit',2.6,null,NG('#ff8af0',4,.5,{tr:1}),{m:['octo',{c:'#8a2ab8',c2:'#f08aff',eye:'#ffe08a'}]});
+ D(6,'daibang','Đại Bàng Lam Ngọc',3.4,G('TT_ung'),KL('#8ac8ff','#1a3a8a',9,0,0,{a:.002,mt:.3,rg:.44,sp:.40}),{m:['quad',{c:'#222'}]});
+ D(6,'camap','Cá Mập Đá Mẹ',7,G('Shark',['#4a5450','#a8b4a8'],{add:[]}),NG('#bff4ff',3,.9,{tr:.2}));
+ D(6,'ho','Hổ Hồng Ngọc',3,G('TH_ho',['#d0102e','#ff9aa0'],{pat:'stripe',c3:'#2a0208',ec:'#fff0a0',cb:'#28020a',add:[['tinh',{c:'#ff2a4a',c2:'#ff8a90',n:7,l:.16}]]}),NG('#ff5a5a',4.4,.8,{tr:1}));
+ // titan
+ D(7,'kylan','Kỳ Lân Kim Cương',180,G('Stag',['#dceaf4','#ffffff'],{ec:'#8af0ff',add:[['sungtt',{c:'#ffffff',c2:'#c0ecff',tran:1,l:.66,w:.1,ph:.17,px:.16}],['bomtt',{c:'#ffffff',c2:'#c8ecff',l:.4,n:34,ph:.16}],['tinh',{c:'#ffffff',c2:'#c8e8ff',n:9,l:.3}]]}),NG('#e8fbff',3,.6,{tr:1,op:.45}));
+ D(7,'mamut','Voi Ma Mút Hồng Ngọc',120,G('TH_voi',['#4c4644','#8a7a74'],{cn:'#e8122e',ec:'#ff3a4a',add:[['nga',{c:'#e8122e',c2:'#ff7a80',l:1.15}],['tinh',{c:'#e8122e',c2:'#ff6a78',n:9,l:.36,ben:1}]]}),KL('#ff2a44','#2e2a28',3,.4,1.9));
+ D(7,'vuon','Vượn Lam Ngọc',110,G('TH_dot',['#1c46c0','#7ab8ff'],{cf:'#0c2068',ec:'#ffe08a',add:[['tinh',{c:'#4a8aff',c2:'#a8d4ff',n:6,l:.3,ben:1}]]}),NG('#8ad0ff',3.4,.8,{tr:1}));
+ D(7,'cuanui','Cua Núi Garnet',140,null,NG('#ff4a5a',2.6,.7,{tr:.7}),{tu:'gl_cuanui',c:{c:'#7a0e20',c2:'#d8384a',nui:['#d81e3a','#ff8a90']}});
+ D(7,'mangxa','Mãng Xà Bạch Kim',260,{f:'TV_rvuong',tl:['#c8d2da','#ffffff','#5a6a76','#d87a8a','#f4fbff','#8a949e','#5a626c','#8a949e','#a8ff5a'],pat:'',mq:1.1,kim:{rg:.2,mt:.75}},0,{m:['snake',{c:'#c8d2da',c2:'#ffffff'}]});
+ D(7,'rongthan','Rồng Than Đen',220,G('TT_rong'),KL('#ff4a10','#1a1414',5,0,.8,{v:[24,.25,0,1],a:.016,mt:.3,rg:.5,sp:.45}),{m:['quad',{c:'#222'}]});
+ D(7,'phuongtitan','Phượng Moissanit',200,G('TT_phuongt'),KL('#fff0ff','#c8c0e8',9,0,0,{a:.002,mt:.25,rg:.42,sp:.45}),{m:['quad',{c:'#222'}]});
+ // thực khoáng của năm tầng sâu
+ const C=(khu,i,n,l,t,z,den,look,trait,leaf,bark,s,o={})=>{const q={id:'tk_'+i,w:0,k:'tv',n,l,r:'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),glow:1,...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den,hang:7,dt:1,khu,kim:{s,g:o.gi||bark,q:[3,.2,0]}};S.push(q);id.set(q.id,q)};
+ C(2,'cayqz','Cây Thạch Anh','Quartzodendron','tinhcay',13,.6,'Thân lục giác trong suốt, cành là những mũi pha lê.','Hứng hơi nước từ trần rồi kết tinh thêm một lớp mỗi năm.','#e4d0ff,#b088f0,#ffffff','#cfc4e4','#e8d8ff');
+ C(2,'cayqznho','Cây Thạch Anh Non','Quartzodendron minor','tinhcay',5,1.1,'Mầm pha lê mới nhú.','Mọc quanh gốc cây mẹ.','#ffd8f4,#c8a0ff,#ffffff','#d8cce8','#ffd8ff');
+ C(2,'buiqz','Bụi Ametit','Amethystia','hoaaz',2.2,1,'Bụi tinh thể tím.','Càng gần nguồn nước càng tím đậm.','#8a4af0,#d8a8ff','#5a3a7a','#c07aff');
+ C(2,'hoaqz','Hoa Citrin','Citrinia','hoaaz',1.1,1.3,'Cụm vàng cam ấm.','Tỏa hơi ấm, thú non hay nằm cạnh.','#ffa82a,#ffe0a0','#8a6a3a','#ffc85a');
+ C(2,'coqz','Cỏ Mica','Micagramen','daybac',.8,2.6,'Lá mica mỏng lấp lánh.','Gió nhẹ cũng làm cả đồng nhấp nháy.','#f0e0ff,#c8b0e0','#b8a8d0','#ffffff');
+ C(3,'caygiot','Cây Giọt Bạc','Guttarbor','caygiot',11,1,'Thân bạc cong, đầu cành treo giọt thủy ngân.','Giọt rơi xuống lại lăn về gốc.','#dfe6ea,#f8fcff,#b8c4cc','#aab4ba','#ffffff');
+ C(3,'caygiotnho','Cây Giọt Con','Guttarbor minor','caygiot',4.4,1.1,'Cây non mới đọng vài giọt.','Mọc sát mép biển.','#e8dcb0,#fff4d0,#d8b45a','#b89a5a','#ffe8a0');
+ C(3,'rongbac','Rong Bạc','Argentalga','ximal',1.6,1.6,'Tàu lá bạc mềm.','Nổi trên mặt thủy ngân khi triều lên.','#b8c8d0,#f0f8ff,#7a8a94','#8a98a0','#d8f4ff');
+ C(3,'hoavang','Hoa Vàng Lá','Auriflora','hoaaz',1.1,1.1,'Cánh là lá vàng mỏng.','Thú ăn cánh hoa để đắp vỏ.','#f0b42a,#fff0a8','#8a6a2a','#ffd85a');
+ C(3,'cobac','Cỏ Cát Vàng','Aurogramen','daybac',.7,2.2,'Búi cỏ vàng óng.','Giữ cho đảo cát không trôi.','#f0d070,#fff0c0','#c8a04a','#fff0b0');
+ C(4,'caysat','Cây Sắt','Ferrodendron','dongnhanh',12,1,'Thân sắt đen, lá gỉ đỏ.','Cành luôn chỉ về một hướng.','#c8482a,#6a2418','#4a4a50','#ff6a3a');
+ C(4,'caysatnho','Cây Sắt Non','Ferrodendron minor','dongnhanh',4.6,1,'Còn ánh thép xanh.','Hút mạt sắt trong gió để lớn.','#8a98a8,#4a5868','#5a6068','#7ac8ff');
+ C(4,'gaisat','Cầu Gai Sắt','Echinoferrum','gaisat',2.4,.7,'Quả cầu mạt sắt dựng gai.','Gai quay về phía thú đang tới.','#2a2c32,#5a5e68','#3a3c44','#5a9aff');
+ C(4,'duongxisat','Dương Xỉ Gỉ','Ferropteris','ximal',1.7,1.5,'Lá đỏ nâu cứng như thép.','Rụng lá thành quặng.','#a8482a,#e08a5a,#5a2014','#6a2a1a','#ff8a4a');
+ C(4,'cosat','Cỏ Mạt Sắt','Ferrogramen','daybac',.8,2.6,'Sợi thép mảnh.','Dựng đứng khi từ trường đổi chiều.','#6a7078,#a8b0b8','#4a4e54','#8ac8ff');
+ C(5,'caythan','Cây Than Hồng','Carbodendron','dongnhanh',11,1,'Thân than đen, lá đỏ rực.','Cháy âm ỉ mà không tàn.','#ff6a1a,#a81a0a','#1e1a1c','#ff7a2a');
+ C(5,'hoalua','Hoa Lửa','Igniflora','hoaaz',1.6,1.2,'Tinh thể cam sáng rực.','Nở khi nham thạch dâng.','#ff5a1a,#ffd05a','#3a2420','#ff8a2a');
+ C(5,'xilua','Dương Xỉ Tro','Cineropteris','ximal',1.8,1.4,'Lá đen viền đỏ.','Phủ tro để giữ nhiệt.','#3a2a28,#ff6a2a,#1a1212','#2a1a18','#ff5a1a');
+ C(5,'coluada','Cỏ Bazan','Basaltogramen','daybac',.8,2.2,'Sợi thủy tinh núi lửa.','Trâu bazan nhai cả ngày.','#5a4a48,#ff9a5a','#3a2c2a','#ffb05a');
+ C(6,'caykc','Cây Kim Cương','Adamantodendron','tinhcay',15,.28,'Thân kim cương, ánh sáng vỡ thành bảy màu.','Lớn chậm nhất mà bền nhất Địa Tâm.','#f4fcff,#a8e0ff,#ffffff','#c8e4f0','#ffffff');
+ C(6,'cayhn','Cây Hồng Ngọc','Rubinodendron','tinhcay',9,.34,'Cành đỏ như than hồng.','Mọc nơi titan từng nằm ngủ.','#ff3a5a,#c8102e,#ffa0a8','#8a1a2a','#ff5a6a');
+ C(6,'caylb','Cây Lục Bảo','Smaragdendron','tinhcay',4.8,.5,'Xanh trong tận lõi.','Rễ uống nước kim cương.','#2ae08a,#0a8a4a,#a8ffd0','#1a6a3a','#5affa8');
+ C(6,'hoakc','Hoa Kim Cương','Adamantiflora','hoaaz',1.3,.75,'Cụm hoa sáng trắng.','Thú gặm hoa nên thân thành ngọc.','#d8f4ff,#ffffff','#5a7a9a','#e8fbff');
+ C(6,'cokc','Cỏ Lam Ngọc','Sapphirogramen','daybac',.8,2.2,'Sợi xanh lam.','Phát sáng quanh bước chân titan.','#4a8aff,#c8e0ff','#2a4a8a','#8ac8ff');
+ for(const s of S)if(s.dt){if(!s.khu)s.khu=1;s.food=(s.food||[]).filter(f=>id.get(f))}
+};
 const addD16=(T,id)=>{
  const K=(i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'ru_'+i,n,l,r,z,d,h,'',look,trait,mau,o);s.fd0=food;s.ru=1;if(o.ov!=null)s.ov=o.ov;if(o.hb)s.hb=o.hb;if(o.cuoi)s.cuoi=1;if(o.cho)s.cho=o.cho;return s},u=(tu,c)=>({tu,c});
  // thú lớn hóa lùn
