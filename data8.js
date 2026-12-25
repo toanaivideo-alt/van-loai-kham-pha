@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);addD16(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -513,4 +513,76 @@ const addD13=(T,id)=>{
  F('lieu','Liễu Rủ Khổng Lồ','Salix titan','weep',30,.7,'Cành rủ dài hai mươi mét.','Sau màn lá là cả một căn phòng xanh.','#5a9a4a,#94c46a,#c8e090','#6a5a44',{ti:4});
  F('longthu','Long Thụ Đại Đế','Dracaena titan','dragon',24,.6,'Tán như chiếc ô khổng lồ.','Nhựa đỏ chảy thành suối nhỏ.','#3f7a4a,#6aa45a','#9a8a78',{ti:4});
  F('reu','Rêu Đệm Khổng Lồ','Sphagnum titan','moss',2,2,'Đệm rêu cao ngang bụng.','Bước lên là bật nhảy như trên nệm.','#5a8a3a,#a0c05a','#4a5a30',{ti:0});
+};
+
+// Đợt 16: Đảo Rùa. Hòn đảo trên mai Quy Khư tách khỏi đất liền từ rất lâu: thú lớn hóa lùn, thú nhỏ hóa khổng lồ, chim quên bay, cây cỏ dại hóa thành cây gỗ.
+// o.ov: vùng mai mà loài sống (0 đỉnh sương, 1 rừng huyết rồng, 2 vườn nấm, 3 đồng cúc, 4 vách khô, 5 vành mai rêu)
+const addD16=(T,id)=>{
+ const K=(i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'ru_'+i,n,l,r,z,d,h,'',look,trait,mau,o);s.fd0=food;s.ru=1;if(o.ov!=null)s.ov=o.ov;if(o.hb)s.hb=o.hb;if(o.cuoi)s.cuoi=1;if(o.cho)s.cho=o.cho;return s},u=(tu,c)=>({tu,c});
+ // thú lớn hóa lùn
+ K('voi','Voi Tí Hon Mai Rùa','Palaeoloxodon minimus','TV',1.3,1,6,'cucdai,comay','Voi trưởng thành chỉ cao ngang hông người, tai tròn, lông tơ xám rêu.','Đảo ít cỏ nên voi nhỏ dần qua nghìn đời.',{f:'TH_voi',t:['#808a74','#d4d8bc'],ec:'#2a1c10',g:{hd:1.16,ear:1.25,lg:.86}},{ov:3,cuoi:1});
+ K('hama','Hà Mã Lùn Đầm Mai','Hippopotamus minutus','TV',1.2,1,5,'muongbien,comay','Tròn như cái chum, da hồng tím bóng nước.','Tối lên bờ ăn cỏ, ngày ngâm mình trong đầm.',{f:'TH_hama',t:['#74606c','#ecc0b4'],ec:'#1c120c',g:{hd:1.1}},{ov:5});
+ K('huou','Hươu Lùn Gạc Rêu','Candiacervus quykhuensis','TV',1,0,7,'loahuyet,mondom','Cao bằng con cừu, gạc phủ rêu xanh.','Không có kẻ săn mồi bốn chân nên chẳng biết chạy trốn là gì.',{f:'TH_nai',t:['#8a5236','#f0dcb8'],ec:'#1c120c',g:{hd:1.12,lg:.88}},{ov:1});
+ K('luoi','Lười Đất Lùn','Megalocnus nanus','TV',1.5,0,3,'mondom,duarung','Lông dài lẫn tảo xanh, vuốt cong.','Đi từ tấm mai này sang tấm mai kia mất cả tuần.',{f:'TH_luoi',t:['#6a6a44','#c8c090']},{ov:2});
+ // thú nhỏ hóa khổng lồ
+ K('chuot','Chuột Lông Nhung Khổng Lồ','Canariomys rex','TA',1.9,2,4,'cucdai,duadoi','To bằng con lợn, lông nâu nhung, răng cửa cam.','Nhai được cả vỏ dừa.',{f:'Rat',t:['#6a4a34','#e0c49c'],g:{gi:1.2,tl:.8}},{ov:5});
+ K('tho','Thỏ Vua Đảo','Nuralagus quykhuensis','TV',1.7,0,5,'comay,buicuc','Tai ngắn cụp, thân nặng, không còn nhảy xa.','Bữa ăn kéo dài từ sáng tới tối giữa đồng cúc.',null,{...u('thotuyet',{c:'#c89a5a',c2:'#fff0d4'}),ov:3,cuoi:1});
+ K('weta','Dế Weta Khổng Lồ','Deinacrida maxima','TV',1,1,7,'reumay,namli','Dế nặng bằng con mèo, chân sau đầy gai.','Giữ vai trò của loài chuột trên đảo.',null,{...u('bomun',{c:'#8a5a24',c2:'#f0c070'}),ov:0});
+ K('cuonchieu','Cuốn Chiếu Vòng Ngọc','Arthropleura insulae','PH',2.2,0,3,'namtan,reumay','Mỗi đốt viền một vòng xanh ngọc phát sáng.','Ăn lá mục, trả lại đất tơi cho vườn nấm.',null,{...u('ts_retkhonglo',{c:'#1c3a3a',c2:'#4ad8b0',leg:'#c8fff0'}),ov:2});
+ K('ocsen','Ốc Sên Mai Ngọc','Achatinella regina','TV',1.7,0,4,'reumay,mondom','Vỏ xoắn trái, vân xanh lục như ngọc.','Mỗi tấm mai có một màu vỏ riêng.',null,{...u('ocvom',{c:'#2a8a6a',c2:'#e8ffd0'}),ov:2});
+ K('cuadua','Cua Dừa Vua','Birgus imperator','TA',1.9,3,4,'duadoi,duadai','Càng xanh thẫm bổ đôi quả dừa.','Trèo cây ban đêm, ngủ hang ban ngày.',null,{...u('dc_cuadua',{c:'#24406a',c2:'#ff9a4a'}),ov:5});
+ K('bongua','Bọ Que Sống Sót','Dryococelus titan','TV',1.3,0,4,'xuongrong,longbat','Dài như cành khô, đen bóng.','Từng bị coi là tuyệt chủng tám mươi năm.',null,{...u('bongua',{c:'#3a3026',c2:'#a88a5a'}),ov:4});
+ // chim quên bay
+ K('moa','Moa Mào Lửa','Dinornis flammiceps','TV',3.4,2,4,'cucdai,buicuc','Không có cánh, mào đỏ cam, chân như cột.','Cao nhất đảo, tiếng gọi trầm như trống.',null,{...u('dadieu',{c:'#5a3a24',c2:'#e8a04a',head:'#ff5a2a'}),ov:3,cuoi:1});
+ K('dodo','Dodo Lam','Raphus caeruleus','TA',1.1,0,8,'duadoi,muongbien','Lông xám lam, mỏ khoằm vàng, đi lạch bạch.','Tò mò tới mức tự đến ngửi giày của bạn.',null,{...u('dc_dodo',{c:'#5a7a9a',c2:'#dce8f0'}),ov:5});
+ K('vetdat','Vẹt Đất Mai Rùa','Strigops quykhuensis','TV',.9,0,6,'loahuyet,rehuyet','Vẹt xanh rêu tròn trĩnh, cánh chỉ để giữ thăng bằng.','Đêm đến phồng ngực gọi bạn, nghe như tiếng tù và.',null,{m:['galoi',{c:'#5a8a34',c2:'#d8d86a',c3:'#2a5a2a',head:'#a8c04a'}],ov:1});
+ K('canhcut','Cánh Cụt Rừng','Eudyptes silvae','AT',.9,0,9,'cangoc,cadom','Mày lông vàng, làm tổ dưới rễ cây.','Sáng đi qua ba tấm mai để xuống đầm bắt cá.',null,{...u('canhcut',{c:'#1f3a4a',c2:'#ffffff'}),ov:5});
+ K('kiwi','Kiwi Vua','Apteryx rex','TA',1.2,1,5,'weta,ocsen','Lông như tóc, mỏ dài có lỗ mũi ở đầu.','Đánh hơi tìm dế weta trong đêm.',null,{...u('giatrico',{c:'#6a4a34',c2:'#c8a078'}),ov:0});
+ // kẻ săn mồi của đảo là chim và bò sát
+ K('unganui','Đại Bàng Mai Đen','Hieraaetus quykhuensis','AT',3.6,5,2,'moa,huou,voi','Sải cánh năm mét, lưng đen, gáy vàng.','Loài săn mồi đứng đầu đảo, vì ở đây không có thú ăn thịt lớn.',null,{...u('daibang',{c:'#1c1a1e',c2:'#e8c88a',head:'#f0b84a',beak:'#2a2624'}),cuoi:1});
+ K('kydarong','Rồng Đất Vảy Ngọc','Varanus quykhuensis','AT',3.4,5,2,'huou,chuot,dodo','Vảy xanh lục viền vàng, lưỡi chẻ, nước dãi có độc.','Phơi nắng trên vách khô, chờ con mồi đi qua rãnh mai.',null,{...u('thanlan',{c:'#2f6a4a',c2:'#e0d890',c3:'#12382a',frill:null}),tox:'c',ov:4,cuoi:1});
+ K('ungchan','Chim Săn Chân Đao','Titanis insulae','AT',2.6,4,3,'tho,kiwi,vetdat','Mỏ như rìu, cánh cụt, chạy rất nhanh.','Giữ chỗ của loài sói trên đất liền.',null,{...u('ts_chimkhungbo',{c:'#7a2a24',c2:'#f0d8b0'}),ov:3});
+ K('caolun','Cáo Lùn Mai Rùa','Urocyon minimus','TA',.6,1,4,'weta,thanlanquat','Bé bằng con mèo con, tai to, đuôi vằn.','Loài thú ăn thịt duy nhất bơi được tới đây.',{f:'Fox',t:['#c8743a','#fff0dc'],g:{hd:1.18,ear:1.3}},{ov:4});
+ // loài khác
+ K('ruacon','Rùa Con Quy Khư','Testudo quykhuensis','TV',2.3,0,4,'reumay,comay','Mai nhỏ mọc sẵn một mảnh vườn.','Con cháu của chính hòn đảo, nghìn năm sau cũng thành đảo.',null,{...u('wt_ruarung',{}),ov:0,cuoi:1});
+ K('vuoncao','Vượn Cáo Đuôi Trăng','Lemur lunaris','TV',1,0,7,'rehuyet,loahuyet','Mặt trắng mắt hổ phách, đuôi khoang đen bạc.','Sáng nào cũng ngồi dang tay hứng nắng trên rìa mai.',{f:'TH_khi',t:['#8a8a92','#ffffff'],ec:'#ffa82a'},{ov:1});
+ K('echsao','Ếch Bụng Sao','Leiopelma stellata','AT',.8,0,8,'weta','Lưng tím đen, bụng chấm sáng như sao.','Không kêu, chỉ nháy sáng để gọi nhau.',{f:'Frog',t:['#3a2a5a','#8af0e0']},{tox:'c',ov:2});
+ K('thanlanquat','Thằn Lằn Quạt Nắng','Anolis solaris','TA',.8,0,7,'bongua,longbat','Yếm cổ cam xòe như chiếc quạt.','Mười hai loài ở mười hai tấm mai, mỗi nơi một màu yếm.',null,{...u('teteda',{c:'#c8a04a',c2:'#ff8a3a',c3:'#7a4a24'}),ov:4});
+ K('haicau','Hải Cẩu Đầm Ngọc','Pusa lacustris','AT',1.3,1,5,'cangoc,cadom','Lông bạc chấm xanh, mắt to đen láy.','Theo chiếc đầm trên lưng rùa đi khắp đại dương.',null,{...u('haicaucon',{c:'#a8b8c0',c2:'#eef4f4'}),hb:'bo'});
+ K('buom','Bướm Kính Sương','Greta quykhuensis','TV',1,0,9,'cucdai,cuclam','Cánh trong suốt viền ngọc, to bằng chiếc nón.','Cả đàn bay qua chỉ thấy viền cánh lấp lánh.',null,{...u('buomxanh',{c:'#24323a',w1:'#8ae0d0',w2:'#dcfff4',w3:'#ff9ac8'})});
+ K('hutmat','Chim Hút Mật Khổng Lồ','Moho gigas','TV',.8,0,7,'cuclam,longbat','Lông đen ánh tím, mỏ cong như lưỡi liềm.','Mỏ vừa khít với đúng một loài hoa.',null,{...u('cucat',{c:'#2a1c4a',c2:'#ffd23a',head:'#4a2a8a',beak:'#1c1a1e'})});
+ K('doicao','Dơi Cáo Vàng','Pteropus solaris','TV',1.7,0,8,'duadoi,duadai','Mặt cáo lông vàng cam, cánh nâu mỏng.','Thụ phấn cho gần hết cây trên đảo.',null,{...u('doiqua',{c:'#c8782a',c2:'#ffe0a0'})});
+ K('cangoc','Cá Vảy Ngọc','Cyprinus smaragdinus','TA',1,0,8,'','Vảy xanh ngọc óng ánh, râu dài.','Chỉ có trong đầm này trên cả thế giới.',{f:'Koi',t:['#1f9a7a','#f0fff0','#ffd24a']},{ho:1,m:['fish',{c:'#1f9a7a'}]});
+ K('cadom','Cá Đom Đóm Đầm','Paracheirodon quykhuensis','TV',.5,0,14,'','Sọc lam sáng dọc thân.','Ban đêm cả đầm lấp lánh như trời sao.',{f:'Tetra',t:['#1a3a6a','#5af0ff']},{ho:1,m:['fish',{c:'#1a3a6a'}]});
+ // cây cỏ đặc hữu
+ const F=(i,n,l,t,z,den,ov,ti,look,trait,leaf,bark,o={})=>{const q={id:'ru_'+i,w:0,k:o.nam?'nam':'tv',n,l,r:o.nam?'PH':'SX',z,d:0,tox:o.dc||'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:ti,den,ru:1,ov};S.push(q);id.set(q.id,q)};
+ F('reumay','Rêu Mây','Sphagnum nubis','moss',.55,2.2,0,0,'Đệm rêu bạc hút sương.','Uống nước từ sương nên đỉnh đảo không bao giờ khô.','#9ab88a,#dce8c8','#4a5a34');
+ F('lankhoi','Lan Khói','Dracula nebulae','flower',.9,1.9,0,1,'Hoa tím khói như mặt khỉ nhỏ.','Chỉ nở khi sương phủ kín đỉnh mai.','#4a7a5a,#8ab08a','#4a5a34',{fl:'#a88ad8'});
+ F('thapsuong','Tháp Sương','Lobelia turris','agave',2.6,1.3,0,2,'Cụm lá bạc cao hơn người.','Khép lá lại mỗi đêm để giữ ấm.','#8ab0a0,#d8ecdc,#7a6ac8','#6a6a5a');
+ F('tungmay','Tùng Mây Lùn','Dacrydium nubis','bonsai',5.5,1.3,0,3,'Thân vặn xoắn theo gió, tán phẳng.','Ba trăm tuổi mà chỉ cao năm mét.','#4a7a5a,#7aa87a,#b0d0a0','#7a6a5a');
+ F('longthu','Huyết Rồng Cổ','Dracaena quykhuensis','dragon',10,1.7,1,4,'Tán như chiếc ô lật ngược.','Tán dày hứng sương nhỏ giọt nuôi cả khu rừng.','#1f6a4a,#3fa070,#8ad0a0','#c0ac94');
+ F('longcon','Huyết Rồng Con','Dracaena pumila','dragon',4.4,1.3,1,3,'Cây non dáng chùm pháo hoa.','Mười năm mới thêm một tầng cành.','#2a7a5a,#5ab488','#a8947c');
+ F('rehuyet','Dây Quả Đỏ','Freycinetia rubra','bush',1.6,1.5,1,1,'Bụi lá đỏ thẫm, quả như giọt máu.','Quả chín rụng xuống là vẹt đất kéo tới.','#5a1c24,#a83a3a,#3f6a3a','#5a3a2a',{fl:'#ff4a3a'});
+ F('loahuyet','Dương Xỉ Huyết','Blechnum sanguineum','fernlow',.9,2.2,1,0,'Lá non đỏ, lá già xanh.','Đỏ như thế để côn trùng khỏi cắn.','#a83238,#5a9a4a','#4a3a2a');
+ F('thongxi','Dương Xỉ Thân Trắng','Cyathea candida','palm',5,1.5,1,2,'Thân trắng, tàu lá cong đều.','Có mặt từ đời rừng đầu tiên trên lưng rùa.','#2a7a4a,#74b868','#e0d8c8',{fern:1,pod:1,n:16});
+ F('namtan','Nấm Mai Rùa','Ganoderma testudo','mush',10,1.3,2,3,'Mũ nấm có vân như mai rùa, dưới tán sáng lam.','Cây gỗ ở đây thua nấm trong cuộc giành đất.','#2a5a6a','#c8d0c0',{gl:'#5affd8',nam:1});
+ F('namo','Nấm Ô Chuỗi','Mycena catenata','mush',3.2,1.5,2,2,'Bốn chiếc ô nấm chung một gốc.','Sáng dần lên khi mưa rơi.','#c86a4a','#f0e0c8',{gl:'#ffc87a',multi:4,nam:1});
+ F('namli','Nấm Hạt Sương','Omphalotus roris','mini',.6,2,2,0,'Mọc thành thảm, đội giọt nước.','Weta gặm một nửa, nửa còn lại vẫn mọc tiếp.','#7af0d0','#c8e0d8',{nam:1});
+ F('mondom','Môn Đốm Bạc','Alocasia argentea','broadleaf',1.4,1.7,2,1,'Lá to đốm bạc.','Đốm giả vết côn trùng cắn để khỏi bị ăn.','#1f6a4a,#8ac8a0','#3a5a3a');
+ F('lieureu','Liễu Rêu Đêm','Salix muscosa','weep',11,.9,2,4,'Cành rủ sáng lờ mờ.','Rễ cắm theo rãnh giữa hai tấm mai.','#2a7a7a,#5ac0a8,#a8f0d0','#4a4a44',{glow:1});
+ F('cucdai','Cúc Cổ Thụ','Scalesia gigantea','flower',5.6,1.6,3,3,'Bông cúc vàng cao hơn mái nhà.','Hạt cúc dại trôi tới đây rồi hóa thành cây gỗ.','#4a8a3a,#94c05a','#5a6a34',{fl:'#ffd83a'});
+ F('cuclam','Cúc Tháp Lam','Echium turriforme','flower',3,1.5,3,2,'Tháp hoa lam cao ba mét.','Nở một lần trong đời rồi gieo hạt.','#5a8a5a,#9ac08a','#5a6a34',{fl:'#5a7aff'});
+ F('buicuc','Bụi Cúc Bạc','Argyranthemum insulae','bush',1.5,1.6,3,1,'Bụi lá bạc, hoa hồng phấn.','Thơm nhất lúc nắng gắt.','#8aa88a,#c0d0b0','#5a5a44',{fl:'#ff8ac0'});
+ F('comay','Cỏ Mây Hồng','Muhlenbergia quykhuensis','reed',1,2.4,3,0,'Bông cỏ hồng như mây chiều.','Gió qua đồng là cả tấm mai gợn sóng.','#a8a05a,#e0c88a','#4a5a34',{fl:'#f0a0b8'});
+ F('caychai','Cây Chai Mai Rùa','Adansonia testudinis','baobab',9.5,1,4,4,'Thân phình như chiếc bình.','Trữ nước cả năm cho vách khô.','#6a8a3a,#a0b85a','#d0ac8a');
+ F('xuongrong','Xương Rồng Nến Ngọc','Pachycereus jadeus','saguaro',6,1.2,4,3,'Cột xanh ngọc, hoa trắng nở đêm.','Thằn lằn quạt nắng mỗi con giữ một cây.','#5aa88a','#3f8a70',{fl:'#fff4e0'});
+ F('longbat','Hoa Đá Khổng Lồ','Aeonium rosea','agave',1.7,1.8,4,1,'Đóa sen đá hồng tím to bằng bánh xe.','Con cháu của một loài cỏ sát đất.','#c86a8a,#f0b0b8,#6a9a6a','#7a5a4a');
+ F('gailua','Gai Lửa Đảo','Fouquieria insulae','ocot',3.2,1.1,4,2,'Roi gai dài, chóp hoa cam.','Rụng hết lá sau mỗi đợt nắng.','#7e9a4a,#a8c070','#8a6a50',{fl:'#ff6a2a'});
+ F('codat','Sen Đá Bò','Sedum quykhuensis','agave',.5,1.6,4,0,'Lá mọng xanh viền đỏ.','Bám được cả trên vách dựng đứng.','#7aa87a,#d86a5a','#7a5a4a');
+ F('duadoi','Dừa Đôi Quy Khư','Lodoicea quykhuensis','palm',13,1.6,5,4,'Quả to nhất trong các loài dừa.','Quả nặng quá nên không trôi được đi đâu.','#3f8a3a,#8ac05a','#a89478',{n:16});
+ F('duadai','Dứa Dại Chân Kiềng','Pandanus tripodus','palm',4.2,1.6,5,2,'Lá xoắn như chong chóng, quả cam.','Rễ chống ôm lấy viền mai để sóng khỏi cuốn đi.','#5a9a4a,#a0c868','#8a7458',{n:14,fern:1,fr:'#ff8a2a'});
+ F('chuoiquat','Chuối Quạt Đảo','Ravenala insulae','banana',6.5,1.2,5,3,'Tàu lá xòe đều như chiếc quạt.','Chỉ vượn cáo mới mở được hoa của nó.','#4a9a4a,#94cc6a','#7a8a5a',{fl:'#ffffff'});
+ F('duarung','Dứa Rừng Hồ Nước','Bromelia lacuna','agave',1.3,1.4,5,1,'Lòng lá đọng một vũng nước.','Mỗi vũng nước nuôi vài con nòng nọc.','#5a9a4a,#ff7a6a','#5a5a34');
+ F('muongbien','Muống Biển Tím','Ipomoea quykhuensis','flower',.45,2,5,0,'Hoa tím bò sát viền mai.','Loài đầu tiên bám được lên mai rùa.','#4a8a3a,#8aba5a','#4a5a34',{fl:'#c85ae0'});
+ for(const s of S)if(s.ru&&s.fd0!=null){s.food=s.fd0.split(',').map(f=>'ru_'+f).filter(f=>id.get(f));delete s.fd0}
 };

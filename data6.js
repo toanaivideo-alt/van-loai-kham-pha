@@ -70,7 +70,7 @@ const addD6=()=>{const id=new Map(S.map(s=>[s.id,s]));
  Y('phuong','Phượng Lửa','Phoenix aetheris','TA',3.4,2,1,'t_hoa','Lông đỏ cam, đuôi dài như dải lụa cháy.','Mỗi trăm năm tự cháy rồi sống lại.',null,{tu:'phuongcong',c:{c:'#ff6a2a',c2:'#ffd24a',head:'#ffb03a',beak:'#fff0c0'}});
  // sinh vật thần thoại: không có trong sơ đồ cho tới khi gặp
  const TT=(i,n,l,z,w,look,trait,mau,o={})=>T(w,'tt_'+i,n,l,'LO',z,5,1,'',look,trait,mau,{...o,gz:z,bi:i});
- TT(1,'Quy Khư, Rùa Cõng Lục Địa','Testudo mundi',640,0,'Trên mai là cả một hòn đảo với rừng cây.','Đi vòng quanh hành tinh giữa đại dương từ thuở ban đầu.',null,{tu:'ruavuon',c:{R:.6,neck:.62,hr:.24,leg:.2,shell:{c:'#5a4c2c',c2:'#a89250'},c:'#6f7c46',c2:'#c8c090'}});
+ TT(1,'Quy Khư, Rùa Cõng Lục Địa','Testudo mundi',640,0,'Trên mai là cả một hòn đảo với rừng cây.','Đi vòng quanh hành tinh giữa đại dương từ thuở ban đầu.',null,{tu:'ruavuon',c:{R:.6,neck:.62,hr:.24,leg:.2,shell:{c:'#5a4c2c',c2:'#a89250'},muitat:1,c:'#6f7c46',c2:'#c8c090'}});
  TT(2,'Thiên Côn, Kình Che Trời','Balaena caeli',340,5,'Bóng của nó phủ kín một vùng đất.','Bơi giữa tầng mây cao nhất, trăm năm mới chớp mắt một lần.',{f:'ThamHai',t:['#3a5a9a','#f0f6ff']},{m:['whale',{c:'#3a5a9a'}]});
  TT(3,'Uyên Long, Rồng Đáy Vực','Leviathan abyssi',240,3,'Thân dài hơn mọi con sông, vảy tự sáng.','Nằm dưới rãnh sâu nhất đại dương.',null,{tu:'luonsam',c:{c:'#14304a',c2:'#4ae0ff',c3:'#0a1a2a'}});
  TT(4,'Hỏa Tổ, Rồng Ngủ Trong Đá','Draco primus',74,2,'Vảy đen vàng, cánh gập như vách đá.','Hơi thở của nó làm nóng cả lòng núi.',{f:'Apatosaurus',t:['#2a1a16','#d8902a'],g:{gi:1.15,lr:1.25,hd:1.7,nk:1.25},add:[['canh',{d:1,c:'#3a1c14',c2:'#b8401c',l:1.15}],['gailung',{c:'#ffb03a',c2:'#5a2a14',l:.12}]]},{hang:2});
