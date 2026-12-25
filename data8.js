@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -358,4 +358,159 @@ const addD12=(T,id)=>{
  Z('E','sunghong','Súng Hồng Ven Hồ','Nymphaea ripae','flower',.9,2,'Hoa hồng nhiều lớp cánh.','Nở lúc bình minh, khép lúc chạng vạng.','#4a9a4a,#7ab85a','#4a5a34',{fl:'#ff8ab8'});
  Z('E','lieungoc','Liễu Ngọc','Salix smaragdina','weep',7.4,1.2,'Cành ngọc rủ xuống mặt hồ.','Cá con trốn sau màn lá.','#5ab07a,#94d49a,#c8f0bc','#6a5e4a');
  Z('E','trucmay','Trúc Mây','Bambusa nubis','bamb',6.4,1.3,'Bụi trúc xanh ngọc lay theo gió.','Đốt trúc rỗng kêu như sáo.','#6ab05a,#a0d474','#8ab46a');
+};
+
+// Đợt 13: sinh vật khổng lồ (Đảo Khổng Lồ, gốc Cây Thế Giới, biển sâu), loài sống trên lưng Vân Bằng, thú cưỡi cơ khí, thú cưỡi thần thoại
+const addD13=(T,id)=>{
+ const add=(p,w,flag)=>(i,n,l,r,z,d,h,look,trait,mau,o={})=>{const s=T(w,p+i,n,l,r,z,d,h,'',look,trait,mau,{...(z>6||o.gzz?{gz:z}:{}),...(z>5?{klo:1}:{}),...o});if(o.fd)s.food=o.fd.split(',').filter(f=>id.get(f));if(o.hb)s.hb=o.hb;if(o.cuoi!==0)s.cuoi=1;for(const k of['leo','cho','san','mot'])if(o[k]!=null)s[k]=o[k];Object.assign(s,flag);return s},u=(tu,c)=>({tu,c}),m=(k,c)=>({m:[k,c]});
+ // ================= ĐẢO KHỔNG LỒ =================
+ const K=add('gl_',5,{kl:1,klo:1});
+ K('vienvuong','Đại Viên Vương','Gigantopithecus titan','TV',26,5,1,'Khỉ đột cao bằng tòa nhà tám tầng, lưng bạc, ngực đầy sẹo.','Đấm ngực một tiếng, chim trên cả hòn đảo bay tán loạn.',{f:'TH_dot',t:['#231d1a','#a8a49c'],ec:'#ff9a2a',g:{nl:.12,lg:.82,hd:1.05,gi:1.12}},{mot:1,trum:1,cho:5});
+ K('dotda','Khỉ Đột Lưng Đá','Gorilla lapidea','TV',12,4,2,'Lông nâu rêu, vai như tảng đá.','Bẻ thân cây làm gậy khi giận.',{f:'TH_dot',t:['#4a3826','#c8b890'],ec:'#c86a1a',g:{nl:.12,lg:.8,hd:1.05}},{cho:3});
+ K('khidau','Khỉ Đầu Chó Khổng Lồ','Papio colossus','TA',8,4,4,'Mõm dài, bờm vàng rậm quanh cổ.','Ngồi trên tảng đá canh chừng cho cả đàn.',{f:'TH_khidau',t:['#8a7a4a','#e0cc8a']},{cho:2});
+ K('voichua','Voi Chúa Bốn Ngà','Stegotetrabelodon rex','TV',22,3,2,'Bốn chiếc ngà dài như cột buồm.','Mỗi bước chân để lại một cái ao.',{f:'TH_voi',t:['#7a7066','#c8bcaa'],ec:'#6a4a24',g:{gi:1.08}},{cho:6});
+ K('tegiac','Tê Giác Núi','Elasmotherium mons','TV',14,4,2,'Sừng cao bằng hai tầng lầu, da như vách đá.','Mài sừng vào núi, để lại rãnh sâu cả mét.',{f:'TH_tegiac',t:['#6a6258','#b8ac98'],ec:'#3a2414'},{cho:4});
+ K('hama','Hà Mã Đầm Khổng Lồ','Hippopotamus gorgops maximus','TV',12,4,3,'Miệng mở ra nuốt vừa chiếc xe.','Chỉ thích ngâm mình dưới đầm lầy.',{f:'TH_hama',t:['#6a4e52','#d8a8a0'],ec:'#2a1a10',g:{lg:.66}},{cho:4});
+ K('hotitan','Hổ Titan','Panthera titanica','AT',13,5,1,'Vằn đen to như thân cây, mắt sáng xanh.','Nằm giữa đám cỏ cao mười mét mà không ai thấy.',{f:'TH_ho',t:['#d87a20','#fff0d8','#14100c'],pat:'stripe',ec:'#8aff6a'},{cho:3,fd:'gl_tho,gl_nai'});
+ K('sutu','Sư Tử Bờm Lửa','Panthera ignis magna','AT',14,5,2,'Bờm đỏ rực như đám cháy.','Tiếng gầm làm lá cây rụng xuống.',{f:'TH_sutu',t:['#d8963a','#ffe0a8'],lc:'#b8401a',ec:'#ffd23a'},{cho:3,fd:'gl_trau,gl_nai'});
+ K('gauda','Gấu Vách Đá','Arctodus petraeus','AT',15,5,1,'Lông xám như đá, vuốt dài bằng thanh gươm.','Đứng thẳng lên thì cao hơn ngọn cây.',{f:'TH_gau',t:['#5a564e','#c8c0b0'],ec:'#c88a2a'},{cho:4,fd:'gl_lonloi'});
+ K('soiram','Sói Trăng Rằm','Canis lunaris magnus','AT',10,5,3,'Lông trắng bạc, mắt vàng.','Cả đàn tru lên đúng lúc trăng qua đỉnh núi.',{f:'TH_soi',t:['#c8ccd8','#ffffff'],ec:'#ffc82a'},{cho:2,fd:'gl_tho,gl_nai'});
+ K('lonloi','Lợn Lòi Nanh Gươm','Daeodon colossus','TA',9,4,3,'Nanh cong như lưỡi hái.','Ủi đất tìm nấm khổng lồ.',{f:'TH_lon',t:['#4a3a2e','#a88a6a'],ec:'#c83a1a',g:{lg:.85}},{cho:2});
+ K('huoumay','Hươu Cao Cổ Chạm Mây','Giraffa nubifera','TV',26,1,3,'Cổ vươn qua mọi ngọn cây trên đảo.','Đầu ướt sương vì ở ngang tầm mây.',{f:'TH_huoucao',t:['#c8883a','#fff0d0','#6a3a14'],ec:'#1c120c'},{cho:4});
+ K('trau','Trâu Rừng Sừng Núi','Pelorovis montis','TV',12,4,4,'Cặp sừng rộng sáu mét.','Cả đàn chạy qua là đất rung như động đất.',{f:'TH_trau',t:['#2e2826','#6a5a4e'],ec:'#1c120c'},{cho:3});
+ K('nai','Nai Gạc Rừng','Cervalces silvosus','TV',13,1,4,'Gạc như hai cây cổ thụ trụi lá.','Chim làm tổ trên gạc nó quanh năm.',{f:'TH_nai',t:['#7a5230','#e8d4b0'],ec:'#2a1810'},{cho:3});
+ K('lacda','Lạc Đà Hai Bướu Khổng Lồ','Camelops titan','TV',14,1,2,'Hai bướu to như hai chiếc lều.','Giữa hai bướu ngồi được cả một gia đình.',{f:'TH_lacda',t:['#b88a52','#f0dcb0'],ec:'#1c120c'},{cho:5});
+ K('tho','Thỏ Khổng Lồ','Nuralagus maximus','TV',7,0,4,'Tai dài bốn mét, lông xám mịn.','Nhảy một bước qua cả con suối.',null,{...u('thotuyet',{c:'#a89a86',c2:'#f4ece0'}),cho:2});
+ K('chuotlang','Chuột Lang Nước Khổng Lồ','Josephoartigasia rex','TV',7,0,4,'Tròn như chiếc ô tô, lúc nào cũng buồn ngủ.','Con gì cũng có thể ngồi nhờ trên lưng nó.',{f:'Rat',t:['#9a6a3a','#d8b080'],g:{tl:.2,gi:1.4,lg:.9}},{cho:3});
+ K('soc','Sóc Khổng Lồ','Sciurus giganteus','TV',6,0,3,'Đuôi xù to hơn cả thân.','Chôn hạt to bằng quả bóng rồi quên mất.',null,{m:['soc',{c:'#a8542a',c2:'#ffe8c8',c3:'#5a2412'}],cho:1});
+ K('nhimgai','Nhím Gai Lao','Hystrix hastata','TV',7,3,2,'Mỗi chiếc gai dài như ngọn giáo.','Rung gai kêu như tre đập nhau.',{f:'Rat',t:['#5a4a3a','#c8b090'],g:{gi:1.3,tl:.25,lg:.8},add:[['gailung',{l:.3,c:'#f0e4cc',c2:'#3a2c20'}]]},{cho:0});
+ K('casauchua','Kỳ Đà Chúa','Megalania imperator','AT',14,5,1,'Da vảy xanh đen, lưỡi tím chẻ đôi.','Đánh hơi thấy mồi từ đầu kia hòn đảo.',null,{...u('thanlan',{c:'#4a5a34',c2:'#c8c890',c3:'#2a341c',frill:null}),cho:3,fd:'gl_tho,gl_chuotlang'});
+ K('rua','Rùa Núi Nghìn Năm','Archelon montanus','TV',24,1,1,'Mai là cả một quả đồi, có rừng và suối.','Một bước đi mất mười phút.',null,{...u('tt_huyenvu',{c:'#6a6a44',c2:'#c8c08a',c3:'#4a4a2c',shell:{c:'#7a6a3a',c2:'#c0b070',top:'garden'}}),cho:8});
+ K('sen','Ốc Sên Lâu Đài','Helix arx','TV',12,0,3,'Vỏ xoắn cao như ngọn tháp.','Mỗi ngày đi được đúng một vòng quanh cây nấm.',null,{...u('ocvom',{c:'#c88a4a',c2:'#ffe8c0'}),cho:3});
+ K('coctia','Cóc Tía Khổng Lồ','Beelzebufo maximus','AT',9,3,2,'Da tím sần, họng phồng như khinh khí cầu.','Lưỡi phóng xa ba mươi mét.',null,{...u('echcanhla',{c:'#7a3a5a',c2:'#f0b0a0',c3:'#4a1c34'}),cho:2,fd:'gl_buom,gl_chuon'});
+ K('trannhan','Trăn Thần Vảy Vàng','Titanoboa aurea','AT',34,5,1,'Thân to như đường ống nước, vảy vàng óng.','Quấn quanh cây cổ thụ đúng bảy vòng.',{f:'Snake',t:['#c8962a','#fff0b0','#5a3a10'],pat:'spot',ps:.7,m:{DarkGreen:0,LightGreen:1}},{tox:'c',m:['snake',{c:'#c8962a'}],cho:5});
+ K('nhenthap','Nhện Góa Phụ Tháp','Latrodectus turris','AT',12,5,1,'Đen bóng, đồng hồ cát đỏ dưới bụng.','Giăng lưới giữa hai ngọn cây, sợi tơ to như dây thừng.',{f:'Spider',t:['#17141a','#d82a1a']},{tox:'c',m:['arth',{c:'#17141a'}],cho:2});
+ K('bocap','Bò Cạp Đế Vương','Pandinus imperator titan','AT',14,5,1,'Giáp đen ánh lam, đuôi cao như cần cẩu.','Dưới ánh trăng cả thân phát sáng lam.',null,{...u('bocapquang',{c:'#1a2430',c2:'#4a8ab8',stc:'#5ae8ff'}),tox:'c',cho:3});
+ K('bongua','Bọ Ngựa Đao Phủ','Titanomantis falx','AT',12,5,1,'Hai lưỡi hái dài bốn mét, mắt to như cửa sổ.','Đứng yên như một thân cây non.',null,{...u('bongua',{c:'#5a9a3a',c2:'#d8f0a0'}),cho:1,fd:'gl_buom,gl_chuon'});
+ K('ret','Rết Tàu Hỏa','Arthropleura longissima','AT',18,4,1,'Trăm chân đỏ, dài như một toa tàu.','Bò qua mất nửa phút mới hết đuôi.',null,{...u('retdot',{c:'#5a1a14',c2:'#e8a04a',leg:'#ffb84a'}),tox:'c',cho:6});
+ K('bohung','Bọ Hung Kéo Núi','Scarabaeus atlas','PH',10,2,2,'Vỏ xanh ánh kim, sừng ba nhánh.','Lăn được tảng đá to bằng ngôi nhà.',null,{...u('bohungq',{c:'#14403a',c2:'#6affc8'}),cho:3});
+ K('kien','Kiến Chiến Binh Khổng Lồ','Titanomyrma bellator','AT',5,4,8,'Đen đỏ, hàm như hai lưỡi cưa.','Xếp hàng tha cả thân cây về tổ.',null,{...u('kienlua',{c:'#3a1410',c2:'#c8481a'}),cho:1});
+ K('ong','Ong Chúa Khổng Lồ','Megachile regina','TV',5,3,3,'Sọc vàng đen, lông mềm như gấu bông.','Tổ mật to bằng cả hang động.',{f:'Bee'},{m:['arth',{hover:1,c:'#f0b020'}],tox:'c',cho:1});
+ K('buom','Bướm Hoàng Đế Khổng Lồ','Ornithoptera imperatrix','TV',9,0,3,'Cánh lam ngọc rộng mười hai mét.','Mỗi nhịp vỗ cánh là một cơn gió thơm.',null,{...u('buomtien',{c:'#1a7ad8',c2:'#8af0ff'}),cho:1});
+ K('buomdem','Bướm Đêm Nguyệt Quế','Actias colossea','TV',8,0,3,'Cánh xanh nhạt, đuôi dài như dải lụa.','Chỉ bay khi trăng lên, bụi cánh phát sáng.',null,{...u('buomxanh',{c:'#a8e8b8',c2:'#fff4c8'}),cho:1});
+ K('chuon','Chuồn Chuồn Trực Thăng','Meganeuropsis titan','AT',10,3,3,'Bốn cánh kính, thân đỏ như son.','Tiếng cánh nghe như trực thăng cất cánh.',null,{...u('chuonla',{c:'#b8281a',c2:'#ffd0a0'}),cho:2});
+ K('roc','Chim Roc','Rukh sinbadi','AT',22,5,1,'Sải cánh che bóng cả đồng cỏ, móng quắp được voi.','Trứng của nó to bằng mái vòm cung điện.',null,{...u('daibangm',{c:'#4a3424',c2:'#e8d0a0',head:'#fff4e0',beak:'#ffb02a'}),cho:5,fd:'gl_trau,gl_tho'});
+ K('vetdo','Vẹt Bảy Màu Khổng Lồ','Ara colossea','TV',8,1,3,'Lông đỏ xanh vàng, mỏ khoằm to như chiếc thuyền.','Nhại lại tiếng nói của người, chậm mất ba giây.',null,{...u('vetmao',{c:'#d8301a',c2:'#ffd23a',head:'#d8301a',beak:'#2a2624'}),cho:1});
+ K('doiquy','Dơi Quỷ Đêm','Desmodus titan','AT',12,4,2,'Cánh da đỏ sẫm, tai như hai cánh buồm.','Ngủ treo mình dưới tán cây khổng lồ.',null,{...u('doidom',{c:'#3a1c1c',c2:'#a85a4a',wing:'#6a1a1a'}),cho:2});
+ K('dadieu','Đà Điểu Cao Ba Tầng','Aepyornis altissimus','TV',9,2,4,'Chân như cột đình, chạy nhanh hơn xe.','Đạp một cái là bay cả tảng đá.',null,{...u('dadieu',{c:'#3a3430',c2:'#f0e4d8'}),cho:1});
+ K('gatrong','Gà Trống Gọi Mặt Trời','Gallus solaris','TA',7,2,2,'Lông đỏ vàng, đuôi xanh cong vút.','Gáy một tiếng, cả đảo thức dậy.',null,{m:['galoi',{c:'#d8481a',c2:'#ffc04a',c3:'#1f5a4a',head:'#e83a1a'}],cho:1});
+ K('baochua','Bạo Chúa Titan','Tyrannosaurus titan','AT',24,5,1,'Da đen nứt vằn đỏ, răng dài bằng cánh tay người.','Mọi loài trên đảo đều nhường đường.',{f:'Trex',t:['#2e2a2c','#c89a7a','#a82a1a'],pat:'stripe',ps:.3},{cho:4,fd:'gl_trau,gl_tegiac,gl_nai'});
+ K('longcotitan','Long Cổ Titan','Argentinosaurus insulae','TV',48,1,2,'Dài gần năm mươi mét, sống lưng phủ rêu.','Đi ngang qua như một dãy đồi biết đi.',{f:'Apatosaurus',t:['#5a6a5a','#d8d4b0','#3a463a'],g:{gi:1.06},add:[['coDoi',{c:'#6f9a3a'}]]},{cho:10});
+ K('tamgiac','Tam Giác Long Chúa','Eotriceps rex','TV',18,4,2,'Diềm cổ như tấm khiên khổng lồ vẽ hoa văn đỏ.','Đứng giữa bạo chúa và đàn con không lùi một bước.',{f:'Triceratops',t:['#5a6a4a','#e0d0a0','#a8481a'],m:{Purple:0,LightBrown:1}},{cho:4});
+ K('kiemlongchua','Kiếm Long Chúa','Stegosaurus rex','TV',16,4,2,'Tấm lưng đỏ rực như dãy lửa.','Đuôi gai quật đổ cả cây cổ thụ.',{f:'Stegosaurus',t:['#4a5a3a','#e8dca8','#c8401a'],m:{DarkBrown:0,LightBrown:1,Brown:2}},{cho:3});
+ K('nguoida','Người Đá Khổng Lồ','Colossus petrae','PH',20,4,1,'Thân ghép từ những tảng đá phủ rêu, mắt sáng lam.','Đứng im hàng trăm năm cho tới khi có ai chạm vào.',null,{m:['mocnhan',{c:'#7a766c',c3:'#4a463e',la:['#5a7a3a','#8aa84a'],reu:'#6a8a3a',mat:'#5ae8ff'}],cho:3});
+ K('cuudau','Cửu Đầu Xà Vực Sâu','Hydra abyssi titan','AT',24,5,1,'Chín đầu xanh thẫm, mỗi đầu một cặp mắt đỏ.','Chín cái đầu cãi nhau suốt ngày.',null,{m:['hydra',{c:'#1a4a5a',c2:'#b8e0d8',c3:'#0c2430',n:9,ec:'#ff3a1a',vay:'#3ad8c8',gai:'#0c2430',nl:1.6}],tox:'c',cho:4});
+ K('cuanui','Cua Mang Núi','Carcinus montifer','TV',14,3,2,'Mai như mỏm đá mọc đầy san hô hóa thạch.','Càng to đủ kẹp gãy cột buồm.',null,{...u('cuatuyet',{c:'#a8482a',c2:'#ffd0a0'}),cho:4});
+ // ================= GỐC CÂY THẾ GIỚI =================
+ const G=add('wg_',0,{ctg:1,klo:1});
+ G('dotbac','Khỉ Đột Bạc Canh Rễ','Gorilla radicis','TV',13,4,2,'Lưng bạc sáng, tay chạm đất như hai cột đá.','Gõ vào rễ cây để nói chuyện với cả khu rừng.',{f:'TH_dot',t:['#2a2624','#d8d8d0'],ec:'#ffb04a',g:{nl:.12,lg:.8,hd:1.05}},{cho:3});
+ G('voireu','Voi Rừng Phủ Rêu','Elephas muscosus','TV',17,2,2,'Lưng là thảm rêu, tai như hai chiếc lá sen.','Phun nước tưới cho rễ non mỗi sáng.',{f:'TH_voi',t:['#66684f','#b0ac8c'],ec:'#ffd86a'},{cho:5});
+ G('tete','Tê Tê Giáp Đồng','Manis colossea','TV',10,1,2,'Vảy đồng xếp lớp, cuộn lại thành quả cầu khổng lồ.','Lăn từ trên rễ cao xuống cho vui.',null,{...u('tetedong',{c:'#a8743a',c2:'#ffd89a'}),cho:2});
+ G('hercules','Bọ Cánh Cứng Hercules','Dynastes titan','PH',9,3,2,'Sừng kìm dài, cánh vàng ô liu đốm đen.','Nâng được vật nặng gấp trăm lần mình.',null,{...u('bohungq',{c:'#a89a3a',c2:'#1c1a14'}),cho:2});
+ G('linhmoc','Hươu Linh Mộc','Cervus arboris sacer','TV',12,0,1,'Gạc là hai cây con đang ra lá.','Rừng mọc lại ở những nơi nó đi qua.',{f:'TH_nai',t:['#4a7a5a','#e8f8d8'],ec:'#fff4a0',add:[['la',{c:'#7ac04a',h:.7,w:.55}]]},{cho:3});
+ G('trancore','Trăn Rễ Cổ Thụ','Python radicis','AT',26,5,1,'Vảy nâu vỏ cây, nằm im trông hệt một chiếc rễ.','Người ta từng bắc cầu qua lưng nó mà không biết.',{f:'Snake',t:['#5a4630','#c8b080','#33261a'],pat:'mottle',m:{DarkGreen:0,LightGreen:1}},{tox:'c',m:['snake',{c:'#5a4630'}],cho:4});
+ G('kydakodo','Rồng Đất Cổ Đại','Varanus arboris','AT',12,5,1,'Da xám đá, móng vuốt cong.','Phơi nắng trên rễ cây suốt buổi trưa.',null,{...u('thanlan',{c:'#6a6458',c2:'#c8bca0',c3:'#3a352c',frill:null}),cho:2});
+ G('lonnanh','Lợn Rừng Nanh Cổ','Sus arboris maximus','TA',9,4,2,'Bốn chiếc nanh, bờm cứng như chổi.','Đào rễ ăn và vô tình trồng thêm cây.',{f:'TH_lon',t:['#3a2c22','#9a7a58'],ec:'#ff8a2a',g:{lg:.85}},{cho:2});
+ G('gaumat','Gấu Mật Khổng Lồ','Ursus mellis magnus','TA',11,3,1,'Lông đen, yếm vàng hình trăng khuyết.','Trèo cả trăm mét chỉ để lấy tổ ong.',{f:'TH_gau',t:['#1f1a18','#f0c04a'],ec:'#3a2010'},{cho:3});
+ G('buomnu','Bướm Đêm Nữ Hoàng','Attacus regina','TV',7,0,2,'Cánh nâu đỏ có bốn cửa sổ trong suốt.','Kén tơ của nó to bằng chiếc võng.',null,{...u('buomlua',{c:'#a8401a',c2:'#ffd89a'}),cho:1});
+ G('daibangre','Đại Bàng Gác Rừng','Harpagornis arboris','AT',9,4,1,'Lông nâu vàng, mào dựng như vương miện.','Canh bầu trời quanh tán thứ nhất.',null,{...u('daibangm',{c:'#6a4a2a',c2:'#fff0c8',head:'#c89a4a',beak:'#3a342c'}),cho:1});
+ G('coccay','Cóc Rừng Nghìn Tuổi','Bufo arboris senex','AT',8,2,2,'Lưng mọc nấm, mắt vàng lim dim.','Kêu một tiếng là trời mưa.',null,{...u('echcanhla',{c:'#5a6a34',c2:'#e0d8a0',c3:'#3a4420'}),cho:2});
+ G('kydatrang','Bạch Tượng Rễ Thần','Elephas albus sacer','TV',12,0,1,'Voi trắng, ngà vàng, trán có vân xoáy.','Ai gặp được nó thì may mắn cả năm.',{f:'TH_voi',t:['#f0ece4','#ffffff'],ec:'#c8402a'},{cho:4});
+ // ================= TRÊN LƯNG VÂN BẰNG =================
+ const Y=add('tm_',5,{troi:1});
+ Y('thomay','Thỏ Mây','Lepus nubis','TV',.7,0,8,'Trắng như bông, tai dài mềm.','Nhảy cao gấp ba thỏ dưới đất.',null,{...u('thotuyet',{c:'#ffffff',c2:'#ffe0ec'}),cuoi:0});
+ Y('huousao','Hươu Sao Vân','Cervus nubis','TV',2.4,0,5,'Lông vàng nhạt, đốm sáng như sao.','Đốm lưng xếp đúng hình các chòm sao.',{f:'TH_huou',t:['#e8b878','#fffaf0'],pat:'spot',ec:'#2a1810'});
+ Y('caomay','Cáo Mây','Vulpes nubis','TA',1.2,0,3,'Lông lam nhạt, đuôi xù trắng.','Trốn vào mây là không ai tìm được.',{f:'Fox',t:['#a8c8e8','#ffffff'],ec:'#ffb04a'},{cuoi:0});
+ Y('trucmay','Gấu Trúc Mây','Ailuropoda nubis','TV',3,1,2,'Trắng lam, quầng mắt tím.','Ăn trúc mây, ngủ trên cành anh đào.',{f:'TH_gau',t:['#4a4a7a','#ffffff'],ec:'#1c120c'});
+ Y('voimay','Voi Mây','Elephas nubis','TV',9,1,3,'Da trắng hồng, tai to như đôi cánh.','Hít hơi nước trong mây rồi phun thành cầu vồng.',{f:'TH_voi',t:['#e8d8e4','#ffffff'],ec:'#5a8ad8'},{cho:3});
+ Y('naicanh','Nai Cánh Trắng','Peryton albus','TV',3.6,0,3,'Nai bạc có đôi cánh lông vũ.','Bóng của nó dưới đất lại mang hình người.',{f:'Stag',t:['#e8ecf4','#ffffff'],add:[['canh',{c:'#ffffff',c2:'#c8d8f0',l:1.3}]]});
+ Y('ngong','Ngỗng Trời Vân','Anser nubis','TV',1.1,0,10,'Lông xám lam, cổ trắng.','Bay thành chữ V trước mũi Vân Bằng.',null,{m:['bird',{c:'#8a9ab0',c2:'#ffffff',head:'#3a4450',beak:'#f0a03a',span:1.5,pairs:1}],cuoi:0});
+ Y('seuvan','Sếu Vân Hạc','Grus nubis','TV',2.4,0,6,'Lông trắng, đỉnh đầu đỏ, chóp cánh đen.','Múa đôi trên bãi cỏ mây lúc hoàng hôn.',null,{m:['bird',{c:'#ffffff',c2:'#2a2a30',head:'#e83a2a',beak:'#4a4a3a',span:1.7,pairs:1}]});
+ Y('congtroi','Công Trời','Pavo aetheris','TV',2.6,0,2,'Đuôi dài ánh lam tím, mắt đuôi phát sáng.','Xòe đuôi thì cả vạt rừng sáng lên.',null,{...u('phuongcong',{c:'#2a5ad8',c2:'#8affe0',head:'#1a3a9a',beak:'#e8e0d0'})});
+ Y('casao','Cá Voi Sao','Balaena stellaris','LO',18,0,2,'Lưng tím than đầy đốm sao.','Hát những bài dài cả đêm để ru Vân Bằng.',{f:'Whale',t:['#2a2a5a','#c8d0ff']},{m:['whale',{c:'#2a2a5a'}],hb:'khi',cho:6});
+ Y('carem','Cá Ép Vân','Remora nubis','TA',1.8,0,8,'Thân thon xám bạc, trên đầu có đĩa hút.','Bám theo Vân Bằng nhặt rêu trên da.',{f:'Shark',t:['#6a7a90','#e8eef4']},{m:['fish',{sh:'shark',c:'#6a7a90'}],hb:'khi',cuoi:0});
+ Y('suamay','Sứa Mây','Medusa nubis','LO',3.2,1,6,'Chuông trong lam nhạt, tua như dải lụa.','Trôi theo gió, sáng dần khi trời tối.',null,{...u('suathaom',{c:'#a8e8ff',c2:'#ffd0f0'}),hb:'khi'});
+ Y('ruamay','Rùa Mây Cõng Hoa','Testudo nubis','TV',4.6,0,2,'Mai phủ hoa cúc trắng.','Đi tới đâu ong bướm theo tới đó.',null,{...u('ruavuon',{c:'#8ab8a8',c2:'#f0fff4'}),cho:2});
+ Y('buomngoc','Bướm Ngọc Vân','Papilio nubis','TV',.5,0,14,'Cánh hồng ngọc viền trắng.','Tụ thành đám mây hồng quanh gốc đào.',null,{...u('buomtien',{c:'#ff8ac0',c2:'#fff0f8'}),cuoi:0});
+ Y('lanvan','Lân Vân Ngũ Sắc','Qilin nubis','TV',5,1,1,'Mình vảy ngọc, bờm bảy màu, móng bốc mây.','Mỗi thế kỷ mới có người gặp một lần.',{f:'Stag',bo:[],t:['#6ac8d8','#fff4d8','#c86ad8'],pat:'spot',ps:2.2,g:{gi:1.08,nk:1.15},add2:[['lua',{c:'#ff9ae0',c2:'#8affff',l:.09,yd:.36}]]},{cho:2});
+ Y('chonbay','Chồn Bay Vân','Petaurus nubis','TA',1,0,6,'Màng da nối tay chân, mắt to.','Lướt từ đảo nhỏ này sang đảo nhỏ kia.',{f:'Fox',t:['#8a7ab0','#fff0ff'],g:{lg:.5,sn:.6,tl:1.4,hd:1.15},ec:'#1c120c'},{cuoi:0});
+ // ================= THÚ CƯỠI CƠ KHÍ =================
+ const c4=(t,x)=>add('ck_',[2,4][t],{tau:t,ck:1,...x}),A=c4(0),B=c4(1);
+ A('ngua','Chiến Mã Thép','Mechanica equus','AT',2.8,3,2,'Khung thép trắng, bờm là dải năng lượng lam.','Chạy không mỏi, chỉ cần phơi nắng.',{f:'TH_ngua',t:['#aeb8c4','#e8f0f8'],co:1});
+ A('voi','Voi Chiến Cơ Khí','Mechanica elephas','AT',10,5,1,'Giáp thép dày, ngà là hai khẩu pháo nguội.','Bành trên lưng đủ chỗ cho cả tiểu đội.',{f:'TH_voi',t:['#5a636e','#c8d0d8'],co:1},{cho:5});
+ A('tegiac','Tê Giác Xung Lực','Mechanica rhinocer','AT',6,5,2,'Sừng là mũi khoan, vai lắp động cơ phản lực.','Húc thủng được vỏ tàu.',{f:'TH_tegiac',t:['#6a5a4a','#f0a03a'],co:1},{cho:2});
+ A('ho','Hổ Tia Chớp','Mechanica tigris','AT',4,5,1,'Vằn là những đường điện lam.','Bật nhảy để lại vệt sáng trên không.',{f:'TH_ho',t:['#3a424c','#8ae8ff','#5ae0ff'],pat:'stripe',ec:'#ff4a2a',co:1});
+ A('baochua','Bạo Chúa Thép','Mechanica tyrannus','AT',13,5,1,'Khủng long thép, trong họng có lò phản ứng đỏ.','Tàu cũ dùng nó để phá đá mở đường.',{f:'Trex',t:['#4a4e56','#a8b0ba','#ff5a1a'],co:1},{cho:3});
+ B('ung','Thiết Ưng','Mechanica aquila','AT',6,4,1,'Cánh thép xếp lớp, đuôi phản lực xanh.','Bay nhanh hơn tiếng gió của chính nó.',null,{m:['bird',{c:'#7a8694',c2:'#c8f4ff',head:'#e8eef4',beak:'#ff9a3a',span:1.8,pairs:1}],hb:'khi',cho:1});
+ B('rong','Rồng Cơ Khí Omega','Mechanica draco','AT',16,5,1,'Vảy thép đen, màng cánh năng lượng đỏ.','Lõi lò của nó là trái tim con tàu mẹ.',null,{m:['rongcanh',{c:'#2a2e36',c2:'#8a94a0',c3:'#14161a',mang:'#a81a1a',mang2:'#ff6a3a',gai:'#ff4a1a',sg:'#c8d0d8',nung:'#ff3a10',mat:'#5affff',nsg:3}],hb:'khi',cho:4});
+ B('bocap','Thiết Giáp Bò Cạp','Mechanica scorpio','AT',9,5,1,'Giáp vàng đen, đuôi là khẩu pháo quang.','Leo được vách đá dựng đứng.',null,{...u('bocapquang',{c:'#c89a1a',c2:'#2a2a2e',stc:'#ff3a1a'}),tox:'',cho:3});
+ B('rua','Rùa Pháo Đài','Mechanica testudo','AT',14,3,1,'Mai là pháo đài thép có ụ quan sát.','Chậm nhưng không gì xuyên qua được.',null,{...u('ruavuon',{c:'#5a6470',c2:'#b8c4d0',shell:{c:'#4a525c',c2:'#ffb04a'}}),cho:7});
+ B('kinh','Kình Phi Thuyền','Mechanica balaena','AT',28,2,1,'Cá voi thép bay lơ lửng, bụng là khoang tàu.','Chở được cả một đoàn thám hiểm.',{f:'Whale',t:['#4a5664','#d8e4ee'],co:1},{m:['whale',{c:'#4a5664'}],hb:'khi',cho:10});
+ // ================= THÚ CƯỠI THẦN THOẠI: phải hoàn thành thử thách riêng =================
+ const H=(w,...a)=>add('th_',w,{ltt:1,mot:1,trum:1})(...a);
+ H(3,'thienlang','Thiên Lang Băng Nguyệt','Lupus caelestis','AT',6,5,1,'Sói bạc khổng lồ, bờm là dải cực quang.','Tru một tiếng, trời đổ tuyết sao.',{f:'TH_soi',t:['#9ab8e0','#ffffff'],ec:'#5affff',add2:[['lua',{c:'#6ae8ff',c2:'#c8b0ff',l:.12}]]},{cho:2,klo:1});
+ H(2,'hoaky','Hỏa Kỳ Lân','Qilin ignis','AT',6,5,1,'Vảy đỏ như than hồng, móng và bờm bốc lửa.','Bước qua cát, cát hóa thành thủy tinh.',{f:'Stag',bo:[],t:['#b8281a','#ffc85a','#5a0c08'],pat:'spot',ps:2.2,g:{gi:1.12,nk:1.15},ec:'#ffe04a',add2:[['lua',{c:'#ff4a0a',c2:'#ffd04a',l:.14,yd:.36}],['sung',{c:'#ffd23a',l:[[.35,.62,.35,-.1,.9,.35,.5,.035]]}]]},{cho:2,klo:1});
+ H(3,'bangphuong','Băng Phượng Hoàng','Phoenix glacies','TA',8,3,1,'Lông pha lê xanh trắng, đuôi dài như dải băng.','Tan thành tuyết rồi tụ lại ở nơi khác.',null,{...u('phuongcong',{c:'#6ac8f0',c2:'#ffffff',head:'#e8fbff',beak:'#5a8ab0'}),cho:2,klo:1});
+ H(1,'loidieu','Lôi Điểu','Avis tonitrus','AT',10,5,1,'Lông tím than, đầu cánh tóe điện.','Vỗ cánh là có sấm, chớp mắt là có chớp.',null,{...u('daibangm',{c:'#2a2a5a',c2:'#ffe85a',head:'#e8e8ff',beak:'#ffd23a'}),cho:2,klo:1});
+ H(5,'bachlong','Bạch Long Mã','Equus draco albus','TV',5,2,1,'Ngựa trắng vảy rồng, bờm bạc, sừng ngọc.','Vốn là hoàng tử Long Cung.',{f:'TH_ngua',t:['#f4f8ff','#ffffff'],ec:'#4ac0ff',add:[['canh',{c:'#ffffff',c2:'#8ae0ff',l:1.2}]],add2:[['lua',{c:'#8ae8ff',c2:'#ffffff',l:.11,chan:0}]]},{klo:1});
+ H(4,'cuuvi','Cửu Vĩ Thiên Hồ','Vulpes caelestis','TA',5.5,4,1,'Chín đuôi lửa tím, mắt như hai ngọn đèn.','Hóa thành người vào đêm rằm.',{f:'Fox',t:['#e8d0ff','#ffffff'],ec:'#ff5ad8',g:{ear:1.1},add2:[['duoi9',{c:'#c89aff',c2:'#ff5ad8'}]]},{cho:1,klo:1});
+ H(0,'thanhloan','Thanh Loan','Luan viridis','TV',7,1,1,'Chim thần lông xanh ngọc, tiếng hót như đàn.','Chỉ đậu trên cây ngô đồng nghìn năm.',null,{...u('phuongcong',{c:'#1aa87a',c2:'#ffe08a',head:'#0a6a5a',beak:'#e8d8a0'}),cho:1,klo:1});
+ H(0,'cuusac','Cửu Sắc Thần Lộc','Cervus novemcolor','TV',5,0,1,'Lông chín màu chuyển dần, gạc trắng như ngọc.','Cứu người mà không bao giờ kể lại.',{f:'TH_nai',t:['#ffb45a','#fff0f8'],ec:'#5a2ad8',add2:[['lua',{c:'#ff7ad0',c2:'#7affc8',l:.1,chan:0,yd:.36}]]},{klo:1});
+ H(5,'kimsi','Kim Sí Điểu','Garuda aureus','AT',16,5,1,'Cánh vàng rực như mặt trời, mỏ sắt.','Một lần vỗ cánh bay chín vạn dặm.',null,{...u('daibangm',{c:'#e8a01a',c2:'#fff4b0',head:'#ffe04a',beak:'#a8401a'}),cho:4,klo:1});
+ H(0,'huyenvu','Huyền Vũ Đảo','Testudo insula','TV',26,1,1,'Rùa đen mang cả vườn trên mai, rắn ngọc quấn quanh.','Mỗi lần thở là một đợt thủy triều.',null,{...u('tt_huyenvu',{c:'#1a2a34',c2:'#6ab8c8',c3:'#0c1820',shell:{c:'#24404a',c2:'#6ac8b0',top:'garden'}}),cho:9,klo:1});
+ // ================= KHỔNG LỒ TRÊN ĐẤT LIỀN VÀ NGOÀI BIỂN =================
+ const L=(w,...a)=>add('kl_',w,{klo:1})(...a),N=(...a)=>{const o=a[10]=a[10]||{};o.nc='bien';return add('kb_',3,{klo:1})(...a)};
+ L(0,'rangmau','Voi Răng Mấu','Mammut silvae','TV',10,2,2,'Lông nâu đỏ, ngà cong lên.','Bẻ cành thông ăn cả lá lẫn quả.',{f:'TH_voi',t:['#6a4028','#a87a50'],ec:'#3a2414'},{cho:4});
+ L(0,'trancuon','Trăn Xanh Khổng Lồ','Eunectes silvae maximus','AT',15,5,1,'Xanh ô liu đốm đen, to bằng thân cây.','Ngâm mình dưới suối, chỉ hở hai mắt.',{f:'Snake',t:['#4a5a24','#d8d08a','#1c2410'],pat:'spot',ps:.8,m:{DarkGreen:0,LightGreen:1}},{tox:'c',m:['snake',{c:'#4a5a24'}],cho:2});
+ L(1,'huoucochua','Hươu Cao Cổ Chúa','Giraffa rex','TV',14,1,2,'Đốm nâu hình ngôi sao, sừng năm nhánh.','Canh chừng giúp cả đồng cỏ.',{f:'TH_huoucao',t:['#d8963a','#fff0c8','#7a3a10'],ec:'#1c120c'},{cho:2});
+ L(1,'voico','Voi Đồng Cỏ Đại Đế','Loxodonta imperator','TV',13,3,3,'Ngà chạm đất, tai rộng như cánh buồm.','Nhớ đường tới mọi vũng nước trong trăm dặm.',{f:'TH_voi',t:['#8a7a66','#c8b8a0'],ec:'#6a4a24'},{cho:4});
+ L(1,'traurung','Bò Rừng Đại Mao','Bison colossus','TV',7,4,4,'Vai gồ, lông cổ dày như chăn.','Cả đàn chạy tạo thành bão bụi.',{f:'TH_boxa',t:['#4a2e1c','#8a5a34'],ec:'#1c120c'},{cho:2});
+ L(2,'thanlancat','Thằn Lằn Cát Khổng Lồ','Varanus arenae magnus','AT',9,4,1,'Da vàng cát, diềm cổ đỏ.','Chạy trên cát nóng bằng hai chân sau.',null,{...u('thanlan',{c:'#d8a85a',c2:'#fff0c8',c3:'#a8481a',frill:['#e85a1a','#ffd06a']}),cho:2});
+ L(2,'bocapcat','Bò Cạp Cát Khổng Lồ','Androctonus deserti magnus','AT',8,5,1,'Vỏ vàng trong, đuôi nặng độc.','Vùi mình dưới cồn cát chờ mồi.',null,{...u('bocapquang',{c:'#d8a84a',c2:'#fff0b0',stc:'#ff6a1a'}),tox:'c',cho:1});
+ L(3,'gaubang','Gấu Bắc Cực Khổng Lồ','Ursus glaciei tyrannus','AT',8,5,1,'Lông trắng ngà, bàn chân rộng như chiếc thuyền.','Đập vỡ lớp băng dày hai mét để bắt cá.',{f:'TH_gau',t:['#f4f0e4','#ffffff'],ec:'#1c1410'},{cho:2});
+ L(3,'tuanloc','Tuần Lộc Bão Tuyết','Rangifer tempestatis','TV',7,1,4,'Lông trắng xám dày, gạc phủ băng.','Kéo được chiếc xe trượt to bằng ngôi nhà.',{f:'TH_nai',t:['#c8d0d8','#ffffff'],ec:'#3a2414'},{cho:2});
+ L(4,'senphale','Ốc Sên Pha Lê','Helix crystallina','TV',7,0,2,'Vỏ trong như pha lê tím.','Ánh trăng xuyên qua vỏ thành cầu vồng.',null,{...u('ocvom',{c:'#a87ad8',c2:'#f0e0ff'}),cho:2});
+ L(4,'doichua','Dơi Chúa Dạ Khuẩn','Pteropus noctis rex','TA',7,3,1,'Lông tím than, màng cánh phát sáng.','Tiếng kêu làm nấm sáng bừng lên.',null,{...u('doidom',{c:'#4a2a7a',c2:'#d0a8ff',wing:'#2a1a5a'}),cho:1});
+ L(5,'longcaonguyen','Cổ Long Cao Nguyên','Mamenchisaurus nubis','TV',28,1,2,'Cổ dài nhất trong các loài rồng ăn cỏ.','Uống nước từ mây thay vì từ hồ.',{f:'Apatosaurus',t:['#8a6a8a','#f0dce8','#5a3a5a'],g:{gi:1.05}},{cho:6});
+ N('cavoixanh','Cá Voi Xanh','Balaenoptera musculus','LO',34,0,1,'Lưng lam xám, dài hơn ba chiếc xe buýt.','Tim nặng bằng một chiếc ô tô.',{f:'Whale',t:['#4a6a8a','#c8d8e4']},{m:['whale',{c:'#4a6a8a'}],cho:10});
+ N('nhatang','Cá Nhà Táng','Physeter macrocephalus','AT',20,3,1,'Đầu vuông to bằng một phần ba thân.','Lặn sâu hai cây số để đánh nhau với mực khổng lồ.',{f:'Whale',t:['#4a4642','#8a847c'],g:{hd:1.2}},{m:['whale',{c:'#4a4642'}],cho:6});
+ N('lunggu','Cá Voi Lưng Gù','Megaptera cantans','LO',16,0,2,'Vây ngực dài trắng, lưng đen.','Hát liền hai mươi tiếng không nghỉ.',{f:'Whale',t:['#22303c','#e8eef2']},{m:['whale',{c:'#22303c'}],cho:5});
+ N('nhamvoi','Cá Nhám Voi','Rhincodon typus','LO',14,0,1,'Lưng xám lam đốm trắng xếp hàng.','Miệng rộng một mét rưỡi mà chỉ ăn phù du.',{f:'Shark',t:['#3a5a78','#f0f4f8'],pat:'spot',ps:1.4},{m:['fish',{sh:'shark',c:'#3a5a78'}],cho:4});
+ N('duoiquy','Cá Đuối Quỷ Biển','Mobula birostris','LO',8,0,2,'Lưng đen, bụng trắng, sải cánh tám mét.','Nhảy khỏi mặt nước như chim.',{f:'Manta_ray',t:['#1c222c','#f4f8fc']},{m:['manta',{c:'#1c222c'}],cho:2});
+ N('mucvua','Mực Vua Kraken','Architeuthis kraken','AT',22,5,1,'Đỏ thẫm, mắt to bằng cái mâm.','Từng kéo cả con tàu xuống đáy.',null,{...u('mucchua',{c:'#a82a24',c2:'#ffb8a0'}),cho:3});
+ N('bachtuoc','Bạch Tuộc Khổng Lồ','Enteroctopus maximus','AT',10,4,1,'Cam đỏ, tám tay đầy giác hút.','Mở được nắp hòm từ bên trong.',null,{...u('bachtuoc',{c:'#c8542a',c2:'#ffd8b8'}),cho:2});
+ N('suabom','Sứa Bờm Sư Tử','Cyanea capillata','AT',8,4,2,'Chuông cam, tua dài hơn ba mươi mét.','Chạm nhẹ một sợi tua cũng tê cả tay.',null,{...u('suathaom',{c:'#e87a2a',c2:'#ffd0a0'}),tox:'c',cuoi:0});
+ N('matrang','Cá Mặt Trăng Khổng Lồ','Mola gigas','LO',6,0,2,'Tròn dẹt như chiếc đĩa bạc.','Nằm nghiêng trên mặt nước để tắm nắng.',{f:'Sunfish',t:['#9aa8b4','#e8eef2']},{m:['fish',{sh:'reef',c:'#9aa8b4'}],cho:1});
+ N('kimlongngu','Cá Mái Chèo Vua','Regalecus rex','LO',14,0,1,'Dải bạc dài, vây lưng đỏ như bờm ngựa.','Người đi biển xưa tưởng là rồng.',null,{m:['snake',{c:'#c8d4e0',c2:'#ffffff',mane:'#e83a2a',swim:1}],cho:2});
+ // ================= CÂY CỎ KHỔNG LỒ =================
+ const F=(i,n,l,t,z,den,look,trait,leaf,bark,o={})=>{const q={id:'gl_'+i,w:5,k:o.nam?'nam':'tv',n,l,r:o.nam?'PH':'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:o.ti??(z>20?4:z>9?3:z>4?2:z>2?1:0),den,kl:1};S.push(q);id.set(q.id,q)};
+ F('cotranh','Cỏ Tranh Ngang Đầu','Imperata gigantea','reed',3,2.2,'Lá cỏ cao hơn đầu người.','Đi vào là lạc như trong mê cung.','#5a8a34,#a0c05a','#4a5a34',{fl:'#e8dca0',ti:0});
+ F('comauthau','Cỏ Ba Lá Khổng Lồ','Trifolium colossus','broadleaf',3.6,1.8,'Ba lá tròn to như ba chiếc ô.','Tìm được cỏ bốn lá thì may cả đời.','#3f8a3a,#7ab85a','#4a6a3a',{ti:0});
+ F('duongxi','Dương Xỉ Khổng Lồ','Cyathea colossea','fernlow',5.5,1.8,'Tàu lá dài năm mét.','Có mặt từ trước khi khủng long ra đời.','#3a7a34,#8ab84a','#4a5a34',{ti:1});
+ F('hoacuc','Cúc Khổng Lồ','Leucanthemum titan','flower',7,1.4,'Bông trắng nhụy vàng to như chiếc bàn tròn.','Ong khổng lồ đậu thành hàng quanh nhụy.','#4a8a34,#8aba5a','#4a5a34',{fl:'#ffffff',ti:2});
+ F('tulip','Tulip Khổng Lồ','Tulipa titan','flower',6,1.4,'Búp đỏ to bằng chiếc lều.','Đêm khép cánh lại, thỏ chui vào ngủ.','#3f8a3a,#7ab45a','#4a5a34',{fl:'#e8301a',ti:2});
+ F('bocongxanh','Anh Thảo Tím Khổng Lồ','Primula titan','flower',5,1.4,'Chùm hoa tím nhiều tầng.','Hương thơm bay khắp nửa hòn đảo.','#4a9a4a,#8ac06a','#4a5a34',{fl:'#a85ae8',ti:1});
+ F('namdo','Nấm Mũ Đỏ Khổng Lồ','Amanita colossea','mush',22,1.3,'Mũ đỏ chấm trắng rộng như sân nhà.','Mưa xuống, cả đàn thỏ trú dưới mũ.','#c8281a','#f0e6d4',{gl:'#ffe8c0',nam:1,ti:3});
+ F('namlam','Nấm Lam Tháp Chuông','Campanella titan','mush',16,1.1,'Mũ lam nhọn, phiến sáng.','Tỏa ánh sáng xanh suốt đêm.','#2a5ab8','#c8d4e8',{gl:'#7ae8ff',nam:1,ti:3});
+ F('chuoi','Chuối Khổng Lồ','Ensete titan','banana',14,1.2,'Lá rộng làm được cả mái nhà.','Một quả chuối đủ cho khỉ đột ăn no.','#4a9a3a,#8ac44a','#7a8a4a',{ti:3});
+ F('bui','Bụi Mâm Xôi Khổng Lồ','Rubus titan','bush',7,1.4,'Bụi gai cao hơn nhà một tầng.','Quả đỏ to như quả bóng.','#3a7a34,#6aa84a,#c82a3a','#5a4434',{ti:2});
+ F('coctia','Trạng Nguyên Khổng Lồ','Euphorbia titan','agave',5,1.1,'Lá đỏ xếp hình sao.','Đỏ rực cả sườn đồi mùa lạnh.','#d82a1a,#ff5a3a,#4a8a3a','#5a5a3a',{ti:1});
+ F('truc','Trúc Thiên Trụ','Bambusa colossea','bamb',26,.9,'Thân trúc to bằng cột đình.','Gió thổi qua nghe như sáo khổng lồ.','#5a9a3a,#9ac85a','#7aa04a',{ti:3});
+ F('covua','Cây Vua Đảo Khổng Lồ','Ficus colossus','big',52,1,'Tán che kín một vạt đồi, rễ như tường thành.','Tuổi của nó đo bằng thiên niên kỷ.','#2f6a2a,#5a9a3a,#8ac04a','#5e4a38',{ti:4});
+ F('soi','Sồi Khổng Lồ','Quercus titan','broad',38,1.3,'Tán tròn như ngọn đồi xanh.','Hạt sồi rơi nghe như sấm.','#3f7a2a,#6aa03a,#a0b84a','#6a5038',{ti:4});
+ F('baobap','Bao Báp Mẹ','Adansonia mater','baobab',40,.7,'Thân rộng bằng cả ngôi nhà.','Trong thân chứa một hồ nước.','#4a8a34,#7ab04a','#8a7058',{ti:4});
+ F('co','Cọ Chọc Trời','Corypha titan','palm',36,1,'Thân thẳng, tán như chùm pháo hoa.','Voi chúa cũng phải ngước nhìn.','#3a8a3a,#7ab84a,#b8d86a','#7a6248',{ti:4});
+ F('lieu','Liễu Rủ Khổng Lồ','Salix titan','weep',30,.7,'Cành rủ dài hai mươi mét.','Sau màn lá là cả một căn phòng xanh.','#5a9a4a,#94c46a,#c8e090','#6a5a44',{ti:4});
+ F('longthu','Long Thụ Đại Đế','Dracaena titan','dragon',24,.6,'Tán như chiếc ô khổng lồ.','Nhựa đỏ chảy thành suối nhỏ.','#3f7a4a,#6aa45a','#9a8a78',{ti:4});
+ F('reu','Rêu Đệm Khổng Lồ','Sphagnum titan','moss',2,2,'Đệm rêu cao ngang bụng.','Bước lên là bật nhảy như trên nệm.','#5a8a3a,#a0c05a','#4a5a30',{ti:0});
 };
