@@ -164,7 +164,7 @@ const DTK={k:1},DTQ=k=>(k-1)*37.7,DTT_=[0,0,
 DTRR=[0,0,346,366,342,350,376],DTM=[0,
  {a:[46,37,31],b:[92,70,50],mk:[14,72,58],kv:[176,88,42],R:[.15,.125,.1],S:[.05,.2,.17]},
  {a:[42,36,56],b:[84,74,106],mk:[126,70,150],kv:[236,200,255],R:[.2,.17,.26],S:[.36,.3,.46]},
- {a:[84,80,72],b:[150,140,118],mk:[196,142,44],kv:[250,214,120],R:[.3,.29,.28],S:[.52,.44,.26]},
+ {a:[58,54,48],b:[112,102,84],mk:[128,92,30],kv:[230,190,100],R:[.2,.19,.185],S:[.40,.33,.18]},
  {a:[28,27,31],b:[56,52,54],mk:[108,44,28],kv:[176,72,38],R:[.13,.12,.13],S:[.16,.09,.07]},
  {a:[22,19,20],b:[50,43,42],mk:[70,26,14],kv:[230,84,22],R:[.06,.054,.058],S:[.12,.045,.025]},
  {a:[24,28,40],b:[58,66,88],mk:[40,70,112],kv:[190,230,255],R:[.12,.14,.2],S:[.4,.5,.62]}],
@@ -179,7 +179,7 @@ dtY2=(k,x,z)=>{const s=DTQ(k),u=x-DTX,v=z-DTZ,X=x+s*7,Z=z-s*5,n=fb(X*.0105,Z*.01
  const b=dtBen(x,z);y=lp(DTB.y+(n2-.5)*.5,y,sm(34,68,b));return lp(DTB.y-6,y,sm(DTB.r-2.4,DTB.r+.4,b))},
 dtH2=(k,x,z,d)=>{const s=DTQ(k),X=x+s*7,Z=z-s*5,n=fb(X*.0085,Z*.0085),n1=ns(X*.045,Z*.045),n2=ns(X*.15,Z*.15);if(d>=0)return 15-d*2.4;const T=[0,0,[52,58],[82,54],[66,60],[52,52],[178,70]][k],u=cl(-d/(k===6?120:88)),v=Math.sqrt(1-(1-u)*(1-u));return lp(12,T[0]+T[1]*n,Math.pow(v,.85))+(n1-.5)*(k===6?34:20)*v+(n2-.5)*6*v+70*sm(DTB.r+7,DTB.r-1,dtBen(x,z))},
 // màu nền từng ô
-dtMau=(X,z,k)=>{const K=DTK.k,M=DTM[K],m=cl(ns(X*.11,z*.11)*1.3-.15);LM[k]=0;const s=DTQ(K),mk=sm(.47,.62,fb(X*.021+9+s,z*.021)+(m-.5)*.12),kv=sm(.05,.012,Math.abs(ns(X*.034+s,z*.034+5)-.5))*sm(.4,.7,ns(X*.01+3+s,z*.01)),su=K===1?sm(26,9,Math.abs(z-DTZ-dtSong(X-DTX))):0;for(let t=0;t<3;t++)CM[k*4+t]=lp(lp(lp(M.a[t],M.b[t],m),M.mk[t]*(.6+.8*m),Math.max(mk,su*.75)),M.kv[t],kv*.8);CM[k*4+3]=0},
+dtMau=(X,z,k)=>{const K=DTK.k,M=DTM[K],m=cl(ns(X*.11,z*.11)*1.3-.15);LM[k]=0;const s=DTQ(K),mk=sm(.47,.62,fb(X*.021+9+s,z*.021)+(m-.5)*.12),kv=sm(.05,.012,Math.abs(ns(X*.034+s,z*.034+5)-.5))*sm(.4,.7,ns(X*.01+3+s,z*.01)),su=K===1?sm(26,9,Math.abs(z-DTZ-dtSong(X-DTX))):0;for(let t=0;t<3;t++)CM[k*4+t]=Math.min(250,lp(lp(lp(M.a[t],M.b[t],m),M.mk[t]*(.6+.8*m),Math.max(mk,su*.75)),M.kv[t],kv*.8));CM[k*4+3]=0},
 // nắn lại cả ô cho tầng k: độ cao, màu, rồi pha màu dốc và mép nước
 dtNap=K=>{DTK.k=K;const M=DTM[K],i0=Math.floor((DTX-CX-434+HALF)/CS),i1=Math.ceil((DTX-CX+434+HALF)/CS),j0=Math.max(1,Math.floor((DTZ-434+HALF)/CS)),j1=Math.ceil((DTZ+434+HALF)/CS),L=[];const im=Math.min(HN-2,i1),jm=Math.min(HN-2,j1);for(let j=j0;j<=jm;j++)for(let i=i0;i<=im;i++){const x=i*CS-HALF,z=j*CS-HALF;if(caveAt(x+CX,z)!==7)continue;const k=j*HN+i,X=x+CX,d=caveD(7,X,z);HM[k]=caveY(7,X,z,d);dtMau(X,z,k);L.push(k)}
  for(const k of L){const s=Math.hypot(HM[k+1]-HM[k-1],HM[k+HN]-HM[k-HN])/(2*CS),t=sm(.55,1.05,s),a=HM[k]<1.1?sm(1.3,.2,HM[k]):0;for(let c=0;c<3;c++)CM[k*4+c]=lp(lp(CM[k*4+c],M.R[c]*255,t),M.S[c]*255,a*.85)}return[i0,im,j0,jm]};
