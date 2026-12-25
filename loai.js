@@ -104,3 +104,30 @@ for(const k in RAN){const s=id.get(k);if(!s)continue;const q=s.mau||{},o=s.m[1]|
  T('r_thachlong','TV_rthach',['#3a3634','#8a7a6a','#1a1614','#ff3a08','#8a8078','#6a6058','#4a3a34','#a85a2a','#ff7a1a'],{nung:1.1});T('r_luclong','TV_rluc',['#3f6a34','#d8d8a0','#1f3a1c','#b84a4a','#8a6a44','#8ab04a','#5a7a2a','#b8c86a','#ffc83a']);
  T('r_thanlan','TV_rlan',['#b8864a','#fff0c8','#6a4420','#c85a5a','#e8d8b0','#e85a2a','#d8a05a','#ffe0a0','#e8b83a']);
  const C1=['#2a1210','#c8602a','#120606','#ff3a08','#1a1210','#ff7a1a','#6a1410','#ff6a1a','#ffea3a'];T('r_chua','TV_rchua',C1,{nung:1.3});T('r_chuabay','TV_rchuab',C1,{nung:1.3});T('ck_rong','TV_rmay',['#2a2e36','#8a94a0','#14161a','#ff3a10','#c8d0d8','#ff4a1a','#a81a1a','#ff6a3a','#5affff'],{nungm:.35,kim:{rg:.38,mt:.55}})}
+
+// Đợt 26/12: chim chạy, cánh cụt, dơi, rắn nặn riêng. Bảng màu: nền, phụ, ba, đầu/lòng, mỏ/sừng, chân/gai, mào, mào phụ, mắt
+{const T=(f,o)=>{for(const k in o){const s=S.find(q=>q.id===k);if(s)s.mau={f,tl:o[k],pat:''}}},P=t=>t.split(' ').map(x=>'#'+x);
+ T('TV_dadieu',{dadieu:P('1c1a1c f4f0e8 3a3634 d8a08c c88a70 c88a78 f0c8a0 ffffff 5a2a14'),gl_dadieu:P('3a3430 f0e4d8 5a4c40 c89a88 b88060 c89a88 e8c0a0 ffffff 6a3014')});
+ T('TV_moa',{ts_chimmoa:P('7a5a3a c8a87a 3a2416 8a6a4e b8a07a 8a7a5a c8a070 e8d0a0 e8a030'),ru_moa:P('5a3a24 e8a04a 2a160c c8502a d8a888 c89a88 ff5a2a ffb04a ffc83a')});
+ T('TV_seumien',{sechan:P('6a7480 f4f0ea 2a2420 1c1c20 3a3a40 2e2e34 f0c03a fff0a0 9ac8e8')});
+ T('TV_seudo',{secodo:P('a8b0b8 e8ecf0 24262c c8281c 8a8a78 d88a7a c8281c c8281c f0a020'),sechanbang:P('f0f2f6 ffffff 1c1c22 e8dcdc c87a6a e08a8a c8281c c8281c f0d040')});
+ T('TV_diec',{dieclam:P('6a8098 f0f0f0 22283a 1c2030 e0b040 8a7a50 1c2030 3a4a68 f0d030')});
+ T('TV_honghac',{honghac:P('f08a98 ffd0d4 1c1a1e f7a8b0 f4d8d0 e87888 f08a98 ffffff f0e060')});
+ T('TV_thuky',{chimthuky:P('b8c0c8 f0f2f4 1c1c20 e8642a 5a6068 e8a890 1c1c20 1c1c20 5a3a20')});
+ T('TV_otac',{chimotac:P('b07a44 f6f2ea 2e2018 b8bcc0 9a9484 8a8470 c8c8c8 ffffff a86a28')});
+ T('TV_tri',{giatrico:P('b8642a f0c878 2e1a10 1f5a3a e0d0a0 8a7a68 1f5a3a 4a9a6a e85a2a'),chimchay:P('8a6c48 f0e0c4 4a3420 5a7a8a 5a5048 6a8a9a 3a5a6a a8c0cc e8a03a')});
+ T('TV_galoi',{fan_galoitia:P('2a3a8a f4f4fa 6a2a5a 2a3aa8 4a4a50 d8483a 24243a 8a5ad8 e85a1a')});
+ T('TV_ga',{gl_gatrong:P('d8481a ffc04a 1f5a4a f0a02a e8c060 e8b84a e02018 e02018 f08a1a')});
+ T('TV_gacua',{tt_ga9cua:P('c8301a f8b83a 14322e f8a82a e8c060 f0c040 d81e1a d81e1a f08a1a')});
+ T('TV_dodo',{dc_dodo:P('7a8490 f0f0ea 5a6068 c8b8a0 c8b070 e0b04a 8a8a8a ffffff e8d070'),ru_dodo:P('4a7aa8 dce8f0 2a4a6a a8c0d0 d8b070 f0c040 8a8a8a ffffff ffd84a')});
+ T('TV_kiwi',{ru_kiwi:P('7a5638 c8a078 3a281a 8a7050 e0c8a8 a88a70 8a8a8a ffffff 2a1a10')});
+ T('TV_khungbo',{ts_chimkhungbo:P('6a4a3a f0e0c8 2a1a12 c89a5a e8b04a d8a03a d8401a ffb03a ffc020'),ru_ungchan:P('8a2a20 f0d8b0 2a0e0a e0a03a e8b04a d8a03a ff5a1a ffc04a ffe03a')});
+ T('TV_moxeng',{moxeng:P('5a7a8a e8e0c8 24343e d87a3a e0a040 d8984a d8401a ffb03a ffd040')});
+ T('TV_canhcut',{canhcut:P('1c222c f4f2ea f0a020 1c222c 2a2a30 3a3438 f0c020 fff0a0 4a2a18'),ru_canhcut:P('1f3a4a ffffff f8a82a 1a2e3a d87a3a d8906a f8a82a fff0a0 c85a1a')});
+ T('TV_canhmao',{canhcutmao:P('1c222c f4f2ea f0a020 1c222c d8602a e8a898 f4d020 fff0a0 c8281c')});
+ T('TV_doi',{doikm:P('5a4766 c79ab8 7a5088 d88a9a 2a2422 3a3040 7a5088 9a6aa8 3a2a40'),doidom:P('b8602a f0b070 4a343a e88a7a 2a2422 2a2422 6a4448 8a5a5a ffb03a'),doihoanghon:P('b8703c f4c89a 6a3f5a e08a8a 2a2422 2a2422 6a4448 8a5a5a 201410'),h0doi:P('5a6a3a a8c07a 34502e d88a7a 2a2422 2a2422 4a6a3a 7a9a5a e8f05a'),h1doi:P('c8902c ffe8b0 6a4418 e09a7a 2a2422 2a2422 8a6030 c89a4a 2a1408'),h2doi:P('4a4040 8a7a74 2e2626 a86a6a 1a1616 1a1616 4a3c3c 6a5a5a ff7a2a'),h4doi:P('c8b0e8 ffffff 7a5aa8 d8a0e0 5a4a7a 5a4a7a 9a7ac8 d8c0ff b06aff'),h5doi:P('c86aa0 ffd8ec 8a3a6a ff9ac8 4a2a3a 4a2a3a a84a80 e88ac0 3a1a2a'),dc_doidao:P('ece4dc ffffff b898a4 e8a0a8 6a5a5a 6a5a5a c8a8b8 f0d8e0 c82a2a'),gl_doiquy:P('3a1c1c a85a4a 5a1818 c83a3a 1a1010 1a1010 6a1a1a a83a2a ff3a1a'),kl_doichua:P('4a2a7a d0a8ff 34205e d06ae8 1a1028 1a1028 4a2a8a 8a5ad8 6affd8')});
+ T('TV_doico',{doiqua:P('5a3626 d8985a 33262a c87a7a 2a2422 2a2422 3a2a30 5a4044 5a2a10'),sd_doi:P('4a3424 d89a4a 2a201c c87a7a 2a2422 2a2422 3a2a30 5a4044 8a4a1a'),ru_doicao:P('b86a22 ffe0a0 332832 d88a7a 2a2422 2a2422 3a2a30 5a4044 6a3a10')});
+ const R=(f,o)=>{for(const k in o){const s=S.find(q=>q.id===k);if(s){const m=s.m[1],x=o[k]||{};s.mau={f,tl:[m.c,m.c2,m.c3||'#2a1c10',x.l||'#d86a7a',x.s||m.sung||m.vuong||'#e8dcc0','#d8b070','#8a5a2a','#d8b070',x.m||m.mat||'#f0c020'],pat:'',mq:x.q||.25,...x.o}}}};
+ R('TV_rthoi',{trangam:0,satien:0,h1ran:0,rancatco:0,wg_trancore:{},gl_trannhan:{}});R('TV_rkhoang',{ranluc:0,ranma:{q:.8},dc_ranngoc:0,sd_ran:0,tt_apep:{q:.9,l:'#c82a1a'}});R('TV_rdom',{pk_tran:0,sd_trandat:0,suongran:{q:.6},kl_trancuon:{}});
+ R('TV_rmu',{ranhomang:0,ranguong:{o:{kim:{rg:.22,mt:.6}}}});R('TV_rchuong',{ranchuong:0});R('TV_rsung',{ransung:0,fan_luc:0});R('TV_rvuong',{tt_basilisk:{q:.9}});
+ for(const[k,...tl]of[['gl_trannhan','#c8962a','#fff0b8','#6a3a10','#e06a6a','#e8dcc0','#d8b070','#8a5a2a','#d8b070','#ff8a1a'],['wg_trancore','#6a5434','#c8b88a','#2a3a1a','#c86a6a','#e8dcc0','#d8b070','#8a5a2a','#d8b070','#a8e03a'],['kl_trancuon','#4f6a2a','#d8d890','#1c2810','#d86a7a','#e8dcc0','#d8b070','#8a5a2a','#d8b070','#f0c020']]){const s=S.find(q=>q.id===k);if(s&&s.mau)s.mau.tl=tl}}
