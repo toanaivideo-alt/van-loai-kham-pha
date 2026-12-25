@@ -396,8 +396,8 @@ const addD13=(T,id)=>{
  K('bohung','Bọ Hung Kéo Núi','Scarabaeus atlas','PH',10,2,2,'Vỏ xanh ánh kim, sừng ba nhánh.','Lăn được tảng đá to bằng ngôi nhà.',null,{...u('bohungq',{c:'#14403a',c2:'#6affc8'}),cho:3});
  K('kien','Kiến Chiến Binh Khổng Lồ','Titanomyrma bellator','AT',5,4,8,'Đen đỏ, hàm như hai lưỡi cưa.','Xếp hàng tha cả thân cây về tổ.',null,{...u('kienlua',{c:'#3a1410',c2:'#c8481a'}),cho:1});
  K('ong','Ong Chúa Khổng Lồ','Megachile regina','TV',5,3,3,'Sọc vàng đen, lông mềm như gấu bông.','Tổ mật to bằng cả hang động.',{f:'Bee'},{m:['arth',{hover:1,c:'#f0b020'}],tox:'c',cho:1});
- K('buom','Bướm Hoàng Đế Khổng Lồ','Ornithoptera imperatrix','TV',9,0,3,'Cánh lam ngọc rộng mười hai mét.','Mỗi nhịp vỗ cánh là một cơn gió thơm.',null,{...u('buomtien',{c:'#1a7ad8',c2:'#8af0ff'}),cho:1});
- K('buomdem','Bướm Đêm Nguyệt Quế','Actias colossea','TV',8,0,3,'Cánh xanh nhạt, đuôi dài như dải lụa.','Chỉ bay khi trăng lên, bụi cánh phát sáng.',null,{...u('buomxanh',{c:'#a8e8b8',c2:'#fff4c8'}),cho:1});
+ K('buom','Bướm Hoàng Đế Khổng Lồ','Ornithoptera imperatrix','TV',9,0,3,'Cánh lam ngọc rộng mười hai mét.','Mỗi nhịp vỗ cánh là một cơn gió thơm.',null,{...u('buomxanh',{c:'#101a2a',w1:'#0f5ad8',w2:'#2fb8f8',w3:'#c8fff0'}),cho:1});
+ K('buomdem','Bướm Đêm Nguyệt Quế','Actias colossea','TV',8,0,3,'Cánh xanh nhạt, đuôi dài như dải lụa.','Chỉ bay khi trăng lên, bụi cánh phát sáng.',null,{...u('buomxanh',{c:'#f0f8e0',w1:'#7ad89a',w2:'#b8f0c0',w3:'#fff4c8'}),cho:1});
  K('chuon','Chuồn Chuồn Trực Thăng','Meganeuropsis titan','AT',10,3,3,'Bốn cánh kính, thân đỏ như son.','Tiếng cánh nghe như trực thăng cất cánh.',null,{...u('chuonla',{c:'#b8281a',c2:'#ffd0a0'}),cho:2});
  K('roc','Chim Roc','Rukh sinbadi','AT',22,5,1,'Sải cánh che bóng cả đồng cỏ, móng quắp được voi.','Trứng của nó to bằng mái vòm cung điện.',null,{...u('daibangm',{c:'#4a3424',c2:'#e8d0a0',head:'#fff4e0',beak:'#ffb02a'}),cho:5,fd:'gl_trau,gl_tho'});
  K('vetdo','Vẹt Bảy Màu Khổng Lồ','Ara colossea','TV',8,1,3,'Lông đỏ xanh vàng, mỏ khoằm to như chiếc thuyền.','Nhại lại tiếng nói của người, chậm mất ba giây.',null,{...u('vetmao',{c:'#d8301a',c2:'#ffd23a',head:'#d8301a',beak:'#2a2624'}),cho:1});
@@ -441,7 +441,7 @@ const addD13=(T,id)=>{
  Y('carem','Cá Ép Vân','Remora nubis','TA',1.8,0,8,'Thân thon xám bạc, trên đầu có đĩa hút.','Bám theo Vân Bằng nhặt rêu trên da.',{f:'Shark',t:['#6a7a90','#e8eef4']},{m:['fish',{sh:'shark',c:'#6a7a90'}],hb:'khi',cuoi:0});
  Y('suamay','Sứa Mây','Medusa nubis','LO',3.2,1,6,'Chuông trong lam nhạt, tua như dải lụa.','Trôi theo gió, sáng dần khi trời tối.',null,{...u('suathaom',{c:'#a8e8ff',c2:'#ffd0f0'}),hb:'khi'});
  Y('ruamay','Rùa Mây Cõng Hoa','Testudo nubis','TV',4.6,0,2,'Mai phủ hoa cúc trắng.','Đi tới đâu ong bướm theo tới đó.',null,{...u('ruavuon',{c:'#8ab8a8',c2:'#f0fff4'}),cho:2});
- Y('buomngoc','Bướm Ngọc Vân','Papilio nubis','TV',.5,0,14,'Cánh hồng ngọc viền trắng.','Tụ thành đám mây hồng quanh gốc đào.',null,{...u('buomtien',{c:'#ff8ac0',c2:'#fff0f8'}),cuoi:0});
+ Y('buomngoc','Bướm Ngọc Vân','Papilio nubis','TV',.5,0,14,'Cánh hồng ngọc viền trắng.','Tụ thành đám mây hồng quanh gốc đào.',null,{...u('buomxanh',{c:'#4a2a3a',w1:'#ff6ab0',w2:'#ffb0d8',w3:'#fff0f8'}),cuoi:0});
  Y('lanvan','Lân Vân Ngũ Sắc','Qilin nubis','TV',5,1,1,'Mình vảy ngọc, bờm bảy màu, móng bốc mây.','Mỗi thế kỷ mới có người gặp một lần.',{f:'Stag',bo:[],t:['#6ac8d8','#fff4d8','#c86ad8'],pat:'spot',ps:2.2,g:{gi:1.08,nk:1.15},add2:[['lua',{c:'#ff9ae0',c2:'#8affff',l:.09,yd:.36}]]},{cho:2});
  Y('chonbay','Chồn Bay Vân','Petaurus nubis','TA',1,0,6,'Màng da nối tay chân, mắt to.','Lướt từ đảo nhỏ này sang đảo nhỏ kia.',{f:'Fox',t:['#8a7ab0','#fff0ff'],g:{lg:.5,sn:.6,tl:1.4,hd:1.15},ec:'#1c120c'},{cuoi:0});
  // ================= THÚ CƯỠI CƠ KHÍ =================
@@ -487,7 +487,7 @@ const addD13=(T,id)=>{
  N('lunggu','Cá Voi Lưng Gù','Megaptera cantans','LO',16,0,2,'Vây ngực dài trắng, lưng đen.','Hát liền hai mươi tiếng không nghỉ.',{f:'Whale',t:['#22303c','#e8eef2']},{m:['whale',{c:'#22303c'}],cho:5});
  N('nhamvoi','Cá Nhám Voi','Rhincodon typus','LO',14,0,1,'Lưng xám lam đốm trắng xếp hàng.','Miệng rộng một mét rưỡi mà chỉ ăn phù du.',{f:'Shark',t:['#3a5a78','#f0f4f8'],pat:'spot',ps:1.4},{m:['fish',{sh:'shark',c:'#3a5a78'}],cho:4});
  N('duoiquy','Cá Đuối Quỷ Biển','Mobula birostris','LO',8,0,2,'Lưng đen, bụng trắng, sải cánh tám mét.','Nhảy khỏi mặt nước như chim.',{f:'Manta_ray',t:['#1c222c','#f4f8fc']},{m:['manta',{c:'#1c222c'}],cho:2});
- N('mucvua','Mực Vua Kraken','Architeuthis kraken','AT',22,5,1,'Đỏ thẫm, mắt to bằng cái mâm.','Từng kéo cả con tàu xuống đáy.',null,{...u('mucchua',{c:'#a82a24',c2:'#ffb8a0'}),cho:3});
+ N('mucvua','Mực Vua Kraken','Architeuthis kraken','AT',22,5,1,'Đỏ thẫm, mắt to bằng cái mâm.','Từng kéo cả con tàu xuống đáy.',null,{...u('mucbong',{c:'#a82a24',c2:'#ffb8a0'}),cho:3});
  N('bachtuoc','Bạch Tuộc Khổng Lồ','Enteroctopus maximus','AT',10,4,1,'Cam đỏ, tám tay đầy giác hút.','Mở được nắp hòm từ bên trong.',null,{...u('bachtuoc',{c:'#c8542a',c2:'#ffd8b8'}),cho:2});
  N('suabom','Sứa Bờm Sư Tử','Cyanea capillata','AT',8,4,2,'Chuông cam, tua dài hơn ba mươi mét.','Chạm nhẹ một sợi tua cũng tê cả tay.',null,{...u('suathaom',{c:'#e87a2a',c2:'#ffd0a0'}),tox:'c',cuoi:0});
  N('matrang','Cá Mặt Trăng Khổng Lồ','Mola gigas','LO',6,0,2,'Tròn dẹt như chiếc đĩa bạc.','Nằm nghiêng trên mặt nước để tắm nắng.',{f:'Sunfish',t:['#9aa8b4','#e8eef2']},{m:['fish',{sh:'reef',c:'#9aa8b4'}],cho:1});
