@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);addD16(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);addD13(T,id);addD16(T,id);addVuc(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -585,4 +585,21 @@ const addD16=(T,id)=>{
  F('duarung','Dứa Rừng Hồ Nước','Bromelia lacuna','agave',1.3,1.4,5,1,'Lòng lá đọng một vũng nước.','Mỗi vũng nước nuôi vài con nòng nọc.','#5a9a4a,#ff7a6a','#5a5a34');
  F('muongbien','Muống Biển Tím','Ipomoea quykhuensis','flower',.45,2,5,0,'Hoa tím bò sát viền mai.','Loài đầu tiên bám được lên mai rùa.','#4a8a3a,#8aba5a','#4a5a34',{fl:'#c85ae0'});
  for(const s of S)if(s.ru&&s.fd0!=null){s.food=s.fd0.split(',').map(f=>'ru_'+f).filter(f=>id.get(f));delete s.fd0}
+};
+
+// Vực Mariana: loài đặc hữu của đáy đại dương, đều dựa trên sinh vật có thật
+const addVuc=(T,id)=>{const V=(i,n,l,r,z,d,h,food,look,trait,m,o={})=>{const s=T(3,'v_'+i,n,l,r,z,d,h,'',look,trait,{f:'TV_v'+i,pat:''},{nc:'vuc',m,tg:46,...o});s.food=food?food.split(',').map(f=>'v_'+f):[];if(o.tg!=null||!o.san)s.tg=o.tg||46;if(o.san)s.san=1;s.vuc=1;return s},F=c=>['fish',{c}];
+ V('caoc','Cá Ốc Mariana','Pseudoliparis swirei','AT',1.7,0,6,'chankep','Hồng nhạt gần như trong suốt, da mềm không vảy.','Loài cá sống sâu nhất Trái Đất, bơi thong thả ở độ sâu 8.000 m.',F('#f0c8c8'),{tg:20});
+ V('chankep','Bọ Chân Kép Khổng Lồ','Alicella gigantea','PH',1.3,0,9,'','Lưng cong nhiều đốt, trắng ngà ánh cam.','Dọn xác mọi thứ rơi xuống đáy vực.',['shrimp',{c:'#f0dcc4'}],{tg:12});
+ V('lonbien','Lợn Biển','Scotoplanes globosa','PH',1.5,0,9,'','Mình tròn hồng, đi bằng những ống chân bơm đầy nước.','Đi thành đàn, ăn bùn để lấy chất dinh dưỡng, luôn quay đầu ngược dòng nước.',['slug',{c:'#f0a0a0'}],{san:1});
+ V('dumbo','Bạch Tuộc Dumbo','Grimpoteuthis bathynectes','AT',2.4,0,4,'chankep','Hai vây như tai voi, tay nối màng xòe như chiếc ô.','Bơi bằng cách vẫy tai, không có túi mực vì dưới này chẳng ai nhìn thấy.',['squid',{c:'#e0905a'}],{tg:40});
+ V('mucma','Mực Ma Cà Rồng','Vampyroteuthis infernalis','PH',2.6,1,3,'','Đỏ sẫm, mắt xanh lam to nhất so với cơ thể trong thế giới động vật.','Khi sợ thì lộn áo choàng ra ngoài và phun chất nhầy phát sáng.',['squid',{c:'#8a1a20'}],{tg:80});
+ V('cancau','Cá Cần Câu','Melanocetus johnsonii','AT',2.6,3,2,'caoc,chankep,rangnanh','Mình tròn đen nâu, chiếc cần có bóng sáng lơ lửng trước miệng.','Vi khuẩn trong bóng đèn phát sáng để dụ mồi tới tận răng.',F('#5a3a2a'),{tg:70});
+ V('rangnanh','Cá Răng Nanh','Anoplogaster cornuta','AT',1.9,3,5,'chankep,caoc','Vảy sần đen, răng dài tới mức phải có hốc riêng trong đầu để khép miệng.','So với thân mình, răng nó dài nhất trong các loài cá.',F('#4a4044'),{tg:80});
+ V('luonmieng','Cá Chình Bồ Nông','Eurypharynx pelecanoides','AT',4.8,2,3,'chankep,rangnanh','Miệng phình như túi bồ nông, đuôi roi có chóp sáng hồng.','Há miệng ra thì to hơn cả thân, nuốt được con mồi lớn.',['snake',{c:'#2a2630',swim:1}],{tg:80});
+ V('bachan','Cá Ba Chân','Bathypterois grallator','AT',2.4,0,4,'chankep','Đứng trên ba tia vây dài như giá ba chân.','Quay mặt ngược dòng, dùng vây ngực dò con mồi trôi tới.',F('#8a8a90'),{san:1});
+ V('sualuoc','Sứa Lược Cầu Vồng','Hormiphora abyssalis','AT',1.7,0,8,'','Trong mờ, tám dải lông bơi lóng lánh bảy màu.','Không phải sứa, không có nọc. Ánh cầu vồng là do lông bơi tán xạ ánh sáng.',['jelly',{c:'#a8c8f0'}],{tg:110});
+ V('bodeu','Bọ Chân Đều Khổng Lồ','Bathynomus giganteus','PH',1.6,1,6,'','Họ hàng của con mọt ẩm, vỏ đốt tím nhạt, mắt phản quang.','Nhịn ăn được nhiều năm, gặp bữa thì ăn đến không đi nổi.',['arth',{c:'#c8b0a8'}],{san:1});
+ V('yeti','Cua Yeti','Kiwa hirsuta','PH',1.5,1,7,'','Trắng ngà, đôi càng phủ lông tơ dài.','Trồng vi khuẩn trên lông càng bằng nước nóng từ miệng phun, rồi chải ra ăn.',['crab',{c:'#f4ecdc'}],{san:1});
+ V('suaday','Sứa Dây Khổng Lồ','Praya dubia','AT',19,2,1,'chankep,caoc','Sợi dây sáng dài hàng chục mét kết từ hàng trăm chiếc chuông.','Trông như một con nhưng là cả một thành phố, mỗi cá thể lo một việc.',['jelly',{c:'#8ab0f0'}],{tg:110,klo:1});
 };
