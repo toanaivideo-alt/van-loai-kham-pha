@@ -42,7 +42,7 @@ reutuyet|Rêu Tuần Lộc|Cladonia nivis|0|.35|1.6|Cụm trắng xám như san 
 bongtuyet|Bông Tuyết Đầm|Eriophorum nivis|0|.7|1.4|Ngọn bông trắng trên thân mảnh.|Bông giữ ấm cho mầm.~cotton;leaf:#8a9a78,#b0b898;fl:#ffffff`],[4,`
 trunam|Trụ Nấm Trời|Colossomyces caeli|4|26|.8|Mũ rộng như mái nhà, phiến phát sáng.|Bào tử rơi như tuyết xanh.~mush;bark:#6a5c84;leaf:#4a3a8a;gl:#5affe0
 nguyetque|Nguyệt Quế Rủ|Lunasalix pendula|4|18|.7|Tán rủ như thác, lá phát sáng lam.|Sáng theo nhịp gió.~weep;bark:#3a3450;leaf:#3a6aa8,#5aa8d8,#9aecff;glow:1
-sanhonam|Nấm San Hô Cây|Ramaria arbor|3|8|1.1|Phân nhánh như san hô hồng.|Không lá, ăn mùn qua sợi ngầm.~coral;bark:#c86aa0;leaf:#ffb0d8
+sanhonam|Nấm Tháp Hồng|Pagoda mycelis|3|8|1.1|Mũ hồng xòe rộng trên thân cao.|Không lá, ăn mùn qua sợi ngầm.~mush;bark:#e8c8d8;leaf:#c84a8a;gl:#ffb0e0
 liemquang|Liễm Quang|Umbrolux silvae|3|9|1.1|Tán tím than, gân lá sáng.|Nuôi vi khuẩn sáng trong gân.~broad;bark:#40384e;leaf:#4a3c7c,#6a58a8,#a888e8;glow:1
 namo|Nấm Ô Tím|Parasola noctis|2|3.6|1.4|Chùm ô mỏng tím hồng.|Cụp lại khi có tiếng động lớn.~mush;bark:#b8a0c8;leaf:#a85ac0;gl:#ff9af0;multi:4
 duongxidem|Dương Xỉ Đêm|Noctifilix|2|3.2|1.2|Lá lam thẫm, mép viền sáng.|Cuộn kín lúc bình minh giả.~palm;bark:#2e2a40;leaf:#2f6a88,#5accd0;n:13;fern:1;glow:1

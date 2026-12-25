@@ -151,7 +151,7 @@ const addD8=(T,id)=>{
  }
  // thức ăn: chỉ giữ loài có thật và gặp được nhau
  for(const s of S)if(/^(ts|dc|tt)_/.test(s.id)&&!s.fl)s.food=s.food.filter(f=>{const b=id.get(f);return b&&(b.w===s.w||s.nc||b.nc)&&!!b.dao===!!s.dao||b&&b.nc&&s.nc});
- addD9(T,id);addD10(T,id);addD11(T,id);
+ addD9(T,id);addD10(T,id);addD11(T,id);addD12(T,id);
 };
 // Đợt 9: hệ sinh thái hang Sơn Đoòng (hang số 6). vung: lo = quanh hố sụt có nắng, song = sông ngầm và hồ, toi = vùng tối, '' = khắp nơi
 const addD9=(T,id)=>{
@@ -217,7 +217,7 @@ const addD10=(T,id)=>{
  F(3,'lieusuong','Liễu Sương','Salix nebulae','weep',5.2,.6,'Cành rủ xanh bạc.','Mỗi chiếc lá giữ đúng một giọt nước.','#7ac0a4,#b4e4d0,#e4fff4','#7a7a70');
  F(4,'denTroi'.toLowerCase(),'Nấm Đèn Trời','Lucerna caeli','mush',6.4,.9,'Mũ tím sẫm, phiến sáng xanh ngọc.','Soi sáng cả tầng thứ tư ngày cũng như đêm.','#4a3a8a','#8a7ca8',{gl:'#5affe0',nam:1});
  F(4,'namchuong','Nấm Chuông Vàng','Campanella arboris','mini',.7,2,'Cụm chuông nhỏ sáng vàng.','Rung lên khi có bước chân tới gần.','#ffd06a','#e8dcc0',{nam:1});
- F(4,'sancay','San Hô Vỏ Cây','Ramaria arboris','coral',1.6,1.2,'Nhánh hồng cam như san hô.','Phân hủy vỏ già để cây lớn thêm.','#ff9a7a,#ffd0b0','#e88a6a',{nam:1});
+ F(4,'sancay','Nấm Ô Hồng Vỏ Cây','Pleurotus arboris','mush',1.6,1.2,'Mũ hồng cam xòe như chiếc ô nhỏ, chân trắng.','Phân hủy vỏ già để cây lớn thêm.','#e8825a','#f0dcc8',{nam:1});
  F(5,'canhvang','Chồi Vàng Thế Giới','Yggdrasil aureum','broad',6.2,.9,'Lá vàng óng như dát kim loại.','Chồi non của chính Cây Thế Giới.','#e8b02a,#ffd45a,#fff0a0','#b89a6a',{fr:'#ff7a4a'});
  F(5,'hoavuong','Hoa Vương Miện Mây','Corona nubis','flower',1.5,1.9,'Hoa trắng viền vàng.','Nở khi mây chạm vào.','#7aa85a,#b4d484','#4a5a34',{fl:'#fff4c8'});
  F(5,'comaytrang','Cỏ Lông Mây','Stipa caeli','reed',1,1.9,'Sợi bạc phất phơ trong gió cao.','Hạt bay đi khắp hành tinh từ đây.','#b8d8b0,#eef8e8','#4a5a34',{fl:'#ffffff'});
@@ -298,4 +298,34 @@ const addD11=(T,id)=>{
  F('luc','Rắn Lục Sừng','Protobothrops cornutus','AT',1.8,3,1,'fan_cocsung,fan_soc','Xám nâu hoa văn, trên mắt có cặp sừng nhỏ.','Hiếm tới mức từng bị cho là đã tuyệt chủng.',null,{tox:'c',m:['snake',{ran:1,c:'#8a7a5a',c2:'#e0d4b0',c3:'#4a3a28',sung:'#c8b48a',mat:'#e8a020',mong:17}]});
  // dáng riêng cho nhóm sóc và gà lôi
  const lai=(k,m,c)=>{const q=id.get(k);if(!q)return;delete q.mau0;delete q.mau;delete q.tu;q.m=[m,c]};lai('fan_soc','soc',{c:'#6a5a34',c2:'#c8502a',c3:'#3a3020'});lai('wt_socdo','soc',{c:'#7a2a1a',c2:'#f0d0a0',c3:'#4a1810'});lai('sd_soc','soc',{c:'#8a4a26',c2:'#f0dcc0',c3:'#5a2c14'});lai('fan_galoitia','galoi',{c:'#c8301a',c2:'#ffb08a',c3:'#e8dcd0',head:'#2a5ad8'});
+};
+
+// Đợt 12: thực vật biết đi quanh Cây Thế Giới (moc) và cây cỏ trên cạn thay chỗ loài dưới nước mọc nhầm
+const addD12=(T,id)=>{
+ // moc: thực vật biết đi; gia: đứng im giả làm cây tới khi có kẻ lại gần; nem: đánh từ xa; td: tốc độ [đi, chạy]
+ const M=(c,i,n,l,z,d,h,food,look,trait,k,o,x={})=>{const s=T(0,'md_'+i,n,l,'AT',z,d,h,food,look,trait,null,{gz:z,...(c?{troi:1}:{}),...(z>6?{klo:1}:{}),...x,k:'lai',m:[k,o]});if(c)s.cay=c;else s.ctg=1;s.moc=1;s.gia=x.gia??1;if(x.nem)s.nem=1;if(x.mot)s.mot=1;s.td=x.td;return s};
+ M(0,'mocnhan','Mộc Nhân Gác Gốc','Ambulodendron custos',9,5,1,'','Thân cây có mặt, mắt hổ phách, râu rêu dài.','Đứng im cả tháng như một gốc cây khô, chỉ nhấc rễ lên khi có kẻ lại quá gần.','mocnhan',{c:'#6a5238',c3:'#3a2a1a',la:['#3f7a2e','#86b04a'],reu:'#a8c06a',mat:'#ffb02a'},{td:[1.5,5.2]});
+ M(0,'mocvuong','Mộc Vương Ngàn Năm','Ambulodendron rex',20,5,1,'','Vỏ bạc nứt vàng, tán hoa đỏ như lửa.','Đứa con đầu tiên của Cây Thế Giới. Mỗi bước chân làm rung cả khu rừng.','mocnhan',{c:'#8a8070',c3:'#4a3c2c',la:['#c8401e','#ff9a3a','#7a9a3a'],reu:'#d8c87a',mat:'#5affc0',nLa:38},{mot:1,td:[2.2,6]});
+ M(0,'hoananh','Hoa Nanh','Dionaea cursor',2.6,4,4,'wt_senui,wt_chuonto','Bẫy kẹp đỏ thẫm viền gai, chạy bằng sáu chiếc rễ.','Đi theo bầy, cả bầy khép miệng cùng một nhịp trước khi lao tới.','hoananh',{c:'#4f8f34',c3:'#2a5a20'},{td:[1.6,6.8]});
+ M(0,'dayxiet','Dây Siết','Liana constrictor',9,4,1,'wt_retto','Dây leo to bằng thân người, đầu là nụ hoa sáu cánh đầy răng.','Nằm vắt giữa rễ cây như mọi sợi dây leo khác, rồi ngẩng đầu lên.','dayxiet',{c:'#4a7a34',c3:'#24441c',la:['#5a9a3a','#8ac050'],hoa:'#b8286a'},{td:[1.6,6.2]});
+ M(0,'gailan','Bụi Gai Lăn','Rubus volvens',2.2,4,3,'','Quả cầu dây gai đan chặt, lõi hồng như than.','Lăn từ trên dốc xuống nhanh hơn ngựa chạy, hoa đỏ nở ngay giữa đám gai.','gailan',{c:'#6a4a34',c3:'#3a2418',la:['#4a7a30','#7aa040'],gai:'#e8c890',loi:'#ff6a2a',hoa:'#ff4a6a'},{td:[2.2,8.4]});
+ M(0,'hoaam','Hoa Ấm Phun Axit','Nepenthes ballista',3.6,4,2,'','Chiếc bình đốm tím đứng trên bốn chân rễ, miệng đầy răng.','Ngửa ra sau lấy đà rồi hất dịch tiêu hóa xa hai mươi lăm mét.','sunban',{c:'#5a8a34',c2:'#c8b84a',c3:'#7a1a3a',vanh:'#d83a3a',axit:'#b8ff3a'},{nem:1,tox:'b',td:[1.3,4]});
+ M(1,'daytan','Dây Vượn Tầng Tán','Liana arborea',6,4,1,'wt_socdo','Dây xanh sẫm vằn vàng, nụ hoa cam.','Giả làm dây leo để chờ sóc và khỉ chuyền qua.','dayxiet',{c:'#3a6a4a',c3:'#c8b83a',la:['#3a8a5a','#a8c84a'],hoa:'#ff8a2a',trong:'#ffb84a'},{td:[1.4,5.4]});
+ M(2,'lansat','Lan Sát Thủ','Phalaenopsis falx',2.1,4,1,'wt_buomtien,wt_chimruoi','Hoa trắng hồng, hai cánh dài sắc như lưỡi hái.','Đứng lẫn giữa khóm lan, ai cúi xuống ngửi hoa sẽ biết.','lansat',{c:'#5a9a3a',h1:'#fff4fa',h2:'#f08ac0'},{td:[1.4,6.4]});
+ M(3,'amsuong','Hoa Ấm Sương','Nepenthes nebulae',2.4,4,2,'wt_echsuong','Bình trong xanh ngọc, dịch sáng màu lam.','Hứng sương làm đầy bình, thấy kẻ lạ thì hất ra.','sunban',{c:'#3a9a8a',c2:'#b8f0dc',c3:'#2a5a9a',vanh:'#5ad8ff',axit:'#5ae8ff'},{nem:1,td:[1.2,3.6]});
+ M(4,'namlinh','Nấm Lính Gác','Boletus miles',1.7,3,8,'','Mũ đỏ đốm trắng, mắt vàng lấp ló dưới vành mũ.','Cả đội bước đều chân, húc bằng mũ khi có kẻ đụng vào nấm non.','namgiap',{c:'#c8302a',c5:'#7a1a1a',c2:'#f0e0c8',c3:'#d0b48a',dom:'#fff4e0',mat:'#ffd23a'},{gia:0,td:[1.3,5]});
+ M(4,'namma','Nấm Đèn Lang Thang','Mycena errans',1.3,3,6,'','Mũ nhọn tím, đốm xanh ngọc phát sáng.','Đi thành hàng trong đêm như đoàn rước đèn.','namgiap',{c:'#4a2a8a',c5:'#2a1a5a',c2:'#d8c8f0',c3:'#8a6ac0',c4:'#5a4a8a',dom:'#5affe0',sang:1,mat:'#5affe0',nhon:1,cao:.95,R:.72,phien:'#a8f0ff'},{gia:0,td:[1.1,4.6]});
+ M(5,'choivang','Chồi Vàng Canh Quả','Ambulodendron aureum',4.4,4,2,'','Mộc nhân trẻ vỏ trắng, lá vàng óng.','Thay nhau đứng gác quanh Hạt Giống Thế Giới.','mocnhan',{c:'#d8c8a8',c3:'#9a7a4a',la:['#e8b02a','#ffe07a'],reu:'#fff0b0',mat:'#ff5a2a'},{td:[1.4,5.4]});
+ // cây cỏ trên cạn: Rừng già (0) và Băng Uyên (3)
+ const F=(w,i,n,l,t,z,den,look,trait,leaf,bark,o={})=>{const q={id:'cn_'+i,w,k:o.nam?'nam':'tv',n,l,r:o.nam?'PH':'SX',z,d:0,tox:'',herd:1,food:[],look,trait,m:['flora',{t,h:z,bark,leaf:leaf.split(','),...o}],fl:1,tier:z>10?4:z>5?3:z>2.6?2:z>1?1:0,den};S.push(q);id.set(q.id,q)};
+ F(0,'montim','Môn Tím Rừng Già','Colocasia violacea','broadleaf',1.3,1.3,'Lá hình tim xanh viền tím.','Giọt mưa lăn trên lá như thủy ngân.','#3a6a3a,#7a4a8a','#5a4a5a');
+ F(0,'gungduoc','Gừng Đuốc','Etlingera silvae','flower',1.8,1.2,'Bông đỏ như ngọn đuốc trên cuống dài.','Chim ruồi ghé thăm từ sáng tới tối.','#4a8a34,#7ab04a','#4a5a34',{fl:'#e8384a'});
+ F(0,'duongxibac','Dương Xỉ Lá Bạc','Cyathea argentea','fernlow',.8,1.8,'Mặt dưới lá trắng bạc.','Người đi rừng lật lá để đánh dấu đường.','#4f8a4a,#c8dcc0','#4a5a34');
+ F(0,'cothom','Cỏ Thạch Xương Bồ','Acorus silvae','reed',.8,1.5,'Lá thanh mảnh, thơm mùi gừng.','Mọc sát mép suối, giữ bờ khỏi lở.','#5a9a4a,#a8cc6a','#4a5a34',{fl:'#d8c87a'});
+ F(3,'cobac','Cỏ Bạc Đài Nguyên','Festuca glaciei','reed',.8,1.9,'Bụi cỏ bạc ngả theo gió.','Rễ sâu hai mét nên bão không nhổ nổi.','#8aa89a,#d0e0d8','#5a5a4a',{fl:'#eef4f0'});
+ F(3,'lanbang','Lan Tuyết Tím','Calypso glaciei','flower',.9,1.5,'Hoa tím nhỏ mọc xuyên qua lớp tuyết.','Tự tỏa nhiệt để làm tan băng quanh gốc.','#4a7a5a,#8ab08a','#4a5a34',{fl:'#a86ae0'});
+ F(3,'duongxisuong','Dương Xỉ Sương Giá','Polystichum nivis','fernlow',.75,1.7,'Lá xanh lam viền trắng.','Cuộn tròn khi bão tuyết tới.','#3f7a72,#b8dcd8','#4a5a4a');
+ F(3,'thongbo','Thông Bò Lam','Pinus prostrata','bush',1.7,1.3,'Bụi thông thấp xanh lam phủ tuyết.','Che gió cho thỏ và gà tuyết.','#3a6a72,#6a9aa0,#dceaf0','#5a4a3c');
+ F(3,'duoctuyet','Hoa Đuốc Tuyết','Rheum nivis','agave',1.5,1.1,'Tháp lá trong mờ vàng nhạt như chiếc đèn.','Giữ ấm cho ong bên trong khi ngoài trời âm hai mươi độ.','#d8e0a0,#fff4c8,#e8a88a','#8a8a5a');
+ F(3,'lieubang','Liễu Rủ Băng','Salix glaciei','weep',5.4,.6,'Cành rủ bạc đọng băng.','Va vào nhau leng keng khi gió thổi.','#8ab0c0,#c8e0e8,#f0faff','#8a8a88');
 };
