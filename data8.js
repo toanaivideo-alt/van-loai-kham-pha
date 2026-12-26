@@ -240,7 +240,7 @@ const addD10=(T,id)=>{
  Y(4,'tackedem','Tắc Kè Dạ Quang','Gekko lucernae','AT',1.2,1,4,'wt_ngaisang,wt_ongnen','Lam tím, chấm cam phát sáng.','Bám ngược dưới mũ nấm chờ ngài.',null,{tu:'tackelc',leo:1,c:{c:'#4a5ad8',c2:'#c8d0ff',c3:'#ff8a3a',ec:'#ffd04a'}});
  Y(5,'daibangv','Đại Bàng Vương Miện','Harpia caeli','AT',4.2,4,2,'wt_khitrang','Mào lông trắng dựng, vuốt to hơn tay gấu.','Làm tổ ở chạc cao nhất, nhìn thấy cả hành tinh.',null,{tu:'daibangm',c:{c:'#5a5048',c2:'#f8f4ea',head:'#e8e4dc',beak:'#ffb83a'}});
  kk(5,'khitrang','Bạch Hầu Canh Quả','Trachypithecus caeli','TV',1.6,7,'wt_canhvang','Lông trắng ánh vàng, mặt sẫm.','Canh giữ Hạt Giống Thế Giới từ đời này qua đời khác.','TH_vooc',['#f0e8d4','#ffffff'],{ec:'#4a8ae0'});
- Y(5,'huouvang','Hươu Gạc Vàng','Cervus aureus','TV',3.2,0,3,'wt_comaytrang,wt_hoavuong','Gạc như cành cây dát vàng.','Bước tới đâu cỏ mọc tới đó.',{f:'TH_nai',t:['#d8a84a','#fff4d8'],ec:'#5a3a10'});
+ Y(5,'huouvang','Hươu Gạc Vàng','Cervus aureus','TV',3.2,0,3,'wt_comaytrang,wt_hoavuong','Gạc như cành cây dát vàng.','Bước tới đâu cỏ mọc tới đó.',{f:'TH_nai',t:['#9a4a1e','#fff0d4'],ec:'#ffc23a',bo:['White'],add:[['gacdong',{c:'#ffb81e',c2:'#fff0a0'}]]});
  // ---------- khổng lồ quanh gốc
  const G=(i,n,l,r,z,d,h,food,look,trait,mau,o={})=>{const s=T(0,'wt_'+i,n,l,r,z,d,h,food,look,trait,mau,{...o,gz:z,klo:1});s.ctg=1;return s};
  G('khidotco','Khỉ Đột Cổ Đại','Gigantopithecus arboris','TV',7,4,3,'chuoirung,dacothu','Cao bằng ngôi nhà hai tầng, lưng phủ rêu bạc.','Coi mình là người gác gốc cây.',{f:'TH_dot',t:['#3a2c1e','#b8b4a0'],ec:'#c86a1a',g:{nl:.12,lg:.8,hd:1.05}});
