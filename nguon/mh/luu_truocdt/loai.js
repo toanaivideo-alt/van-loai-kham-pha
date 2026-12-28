@@ -1,0 +1,78 @@
+// Gắn mẫu dựng sẵn cho các loài đã có: [tệp, dáng, phần thêm]
+{const id=new Map(S.map(s=>[s.id,s]));
+// Dáng nắn từ mẫu gốc: sn dài mõm, sw/sh bề ngang/cao mõm, hd đầu, ear tai, tl/tr đuôi dài/dày, gi thân, lr chân, lg chân ngắn, s tỉ lệ
+const G={
+ meo:{sn:.5,sw:1.5,sh:1.15,hd:1.02,hw:1.12,ear:.62,ew:.85,tl:.04,tr:.3,gi:1.12,lr:1.3,nk:1.05,s:[1.2,.92,1]},
+ bao:{sn:.52,sw:1.45,sh:1.1,hd:.92,hw:1.1,ear:.55,ew:.8,tl:.04,tr:.3,gi:.98,lr:1.12,nk:.95,s:[1.2,.92,1]},
+ baot:{sn:.5,sw:1.45,sh:1.1,hd:.95,hw:1.12,ear:.55,ew:.8,tl:.04,tr:.3,gi:1.1,lr:1.35,s:[1.2,.92,1]},
+ meon:{sn:.42,sw:1.35,hd:1.18,hw:1.1,ear:1,ew:1,tl:.04,tr:.3,gi:1,lr:1.05,s:[1.2,.92,1]},
+ linh:{sn:.45,sw:1.45,hd:1.12,hw:1.18,ear:1,ew:.85,tl:.3,tr:.6,gi:1.12,lr:1.4},
+ gau:{sn:.72,sw:1.3,sh:1.05,hd:1.02,hw:1.25,ear:.42,ew:.75,er:.35,tl:.12,tr:.25,gi:1.5,be:1.42,lr:1.95,nk:1.35,lg:.86},
+ truc:{sn:.55,sw:1.5,hd:1.2,hw:1.3,ear:.5,ew:.85,er:.4,tl:.12,tr:.3,gi:1.55,be:1.5,lr:1.95,nk:1.3,lg:.78},
+ chon:{sn:.62,sw:1.1,hd:.82,ear:.36,ew:.7,tl:.95,tr:.55,gi:.86,lr:1,lg:.5,s:[1.12,.95,.95]},
+ raica:{sn:.5,sw:1.5,hd:.9,hw:1.2,ear:.26,ew:.5,tl:.85,tr:.62,gi:1.08,lr:1.2,lg:.42,s:[1.12,.95,1]},
+ haily:{sn:.52,sw:1.5,hd:1,hw:1.2,ear:.28,ew:.6,tl:.55,tr:.95,gi:1.45,be:1.3,lr:1.2,lg:.42},
+ soc:{sn:.45,sw:1.2,hd:1.1,ear:.7,ew:.7,tl:1.05,tr:1.45,gi:1.02,lr:1.05,lg:.62},
+ linhc:{sn:.8,sw:1.2,hd:1.02,ear:.75,ew:1,tl:.55,tr:.7,gi:1.1,lr:1.05},
+ fen:{sn:.75,hd:1.05,ear:1.75,ew:1.35,tl:.95,gi:.9,lr:.85},
+ heo:{sn:1.3,sw:.8,sh:.85,hd:1.08,tl:.35,tr:.6,gi:1.12,be:1.05,lr:.95,nk:1.3,lg:.62},
+ voi:{sn:1.15,sw:1.1,hd:1.05,tl:.15,tr:.6,gi:1.18,be:1.12,lr:1.05,nk:1.25,lg:.7},
+ lang:{sn:.7,sw:1.5,sh:1.3,hd:1,hw:1.2,ear:.3,ew:.6,tl:.05,tr:.2,gi:1.5,be:1.35,lr:1.15,nk:1.4,lg:.62},
+ cu:{gi:1.12,be:1.05,nk:1.25,lr:1.15,hd:1.02},de:{hd:.95,nk:.8,gi:1.12,lr:1,sn:.85},linhd:{gi:.95,nk:.8,lr:.85,hd:.9}};
+const NG=(o)=>({t:[o.c,o.c2],c3:o.c3,pat:/bark|mottle/.test(o.pat||'')?'':o.pat});
+const m=(ids,f,g,x)=>ids.split(' ').forEach(k=>{const s=id.get(k);if(!s){console.warn('thiếu loài',k);return}const o=s.m[1]||{};s.mau={f,g:{...(G[g]||{}),...(x&&x.g)},...NG(o),...(x||{}),g:{...(G[g]||{}),...(x&&x.g)}}});
+const bom=(c,c2,r,l)=>['bom',{c,c2,r,l}];
+// họ mèo
+const mt=(ids,g,o)=>ids.split(' ').forEach(k=>{const q=id.get(k).m[1];m(k,'Husky',g,{ps:1,lc:q.c,ec:q.ec||'#e0b030',...o,add:[['duoi',{c:q.c,c3:o&&o.dk===0?null:q.c3,l:(o&&o.dl)||1,r:(o&&o.dr)||.035,t:o&&o.dt}],...((o&&o.add)||[])]})});
+mt('tigrung hodem','meo',{ps:.8});mt('sutucat','meo',{dk:0,dt:'#5a2c14',pat:'',add:[bom('#7a3f1c','#b8743a',.2,.25)]});mt('baosan','bao',{ps:1.05});mt('baotuyet baomay baobangmay','baot',{dr:.065,dl:1.1});mt('baobong','bao',{dl:1.15,add:[['coDoi',{c:'#4f8a4a'}]]});mt('meocat','meon',{dl:.95,dr:.04});m('linhmieu','Husky','linh',{ps:1.2,lc:'#a8967c',ec:'#d8b040',add:[['tuitai',{y:.12,z:.12}]]});
+mt('sunhim','meo',{dk:0,add:[bom('#5a2c18','#8a5a28',.2,.22),['gailung',{c:'#f6ead2',c2:'#2c1c14',l:.3}]]});mt('meocu','meon',{dr:.07,add:[['canh',{c:'#7f93ad',c2:'#eef2f6',l:.8}]]});mt('cubao','bao',{add:[['canh',{c:'#8a5a2c',c2:'#f3e4c4',l:1}]]});m('meobocap','Husky','meon',{ps:1.1,lc:'#d9b07a',ec:'#b8d040',add:[['kim',{c:'#8a5a34'}]]});
+// thú lai và thú lớn
+m('caodoi','Fox','fen',{g:{ear:1.3},add:[['canh',{d:1,c:'#8a5a44',c2:'#c98a5c',l:.95}]]});m('nguaung','Horse','',{add:[['canh',{c:'#8a4f2c',c2:'#f4ead2',l:1.15}]]});m('naimay','Deer','',{pat:'',add:[['canh',{c:'#ffffff',c2:'#ffdfe4',l:1}],['gac',{c:'#e8b4bc',k:.8}]]});m('huoureu','Stag','',{ps:.9,add:[['la',{c:'#5a8a3a',h:.62,w:.5}],['coDoi',{c:'#6f8a3a'}]]});m('linhduong','Deer','linhd',{add:[['xoan',{l:.45}],['buom',{c:'#e5743a',c2:'#8c3a1c'}]]});m('socbay','Fox','soc',{add:[]});
+const BO=['Horns'];m('voirung voidong','Bull','',{mv:.55,pat:'',bo:BO,g:{gi:1.5,be:1.25,sn:.55,sw:1.15,hd:1.25,hw:1.2,lr:1.75,nk:1.35,tl:.7,s:[.82,1.08,1]},t:['#7d7468','#8f8576'],add:[['voi',{c:'#7d7468',c2:'#a08f80',e:.62}]]});id.get('voidong').mau={...id.get('voidong').mau,t:['#8a7a6e','#9c8c7e'],add:[['voi',{c:'#8a7a6e',c2:'#b09a8a',e:.85}]]};
+m('tetedong tegiap','Bull','',{mv:.35,pat:'mottle',bo:BO,g:{gi:1.28,be:1.3,sn:1.12,sw:1.05,hd:1.1,lr:1.5,nk:1.4,lg:.72,tl:.7},add:[['sungte',{}]]});id.get('tegiap').mau.add=[['sungte',{c:'#cbb68f'}],['coDoi',{c:'#96943f'}]];m('hamadong','Bull','',{pat:'mottle',bo:BO,g:{gi:1.5,be:1.45,sn:1.05,sw:1.75,sh:1.35,hd:1.2,lr:1.55,nk:1.6,lg:.45,tl:.3}});
+m('huoucao','Deer','',{g:{nl:2.5,nk:.95,gi:1.05,lr:.95,tl:1.2,s:[.8,1.25,.85],hd:.95},ps:.8,bl:0,add:[['sungnho',{c:'#dcc394'}]]});m('lacda','Alpaca','',{g:{nl:.8,nk:.8,gi:1.2,sn:1.15,lr:1.05,ear:.6},pat:'mottle',add:[['buou',{n:3,c:'#cfa36a',c3:'#a67843'}]]});
+m('nhimrung nhimcat nhimphale','Rat','',{pat:'',g:{gi:1.25,tl:.25,lg:.8},add:[['gailung',{l:.42}]]});for(const k of['nhimrung','nhimcat','nhimphale']){const o=id.get(k).m[1],q=o.quill||o.crys;id.get(k).mau.add=[['gailung',{l:.24,c:(q&&q[0])||'#f4ead4',c2:(q&&q[1])||'#3a2c24'}]]}
+// họ chó
+m('soibom','Wolf','',{add:[bom('#a8462f','#d8704a',.13,.17)],g:{gi:1.02}});m('soituyet soimay','Wolf','');m('soinam','Wolf','',{add:[['daonam',{c:'#6af0c8'}]]});m('chosoisa','Husky','linhc',{ec:'#8a5a20',g:{ear:1.1,tl:1,tr:1}});m('linhcau','Wolf','linhc',{g:{gi:1.15},ps:1.1});m('soican','Fox','fen',{g:{ear:1.45,ew:1.2,lr:.9}});m('caofennec caotro','Fox','fen');m('caotuyet','Fox','',{g:{ear:.65,sn:.75,gi:1.12,tr:1.15}});m('caohaimau','Fox','');
+// gấu
+m('gaungua','Husky','gau',{lc:'#1f1c1e',ec:'#5a3a20'});m('gautrang','Husky','gau',{ec:'#4a3020'});m('gauhang','Husky','gau',{lc:'#3a3250',ec:'#8af0c8',add:[['daonam',{c:'#8af0c8',y:.3}]]});m('gautruc','Husky','truc',{pat:'',t:['#f4f2ec','#fbfaf6'],lc:'#1c1a1e',tc:'#1c1a1e',ec:'#3a2418',add:[['mat2',{c:'#1c1a1e',k:1.05}]]});m('gautrucdo','Fox','',{g:{sn:.5,sw:1.4,hd:1.15,hw:1.15,ear:.7,ew:1,gi:1.2,lr:1.35,tr:1.05,lg:.78},t:['#b8501f','#f4dcc0']});
+// chồn, rái cá, sóc, gặm nhấm
+m('cayhuong choncanh choncattai chonsang','Fox','chon');m('choncattai','Fox','chon',{g:{ear:.7,ew:.8}});m('raica raicabien','Fox','raica');m('haily','Fox','haily');m('soccay socthong','Fox','soc');m('chuotnuocl','ShibaInu','lang');m('chuotchui chuottuyet','Rat','',{g:{tl:.35,gi:1.2}});
+// guốc
+m('nguavan','Horse','',{t:['#f6f2ea','#1a1818'],c3:'#1a1818',pat:'stripe',ps:.95,bl:0,g:{hd:1,nk:1.05}});m('luabien','Donkey','');m('kylan','Horse_White','',{pat:'',t:['#f6f4fa','#dfe6ff'],add:[['mot',{}]]});
+m('gaurung','Bull','',{g:{gi:1.1}});m('trauung','Bull','',{g:{gi:1.12,hd:1.05}});m('boxa','Bull','',{g:{gi:1.3,be:1.45,lg:.8,nk:1.2},add:[bom('#5a4230','#7a5c40',.2,.2)]});
+m('naiquang','Deer','',{add:[['gac',{c:'#8af0e0',k:.75,g:'#8af0e0'}]]});m('huouria','Deer','');m('huoutuyetmay','Deer','',{add:[['nanh',{k:.7}]],g:{hd:1.02}});m('tuanloc','Stag','',{g:{gi:1.12,nk:1.2}});m('nailungrung','Stag','',{g:{gi:1.18,lr:1.15}});
+m('linhduongcat linhcat','Deer','linhd',{add:[['xoan',{l:.5}]]});m('detuyet','Alpaca','de',{add:[['xoan',{l:.24}]]});m('cuusung deleo dedamsuong','Alpaca','de',{add:[['cuu',{r:.13}]]});
+m('lonrung lonnanh','Bull','heo',{mv:.7,bo:['Horns'],pat:'',add:[['nanh',{len:1}],['bom',{c:'#2a1c14',c2:'#5a4030',r:.12,l:.1}]]});m('tapir lonvoiria','Bull','voi',{mv:.75,bo:['Horns']});
+id.get('tapir').mau.add=[['mui',{c:'#26242a',k:.6}]];id.get('lonvoiria').mau.add=[['mui',{c:'#8a7048',k:.6}]];
+// ếch, rắn, nhện, ong
+m('echphi echthuy cocgai echcanhla','Frog','',{m:{Green:0,Yellow:1}});m('ranluc ranma ranhomang rancatco ranchuong ransung suongran trangam ranguong','Snake','',{m:{DarkGreen:0,LightGreen:1}});m('ruoidoc nhentim','Spider','');m('ongmat onghoang ongmay','Bee','');m('ongdat','Wasp','',{t:['#2a3a8a','#c8642a','#4a6ad8']});
+// cá
+const ca=(k,f,x)=>m(k,f,'',{t:null,pat:'',...x});ca('cahe','Clownfish');ca('cabuomb','ButterflyFish');ca('casu','Lionfish');ca('piraha','Piranha');ca('cachepda','Koi');ca('cahoi','Tuna',{t:['#e87a5a','#f0d8d0']});ca('catuyet','Fish1',{t:['#9ac0d0','#eaf6fa']});ca('camapd','Shark');ca('caheo','Dolphin');ca('cavoisat','Dolphin',{t:['#fafafa','#14161c'],m:{Bottom:0,Top:1},g:{gi:1.25}});ca('calongden','Anglerfish');ca('camaymap','Swordfish',{t:['#b8a8e8','#f6eeff']});ca('kinhbang','Whale',{t:['#5a7a94','#dfeef4']});
+// loài mới
+for(const s of S)if(s.d6){if(s.tu){const g=id.get(s.tu);if(g.mau&&!s.mau0){const o=s.m[1];s.mau={...g.mau,t:[o.c,o.c2],c3:o.c3}}}if(s.mau0){const q=s.mau0;s.mau={g:{},pat:'',...q};if(s.mau.t&&s.mau.t[2]&&!s.mau.c3)s.mau.c3=s.mau.t[2];if(q.dang)s.mau.g={...G[q.dang],...(q.g||{})};delete s.mau0}}
+for(const s of S)if(/^h\d(cao|soi)$/.test(s.id))s.mau.lc=s.mau.t[0];
+// rắn cạn: bỏ mẫu cuộn ngắn, dùng thân dài uốn khúc (ranCan). [độ mảnh, hoa văn, tỉ lệ hoa văn, thêm]
+const RAN={ranguong:[23,'vay',1,{hood:1,metal:.5,mat:'#ff6a3a'}],trangam:[15,'thoi',1,{khuc:1.8,dau:1.4,mat:'#d8a020'}],ranluc:[22,'band',.8,{dau:1.9,mat:'#ffd020'}],ranhomang:[21,'band',.55,{hood:1,mat:'#ff9a20'}],ransung:[17,'thoi',1,{dau:1.85,sung:'#c89a5a',mat:'#ffb040'}],ranchuong:[17,'thoi',1,{dau:1.9,lac:1,mat:'#ffc83a'}],ranma:[26,'band',.4,{dau:1.4,mat:'#c08aff'}],rancatco:[30,'side',1,{dau:1.35,khuc:2.5,mat:'#ffe060'}],suongran:[25,'mottle',1,{dau:1.5,mat:'#9ae8ff'}],satien:[14,'thoi',1,{khuc:1.9,dau:1.45,mat:'#ffb020'}],cg_bocap:[19,'ring',.7,{may:1,metal:.8,dau:1.6}],h1ran:[20,'thoi',1,{dau:1.6,mat:'#ff5a1a'}],pk_tran:[14,'spot',1,{khuc:1.8,dau:1.4,mat:'#e8c040'}],dc_ranngoc:[20,'band',.6,{dau:2,mat:'#fff06a'}],tt_apep:[15,'band',.7,{mao:'#ff8a1a',mao2:'#5a1218',dau:1.7,mat:'#ff3a10'}],tt_basilisk:[16,'thoi',1,{vuong:'#ffd23a',dau:1.75,mat:'#ffe81a'}]};
+for(const k in RAN){const s=id.get(k);if(!s)continue;const q=s.mau||{},o=s.m[1]||{},[mong,pat,ps,x]=RAN[k],t=q.t||['#5a636c','#9aa6b0'];s.m=['snake',{c:t[0],c2:t[1],c3:q.c3||t[2]||'#3a2a1a',...(k==='cg_bocap'?{c:'#4c555e',c2:'#8a96a0',c3:'#20262c'}:{}),pat,ps,mong,ran:1,...x}];if(!q.c3&&!t[2]&&k!=='cg_bocap'){const c={satien:'#7a4a20',h1ran:'#8a3c10'}[k];if(c)s.m[1].c3=c}delete s.mau;s.g=+(s.g*(s.g<4?1.55:s.g<10?1.4:1.15)).toFixed(2)}
+// ánh mắt thú săn mồi: màu tròng, gờ mày, con ngươi khe dọc hoặc tròn, răng nanh
+{const K={Husky:{khe:0,nanh:1},Wolf:{nanh:.8},BachPhong:{},Fox:{nanh:.6},Trex:{khe:1,n:-.3},HoaLong:{khe:1,n:-.3},Velociraptor:{khe:1},Shark:{ca:1,n:0,s:0,vien:'#39434c'},Bull:{}},toi=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.42).toString(16).padStart(2,'0')).join(''),W0=['#ffc21a','#ffa310','#ff7a1a','#7ae0ff','#c08aff','#ff9a4a'];
+ for(const s of S){const q=s.mau;if(!q||!K[q.f]||q.co||s.tau!=null)continue;if(!(s.r==='AT'||s.agg)||['meocat','linhmieu'].includes(s.id)&&0)continue;const c=q.ec&&!/^#([0-5][0-9a-f]){3}$/i.test(q.ec)?q.ec:W0[s.w]||'#ffb01a',dx=q.lc||(q.t&&q.t[0])||'#4a3a2c';q.du={c:s.tt||s.vua?'#ff3a14':q.f==='Shark'?'#0a0c0e':c,da:toi(dx),...K[q.f],...(/^(Husky|Fox)$/.test(q.f)&&!/soi|cho|gau/.test(s.id)?{khe:1}:{})};if(q.add&&q.add.some(a=>a[0]==='nanh'))q.du.nanh=0}}
+// ---------- hình thú dựng theo giải phẫu (thư mục mau/gTH_*): [mẫu, dáng thêm, hoa văn, tỉ lệ hoa văn, màu mắt]
+{const T={
+ TH_ho:['tigrung hodem t_ho ts_hosang ts_hosangco tt_cungky',{lg:.88},'stripe',1,'#e8b030'],TH_sutu:['sutucat ts_sutuhang tt_nemea tt_nhansu tt_chimera tt_griffin',{lg:.9},'',1,'#d89a30'],
+ TH_bao:['baobong baomay baobangmay pk_bao cubao sunhim cg_bao',{lg:.92},'hoa',1,'#e0a828'],TH_baotuyet:['baotuyet',{lg:.88},'hoa',1.15,'#a8c8c0'],TH_san:['baosan',{},'spot',1.25,'#e0a030'],TH_meo:['meocat linhmieu meobocap meocu',{},'stripe',1,'#8ac850'],
+ TH_gau:['gaungua gautrang gauhang gautruc h3gau ts_gaumatngan cg_gau',{lg:.82},'',1,'#4a2e18'],TH_cholai:['chosoisa cholavang tt_anubis',{},'',1,'#8a5a20'],TH_soi:['chotuyet soibom soinam soituyet soimay soixam cg_soi h4soi ts_soihung tt_fenrir tt_raiju',{},'',1,'#e0a830'],TH_linhcau:['linhcau',{},'spot',.9,'#6a4a20'],
+ TH_cao:['caotuyet caohaimau caodo caotro dc_caolam h3cao h5cao tt_cuuvy caodoi',{},'',1,'#d89020'],TH_caotai:['soican caofennec',{},'',1,'#6a4020'],TH_chon:['choncanh cayhuong choncattai chonsang',{lg:.7},'',1,'#2a1a10'],TH_raica:['raica raicabien haily',{lg:.62},'',1,'#2a1a10'],
+ TH_huou:['huouria naiquang naimay huoutuyetmay hoangrung ts_nguathuy dc_naisan',{nl:.6},'',1,'#2a1810'],TH_huoucao:['huoucao',{nl:2.3,s:[.8,1.2,.85]},'spot',.6,'#1c120c'],TH_linhduong:['linhduong linhcat linhduongcat',{nl:.62},'',1,'#1c120c'],TH_nai:['tuanloc nailungrung huoudo cg_huou ts_naisung huoureu tt_eikthyr',{},'',1,'#2a1810'],
+ TH_ngua:['nguaung nguanau bachma kylan t_ma tt_ngua9mao tt_sleipnir tt_kylanmot luabien luaxam ts_thuvuot',{},'',1,'#24140c'],TH_vanngua:['nguavan',{},'stripe',1,'#1c120c'],
+ TH_bo:['gaurung bocai tt_apis tt_bachtrach',{},'',1,'#1c120c'],TH_boxa:['boxa boduc',{},'',1,'#1c120c'],TH_trau:['trauung',{},'',1,'#1c120c'],TH_voi:['voirung voidong mamut ts_voirangxeng dc_voilun tt_voi9nga',{},'',1,'#6a4a24'],TH_tegiac:['tegiap tetedong cg_te ts_telong2',{},'',1,'#1c120c'],TH_hama:['hamadong',{lg:.66},'',1,'#2a1a10'],TH_lon:['lonrung lonnanh ts_lonnguc',{lg:.85},'',1,'#2a1a10'],TH_tapir:['tapir lonvoiria',{lg:.82},'',1,'#1c120c'],
+ TH_de:['detuyet deleo dedamsuong',{nl:.42},'',1,'#8a6a30'],TH_cuu:['cuusung t_cuu',{nl:.4},'',1,'#8a6a30'],TH_lacda:['lacda',{nl:.85},'',1,'#2a1a10'],TH_alpaca:['alpaca',{nl:.8},'',1,'#1c120c']},
+ BO1=/^(duoi|matdu|bom|voi|sungte|nanh|xoan|cuu|buou)$/,GIU={ts_hosang:/nanh/,ts_hosangco:/nanh/,soibom:/bom/,huoutuyetmay:/nanh/};
+ const MAU2={gaungua:['#2a2523','#6a5240'],gautrang:['#ece6da','#f6f2ea'],tigrung:['#c8691e','#f2e8d6','#17100c'],sutucat:['#b8864a','#e8d4ae'],baosan:['#cf9f58','#f4e8d0','#1c140e'],baotuyet:['#b9b4aa','#f4f2ee','#2c2a2c'],soixam:['#7d7870','#d8d2c6'],caodo:['#c0521c','#f4ece2'],nguavan:['#f2eee6','#ffffff','#14100e'],huoucao:['#e4c48c','#f0dcb4','#9a5420'],gautruc:['#f0eee8','#f0eee8'],linhcau:['#a08560','#c0a880','#3a2a1c'],nguanau:['#7a4526','#a87a52'],luaxam:['#8a8680','#d8d2c8'],luabien:['#a0603a','#ecdcc4']};
+ for(const f in T){const[ds,g,pat,ps,ec]=T[f];for(const k of ds.split(' ')){const s=id.get(k);if(!s||!s.mau){continue}const q=s.mau,o=s.m[1]||{},t=MAU2[k]||[(q.t&&q.t[0])||o.c||'#8a7a68',(q.t&&q.t[1])||o.c2||'#d8ccb8'],hv=q.pat&&/spot|stripe|mottle|band|leaf/.test(q.pat)?q.pat==='leaf'?'mottle':q.pat:'';const giu=GIU[k];
+  s.mau={f,g:{...g},t,c3:(MAU2[k]&&MAU2[k][2])||q.c3||(q.t&&q.t[2])||o.c3||'#2a2018',pat:q.pat===''&&!/^(TH_ho|TH_bao|TH_baotuyet)$/.test(f)?'':pat||hv,ps:pat?ps:q.ps||1,ec:q.ec&&!/husky/i.test(q.ec)&&q.f!=='Husky'?q.ec:ec,lc:q.f==='Husky'||q.lc===t[0]?(k==='gautruc'?'#1c1a1e':undefined):q.lc,tc:k==='gautruc'?'#1c1a1e':undefined,co:q.co,mv:q.mv,lon:q.lon,nhan:q.nhan,add:(q.add||[]).filter(a=>!BO1.test(a[0])||giu&&giu.test(a[0])),add2:q.add2};for(const z in s.mau)if(s.mau[z]===undefined)delete s.mau[z]}}
+ for(const[k,c]of Object.entries({bachma:'#f4f0e8',kylan:'#f0eaff',t_ma:'#f8e8b0',tt_kylanmot:'#f4ecff',tt_ngua9mao:'#5a0a0a',tt_sleipnir:'#dfeaf4',luaxam:'#4a4642'}))if(id.get(k)&&id.get(k).mau)id.get(k).mau.cb=c;
+ for(const k of['gaungua','gautrang','sutucat'])if(id.get(k).mau)id.get(k).mau.pat='';
+ for(const k of['mamut','ts_telong2'])if(id.get(k)&&id.get(k).mau)id.get(k).mau.pat='mottle'}
+}

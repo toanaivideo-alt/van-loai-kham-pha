@@ -2,6 +2,10 @@
 
 Trò chơi khám phá thiên nhiên chạy ngay trên trình duyệt: https://toanaivideo-alt.github.io/van-loai-kham-pha/
 
+- `TOM-TAT.md`: nhiệm vụ, chức năng, điều khiển và yêu cầu cố định.
+- `CLAUDE.md`: cách khôi phục, sửa, thử và đăng.
+- `nguon/`: mã nguồn gốc. Các tệp ở gốc kho là bản đã dựng.
+
 ## Nguồn tư liệu
 
 - Dáng người, quần áo, tóc: dữ liệu MakeHuman (CC0) của MakeHuman Community, trong đó có Data Collection AB, Joel Palmius, Jonas Hauquier, Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront, wdg.

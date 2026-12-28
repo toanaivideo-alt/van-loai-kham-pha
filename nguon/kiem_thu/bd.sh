@@ -1,0 +1,1 @@
+export DTAM=1 TK=1; cd /home/claude/game; python3 /home/claude/mh/va_dt.py >/tmp/p/va.txt 2>&1 || tail -5 /tmp/p/va.txt; python3 css.py; bash lap.sh; for f in world mau data8 flora bake game;do node --check site/$f.js||echo HONG $f;done; [ -n "$1" ] && bash /tmp/p/r.sh 420 "$@"

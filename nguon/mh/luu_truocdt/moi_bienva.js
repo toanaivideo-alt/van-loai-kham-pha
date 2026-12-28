@@ -1,0 +1,11 @@
+// ---------- dưới nước: san hô, bọt biển, đá, trai sò, thân tảo bẹ đều đặc; người, thú cưỡi và tàu lặn không đi xuyên qua
+const DVB={sunghuou:.74,sanban:.84,nao:.92,ongbien:.78,thung:.86,traito:.86,dasan:.86,hau:.8,quat:.4,vem:.75},STB={ongkhoi:.3,sanhodien:.34,huebien:.12,soden:.42,xuongkinh:.3,chenbang:.3};
+// đẩy một hình cầu bán kính r ra khỏi các vật dưới đáy; trả về số lần chạm
+function dayBien(o,r,len,a){let n=0;const tr=len>2&&r<1.6?r*.7:r*.35;const dau=len>0?[0,len,-len*.8]:[0],ca=Math.cos(a||0),sa=Math.sin(a||0),mot=(x,y,z,R1,cao,ty)=>{for(const l of dau){const X=o.x+ca*l-x,Z=o.z+sa*l-z,d=hyp(X,Z),m=R1+r;if(d>=m)continue;const dy=o.y-y;if(dy>cao+tr||dy<-r*2-1.2)continue;n++;const len1=cao+tr-dy;if(len1<.42&&ty){o.y+=len1;continue}const k=(m-d)/(d||.01);if(d<.02){o.x+=m;continue}o.x+=X*k;o.z+=Z*k}};
+ for(const e of FLN){if(!e.s.nc||e.cut||e.s.noi)continue;const t=e.s.m[1].t,D=FMX[e.s.i]&&FMX[e.s.i].D;if(!D)continue;if(t==='taobe'){if(cayHien(e))mot(e.x,e.y,e.z,.14+e.hh*.012,e.hh*.92,0);continue}const f=DVB[t];if(!f||e.hh<.28)continue;const k=e.hh/(D.h||1);mot(e.x,e.y,e.z,Math.max(D.rx,D.rz)*k*f,e.hh*.9,1)}
+ for(const e of PLV){const f=STB[e.s.id];if(!f||e.gone||e.dead||e.hv===2)continue;mot(e.x,e.y,e.z,e.s.g*f*(e.grow??1),e.s.g*.8,1)}return n}
+let vbT=0;function buocVaBien(dt){if(warp||pl.dead||HAU&&HAU.trong)return;const p=pl.p;if(p.x>4000&&hangI<0)return;
+ if(pl.phi==='lan'&&TLAN){const c=TLAN,y0=c.y;const n=dayBien(c,1.5,2.1,c.a);let m=n;const q={x:c.x,y:c.y-1.2,z:c.z};if(wtGan(c.x,c.z,460)&&dayThan(q,2.2,2.6)){c.x=q.x;c.z=q.z;m++;dayThan.tran=0}if(VK.size){const k=dayRa(c,1.7,c.y-.9,c.y+1.2);if(k)m++;if(k===2){c.x=vbL.x;c.z=vbL.z}else{vbL.x=c.x;vbL.z=c.z}}c.y=cl(c.y,Math.min(-.62,hAt(c.x,c.z)+1.55),-.62);if(m){c.sp*=Math.exp(-3*dt);if((vbT-=dt)<0&&Math.abs(c.sp)>3){vbT=.8;shake=Math.max(shake,.12);noise(.25,240,.2)}p.set(c.x,c.y-.2,c.z)}return}
+ if(pl.phi||pl.car||pl.van)return;const mt=pl.mount;if(mt){if(!nuocThu(mt.s)&&hAt(mt.x,mt.z)>-.3)return;const r=Math.min(2.4,.3+mt.s.g*.13);if(dayBien(mt,r,Math.min(3,mt.s.g*.25),mt.a)){mt.sp*=Math.exp(-2.5*dt);if(mt.y<hAt(mt.x,mt.z)+.1)mt.y=hAt(mt.x,mt.z)+.1}return}
+ if(hAt(p.x,p.z)>-.25)return;dayBien(p,.3,pl.swim?.55:0,pl.a);const h=hAt(p.x,p.z);if(pl.swim&&p.y<h+.1){p.y=h+.1;if(pl.v.y<0)pl.v.y=0}}
+const vbL={x:0,z:0};
